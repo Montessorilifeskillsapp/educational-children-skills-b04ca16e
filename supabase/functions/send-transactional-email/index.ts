@@ -18,17 +18,22 @@ const corsHeaders = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 
-// Only other edge functions (service role) may send.
-function getJwtRole(authHeader: string | null): string | null {
-  if (!authHeader) return null
-  const parts = authHeader.replace(/^Bearer\s+/i, '').split('.')
-  if (parts.length !== 3) return null
-  try {
-    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')))
-    return typeof payload.role === 'string' ? payload.role : null
-  } catch {
-    return null
-  }
+// Only other edge functions may send. The caller must present the project's
+// real service-role key, not a self-made token that merely claims the role.
+function constantTimeEqual(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a)
+  const y = new TextEncoder().encode(b)
+  if (x.length !== y.length) return false
+  let diff = 0
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i]
+  return diff === 0
+}
+
+function hasServiceCredential(req: Request): boolean {
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  if (!serviceKey) return false
+  const presented = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim()
+  return presented.length > 0 && constantTimeEqual(presented, serviceKey)
 }
 
 const b64 = (s: string) => btoa(Array.from(new TextEncoder().encode(s), (b) => String.fromCharCode(b)).join(''))
@@ -62,7 +67,7 @@ function buildRaw(to: string, subject: string, html: string, text: string, reply
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders })
-  if (getJwtRole(req.headers.get('Authorization')) !== 'service_role') return json({ error: 'forbidden' }, 403)
+  if (!hasServiceCredential(req)) return json({ error: 'forbidden' }, 403)
 
   const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')
   const GOOGLE_MAIL_API_KEY = Deno.env.get('GOOGLE_MAIL_API_KEY')
