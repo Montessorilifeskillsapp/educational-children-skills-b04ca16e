@@ -208,6 +208,10 @@ Deno.serve(async (req) => {
         const inviteEmail = b.email.toLowerCase()
         const { data: already } = await checked(admin.from('school_members').select('id').eq('school_id', b.school_id).ilike('email', exactEmailPattern(inviteEmail)).maybeSingle())
         if (already) return json({ error: 'This person is already on your staff. Change their role in the list below instead.' }, 400)
+        // Bound how many invitation emails one school can send per day.
+        const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+        const { count: recent } = await checked(admin.from('school_invites').select('id', { count: 'exact', head: true }).eq('school_id', b.school_id).gte('created_at', since))
+        if ((recent ?? 0) >= 50) return json({ error: 'Your school has sent the maximum number of invitations for today. Please try again tomorrow.' }, 429)
         const roomIds = [...new Set(b.classroom_ids ?? [])]
         if (roomIds.length) {
           const { data: rooms } = await checked(admin.from('classrooms').select('id').eq('school_id', b.school_id).in('id', roomIds))
