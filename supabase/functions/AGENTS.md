@@ -1,4 +1,5 @@
 - Public signup may create new accounts or resend confirmations, never change an existing password; only a claimed reset token authorizes password replacement. Why: mailbox ownership must precede changes to existing credentials.
 - Email ownership filters escape SQL pattern characters and school invitations additionally compare exact confirmed identity emails. Why: percent and underscore are valid email characters, not authorization wildcards.
 - Push registration inserts without replacing token owners, then updates only the current owner's row. Why: a supplied token must not transfer another account's notification registration.
-- Product-photo server fetches accept only explicitly approved HTTPS hosts and reject redirects. Why: stored product links must not become arbitrary server fetches.
+- Product-photo server fetches accept only explicitly approved HTTPS hosts and reject redirects. Why: stored product links must not become arbitrary server fetches.- Access-code uses are reserved by compare-and-swap on redemption_count before inserting a redemption. Why: concurrent redemptions must not exceed the limit.
+- Media signed links last 10 minutes; offline media plays only within 7 days of a server access confirmation and is purged on sign-out or lost access. Why: withdrawn access must stop working.

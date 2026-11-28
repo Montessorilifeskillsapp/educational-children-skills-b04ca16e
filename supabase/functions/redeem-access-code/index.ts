@@ -68,9 +68,21 @@ Deno.serve(async (req) => {
       return json({ error: 'Access for this code was revoked for your account.' }, 400);
     }
 
-    if (accessCode.redemption_count >= accessCode.max_redemptions) {
-      return json({ error: 'That access code has already been fully used.' }, 400);
+    // Reserve a use with a compare-and-swap so concurrent redemptions can never exceed the limit.
+    let reserved = false;
+    for (let attempt = 0; attempt < 5 && !reserved; attempt++) {
+      const { data: cur } = await admin.from('access_codes')
+        .select('redemption_count, max_redemptions, revoked').eq('id', accessCode.id).single();
+      if (!cur || cur.revoked || cur.redemption_count >= cur.max_redemptions) {
+        return json({ error: 'That access code has already been fully used.' }, 400);
+      }
+      const { data: won } = await admin.from('access_codes')
+        .update({ redemption_count: cur.redemption_count + 1 })
+        .eq('id', accessCode.id).eq('redemption_count', cur.redemption_count)
+        .select('id');
+      reserved = Boolean(won?.length);
     }
+    if (!reserved) return json({ error: 'Could not redeem that code. Please try again.' }, 409);
 
     const { error: redeemErr } = await admin.from('access_code_redemptions').insert({
       code_id: accessCode.id,
@@ -78,13 +90,17 @@ Deno.serve(async (req) => {
       email: user.email,
     });
     if (redeemErr) {
+      // Give the reserved use back.
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const { data: cur } = await admin.from('access_codes').select('redemption_count').eq('id', accessCode.id).single();
+        if (!cur) break;
+        const { data: ok } = await admin.from('access_codes')
+          .update({ redemption_count: Math.max(cur.redemption_count - 1, 0) })
+          .eq('id', accessCode.id).eq('redemption_count', cur.redemption_count).select('id');
+        if (ok?.length) break;
+      }
       return json({ error: 'Could not redeem that code. Please try again.' }, 400);
     }
-
-    await admin
-      .from('access_codes')
-      .update({ redemption_count: accessCode.redemption_count + 1 })
-      .eq('id', accessCode.id);
 
     const subscriptionEnd = accessCode.grant_duration_days
       ? new Date(Date.now() + accessCode.grant_duration_days * 24 * 60 * 60 * 1000).toISOString()

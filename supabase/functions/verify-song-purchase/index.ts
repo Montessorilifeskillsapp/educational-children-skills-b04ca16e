@@ -28,7 +28,8 @@ Deno.serve(async (req) => {
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const sessionId = String(body.session_id ?? '').trim();
-    if (!sessionId) return json({ error: 'session_id is required' }, 400);
+    // Only well-formed Stripe checkout session ids are looked up.
+    if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sessionId)) return json({ purchased: false }, 200);
 
     const stripeKey = Deno.env.get('STRIPE_SECRET_KEY');
     if (!stripeKey) return json({ error: 'Stripe is not configured.' }, 500);
@@ -38,18 +39,14 @@ Deno.serve(async (req) => {
     try {
       session = await stripe.checkout.sessions.retrieve(sessionId);
     } catch {
-      return json({ error: 'Checkout session not found.' }, 404);
+      return json({ purchased: false }, 200);
     }
 
-    if (session.metadata?.planId !== 'songs-bundle') {
-      return json({ error: 'This checkout is not a Songs collection purchase.' }, 400);
-    }
-    if (session.payment_status !== 'paid') {
-      return json({ purchased: false, reason: 'not_paid' }, 200);
-    }
+    // One identical answer for every failure, so other customers' sessions reveal nothing.
     // Ownership must attach to the signed-in account.
-    if (session.metadata?.userId && session.metadata.userId !== user.id) {
-      return json({ error: 'This purchase belongs to a different account.' }, 403);
+    if (session.metadata?.planId !== 'songs-bundle' || session.payment_status !== 'paid'
+        || session.metadata?.userId !== user.id) {
+      return json({ purchased: false }, 200);
     }
 
     const { error } = await supabase
@@ -63,10 +60,10 @@ Deno.serve(async (req) => {
         },
         { onConflict: 'user_id,product', ignoreDuplicates: true }
       );
-    if (error) return json({ error: error.message }, 400);
+    if (error) { console.error('song purchase save failed'); return json({ error: 'Could not save purchase.' }, 500); }
 
     return json({ purchased: true });
   } catch (err) {
-    return json({ error: err instanceof Error ? err.message : String(err) }, 500);
+    return json({ error: 'Something went wrong.' }, 500);
   }
 });
