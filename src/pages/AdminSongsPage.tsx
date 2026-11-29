@@ -28,7 +28,6 @@ interface SongRow {
 }
 
 const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
-const BUCKET = 'songs';
 
 const AdminSongsPage: React.FC = () => {
   const { user, loading: authLoading } = useAuthContext();
@@ -66,10 +65,15 @@ const AdminSongsPage: React.FC = () => {
       .then(({ data }) => setIsAdmin(!!data));
   }, [user, authLoading]);
 
-  async function callAdmin(payload: Record<string, unknown>) {
+  async function adminAccessToken() {
     const { data: session } = await supabase.auth.getSession();
     const accessToken = session.session?.access_token;
     if (!accessToken) throw new Error('Not authenticated');
+    return accessToken;
+  }
+
+  async function callAdmin(payload: Record<string, unknown>) {
+    const accessToken = await adminAccessToken();
     const res = await fetch(`${FUNCTIONS_URL}/admin-songs`, {
       method: 'POST',
       headers: {
@@ -82,6 +86,27 @@ const AdminSongsPage: React.FC = () => {
     const result = await res.json().catch(() => ({ error: 'Unexpected response' }));
     if (!res.ok) throw new Error(result.error || `Request failed (${res.status})`);
     return result;
+  }
+
+  async function uploadAdminFile(kind: 'full' | 'preview' | 'cover', extension: string, file: File | Blob) {
+    const accessToken = await adminAccessToken();
+    const params = new URLSearchParams({ action: 'upload', kind, extension });
+    const contentTypes: Record<string, string> = {
+      mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', flac: 'audio/flac',
+      jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+    };
+    const res = await fetch(`${FUNCTIONS_URL}/admin-songs?${params}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': file.type || contentTypes[extension.toLowerCase()] || 'application/octet-stream',
+        Authorization: `Bearer ${accessToken}`,
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '',
+      },
+      body: file,
+    });
+    const result = await res.json().catch(() => ({ error: 'Unexpected response' }));
+    if (!res.ok) throw new Error(result.error || `Upload failed (${res.status})`);
+    return result as { path: string };
   }
 
   const refresh = async () => {
@@ -107,19 +132,12 @@ const AdminSongsPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAdmin]);
 
-  async function uploadWithToken(path: string, token: string, file: File | Blob) {
-    const { error } = await supabase.storage.from(BUCKET).uploadToSignedUrl(path, token, file);
-    if (error) throw error;
-  }
-
   async function uploadAudioTrack(file: File, startSeconds: number) {
     const extension = file.name.split('.').pop() || 'mp3';
-    const { path, token } = await callAdmin({ action: 'upload-url', kind: 'full', extension });
-    await uploadWithToken(path, token, file);
+    const { path } = await uploadAdminFile('full', extension, file);
 
     const preview = await generateAudioPreview(file, startSeconds);
-    const { path: previewPath, token: previewToken } = await callAdmin({ action: 'upload-url', kind: 'preview', extension: 'wav' });
-    await uploadWithToken(previewPath, previewToken, preview.blob);
+    const { path: previewPath } = await uploadAdminFile('preview', 'wav', preview.blob);
 
     return { path, previewPath, durationSeconds: preview.durationSeconds };
   }
@@ -141,9 +159,8 @@ const AdminSongsPage: React.FC = () => {
       let coverPath: string | null = null;
       if (coverFile) {
         const extension = coverFile.name.split('.').pop() || 'jpg';
-        const { path: cPath, token } = await callAdmin({ action: 'upload-url', kind: 'cover', extension });
-        await uploadWithToken(cPath, token, coverFile);
-        coverPath = cPath;
+        const { path: uploadedCoverPath } = await uploadAdminFile('cover', extension, coverFile);
+        coverPath = uploadedCoverPath;
       }
 
       await callAdmin({
@@ -216,8 +233,7 @@ const AdminSongsPage: React.FC = () => {
     setBusyId(row.id);
     try {
       const extension = file.name.split('.').pop() || 'jpg';
-      const { path, token } = await callAdmin({ action: 'upload-url', kind: 'cover', extension });
-      await uploadWithToken(path, token, file);
+      const { path } = await uploadAdminFile('cover', extension, file);
       await saveSong(row, { cover_path: path });
       toast({ title: 'Cover updated', description: row.title });
     } catch (err: any) {
@@ -237,8 +253,7 @@ const AdminSongsPage: React.FC = () => {
         const { url } = await callAdmin({ action: 'full-url', path: row.storage_path });
         const blob = await (await fetch(url)).blob();
         const preview = await generateAudioPreview(blob);
-        const { path: previewPath, token } = await callAdmin({ action: 'upload-url', kind: 'preview', extension: 'wav' });
-        await uploadWithToken(previewPath, token, preview.blob);
+        const { path: previewPath } = await uploadAdminFile('preview', 'wav', preview.blob);
         await saveSong(row, { preview_path: previewPath, duration_seconds: preview.durationSeconds });
       }
       await refresh();

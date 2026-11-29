@@ -1,17 +1,20 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { adminSongStreamUrl, streamAdminSong } from './stream.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
 const BUCKET = 'songs';
-
-// Upload links must not become a way to store arbitrary files: only the audio
-// and image types this page actually uploads are accepted.
-const ALLOWED_EXTENSIONS: Record<string, string[]> = {
-  full: ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'flac'],
-  preview: ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'flac'],
-  cover: ['jpg', 'jpeg', 'png', 'webp'],
+const MAX_FILE_BYTES = 50 * 1024 * 1024;
+const ALLOWED_FILES: Record<string, Record<string, string>> = {
+  full: {
+    mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', flac: 'audio/flac',
+  },
+  preview: {
+    mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', flac: 'audio/flac',
+  },
+  cover: { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' },
 };
 
 function safeSegment(value: string) {
@@ -20,24 +23,46 @@ function safeSegment(value: string) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!['POST', 'GET', 'HEAD'].includes(req.method)) return json({ error: 'Method not allowed' }, 405);
 
   try {
+    const base = Deno.env.get('SUPABASE_URL')!;
+    const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const admin = createClient(base, secret, { auth: { persistSession: false } });
+    if (req.method === 'GET' || req.method === 'HEAD') return await streamAdminSong(req, admin, base, secret, corsHeaders);
+
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) return json({ error: 'Unauthorized' }, 401);
-
-    const admin = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
-      { auth: { persistSession: false } }
-    );
 
     const { data: userData } = await admin.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
     const user = userData?.user;
     if (!user) return json({ error: 'Unauthorized' }, 401);
 
+    // The role is checked on the actual upload request. No reusable upload token
+    // is issued, so removing an administrator takes effect before the next file.
     const { data: isAdmin } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' });
     if (!isAdmin) return json({ error: 'Forbidden' }, 403);
+
+    const uploadAction = new URL(req.url).searchParams.get('action');
+    if (uploadAction === 'upload') {
+      const params = new URL(req.url).searchParams;
+      const kind = params.get('kind') ?? 'full';
+      const extension = safeSegment(params.get('extension') ?? (kind === 'cover' ? 'jpg' : kind === 'preview' ? 'wav' : 'mp3'));
+      const expectedType = ALLOWED_FILES[kind]?.[extension];
+      if (!expectedType) return json({ error: 'Unsupported file type' }, 400);
+      const contentType = req.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
+      if (contentType !== expectedType) return json({ error: `File content must be ${expectedType}` }, 400);
+      const contentLength = Number(req.headers.get('Content-Length'));
+      if (!Number.isSafeInteger(contentLength) || contentLength <= 0) return json({ error: 'A known, non-empty file size is required' }, 400);
+      if (contentLength > MAX_FILE_BYTES) return json({ error: 'File exceeds the 50 MB limit' }, 413);
+      if (!req.body) return json({ error: 'File is required' }, 400);
+
+      const folder = kind === 'cover' ? 'covers' : kind === 'preview' ? 'previews' : 'tracks';
+      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
+      const { error } = await admin.storage.from(BUCKET).upload(path, req.body, { contentType: expectedType, upsert: false });
+      if (error) return json({ error: error.message }, 400);
+      return json({ path });
+    }
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const action = String(body.action ?? 'list');
@@ -61,28 +86,12 @@ Deno.serve(async (req) => {
       return json({ purchases: data ?? [] });
     }
 
-    if (action === 'upload-url') {
-      const kind = String(body.kind ?? 'full'); // full | preview | cover
-      const permitted = ALLOWED_EXTENSIONS[kind];
-      if (!permitted) return json({ error: 'Unknown file kind' }, 400);
-      const extension = safeSegment(String(body.extension ?? (kind === 'cover' ? 'jpg' : kind === 'preview' ? 'wav' : 'mp3')));
-      if (!permitted.includes(extension)) return json({ error: 'Unsupported file type' }, 400);
-      const folder = kind === 'cover' ? 'covers' : kind === 'preview' ? 'previews' : 'tracks';
-      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
-
-      const { data, error } = await admin.storage.from(BUCKET).createSignedUploadUrl(path);
-      if (error) return json({ error: error.message }, 400);
-      return json({ path, token: data.token, signedUrl: data.signedUrl, bucket: BUCKET });
-    }
-
     if (action === 'full-url') {
       const path = String(body.path ?? '');
-      if (!path.startsWith('tracks/')) return json({ error: 'Invalid track path' }, 400);
-      // A short lifetime keeps a link handed out before an admin's access was
-      // removed useful for the playback it was fetched for, and nothing longer.
-      const { data, error } = await admin.storage.from(BUCKET).createSignedUrl(path, 60);
-      if (error) return json({ error: error.message }, 400);
-      return json({ url: data.signedUrl });
+      if (!path.startsWith('tracks/') || path.split('/').some(part => part === '..' || part === '.' || !part)) {
+        return json({ error: 'Invalid track path' }, 400);
+      }
+      return json({ url: await adminSongStreamUrl(base, secret, path, user.id) });
     }
 
     if (action === 'upsert') {

@@ -1,10 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -13,6 +8,11 @@ const json = (body: unknown, status = 200) =>
   });
 
 const BUCKET = 'activity-videos';
+const MAX_FILE_BYTES = 50 * 1024 * 1024;
+const ALLOWED_FILES: Record<string, Record<string, string>> = {
+  video: { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime' },
+  thumbnail: { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' },
+};
 
 function safeSegment(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9.-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -32,12 +32,36 @@ Deno.serve(async (req) => {
       { auth: { persistSession: false } }
     );
 
-    const { data: userData } = await admin.auth.getUser(authHeader.replace('Bearer ', ''));
+    const { data: userData } = await admin.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
     const user = userData?.user;
     if (!user) return json({ error: 'Unauthorized' }, 401);
 
+    // This check protects the actual upload request, not a reusable upload token.
     const { data: isAdmin } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' });
     if (!isAdmin) return json({ error: 'Forbidden' }, 403);
+
+    const uploadAction = new URL(req.url).searchParams.get('action');
+    if (uploadAction === 'upload') {
+      const params = new URL(req.url).searchParams;
+      const skillId = safeSegment(params.get('skill_id') ?? '');
+      const kind = params.get('kind') ?? 'video';
+      const extension = safeSegment(params.get('extension') ?? (kind === 'thumbnail' ? 'jpg' : 'mp4'));
+      if (!skillId) return json({ error: 'skill_id is required' }, 400);
+      const expectedType = ALLOWED_FILES[kind]?.[extension];
+      if (!expectedType) return json({ error: 'Unsupported file type' }, 400);
+      const contentType = req.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
+      if (contentType !== expectedType) return json({ error: `File content must be ${expectedType}` }, 400);
+      const contentLength = Number(req.headers.get('Content-Length'));
+      if (!Number.isSafeInteger(contentLength) || contentLength <= 0) return json({ error: 'A known, non-empty file size is required' }, 400);
+      if (contentLength > MAX_FILE_BYTES) return json({ error: 'File exceeds the 50 MB limit' }, 413);
+      if (!req.body) return json({ error: 'File is required' }, 400);
+
+      const folder = kind === 'thumbnail' ? 'thumbnails' : 'videos';
+      const path = `${folder}/${skillId}-${Date.now()}.${extension}`;
+      const { error } = await admin.storage.from(BUCKET).upload(path, req.body, { contentType: expectedType, upsert: false });
+      if (error) return json({ error: error.message }, 400);
+      return json({ path });
+    }
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const action = String(body.action ?? 'list');
@@ -49,23 +73,6 @@ Deno.serve(async (req) => {
         .order('skill_id', { ascending: true });
       if (error) return json({ error: error.message }, 400);
       return json({ videos: data ?? [] });
-    }
-
-    if (action === 'upload-url') {
-      const skillId = safeSegment(String(body.skill_id ?? ''));
-      const kind = String(body.kind ?? 'video');
-      const extension = safeSegment(String(body.extension ?? (kind === 'thumbnail' ? 'jpg' : 'mp4')));
-      if (!skillId) return json({ error: 'skill_id is required' }, 400);
-      const ALLOWED: Record<string, string[]> = { video: ['mp4', 'webm', 'mov'], thumbnail: ['jpg', 'jpeg', 'png', 'webp'] };
-      if (!ALLOWED[kind]) return json({ error: 'kind must be video or thumbnail' }, 400);
-      if (!ALLOWED[kind].includes(extension.toLowerCase())) return json({ error: `Unsupported file type for ${kind}` }, 400);
-
-      const folder = kind === 'thumbnail' ? 'thumbnails' : 'videos';
-      const path = `${folder}/${skillId}-${Date.now()}.${extension}`;
-
-      const { data, error } = await admin.storage.from(BUCKET).createSignedUploadUrl(path);
-      if (error) return json({ error: error.message }, 400);
-      return json({ path, token: data.token, signedUrl: data.signedUrl, bucket: BUCKET });
     }
 
     if (action === 'upsert') {

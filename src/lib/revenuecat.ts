@@ -42,7 +42,7 @@ export async function initRevenueCat(userId: string | null) {
     const keys = await fetchKeys();
     const platform = Capacitor.getPlatform();
     const apiKey = platform === 'ios' ? keys.ios : keys.android;
-    if (!apiKey) throw new Error(`RevenueCat ${platform} API key not configured`);
+    if (!apiKey) throw new Error(`RevenueCat ${platform} public SDK key not configured`);
 
     await Purchases.setLogLevel({ level: LOG_LEVEL.WARN });
     await Purchases.configure({

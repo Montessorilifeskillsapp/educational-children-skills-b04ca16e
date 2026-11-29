@@ -58,10 +58,15 @@ const AdminVideosPage: React.FC = () => {
       .then(({ data }) => setIsAdmin(!!data));
   }, [user, authLoading]);
 
-  async function callAdmin(payload: Record<string, unknown>) {
+  async function adminAccessToken() {
     const { data: session } = await supabase.auth.getSession();
     const accessToken = session.session?.access_token;
     if (!accessToken) throw new Error('Not authenticated');
+    return accessToken;
+  }
+
+  async function callAdmin(payload: Record<string, unknown>) {
+    const accessToken = await adminAccessToken();
     const res = await fetch(`${FUNCTIONS_URL}/admin-activity-videos`, {
       method: 'POST',
       headers: {
@@ -74,6 +79,26 @@ const AdminVideosPage: React.FC = () => {
     const result = await res.json().catch(() => ({ error: 'Unexpected response' }));
     if (!res.ok) throw new Error(result.error || `Request failed (${res.status})`);
     return result;
+  }
+
+  async function uploadAdminFile(file: File, kind: 'video' | 'thumbnail', extension: string, skillId: string) {
+    const accessToken = await adminAccessToken();
+    const params = new URLSearchParams({ action: 'upload', skill_id: skillId, kind, extension });
+    const fallbackType = kind === 'video'
+      ? ({ mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime' } as Record<string, string>)[extension.toLowerCase()]
+      : ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' } as Record<string, string>)[extension.toLowerCase()];
+    const res = await fetch(`${FUNCTIONS_URL}/admin-activity-videos?${params}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': file.type || fallbackType || 'application/octet-stream',
+        Authorization: `Bearer ${accessToken}`,
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '',
+      },
+      body: file,
+    });
+    const result = await res.json().catch(() => ({ error: 'Unexpected response' }));
+    if (!res.ok) throw new Error(result.error || `Upload failed (${res.status})`);
+    return result as { path: string };
   }
 
   useEffect(() => {
@@ -147,17 +172,7 @@ const AdminVideosPage: React.FC = () => {
     mark(skillId, true);
     try {
       const extension = file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg');
-      const { path, token } = await callAdmin({
-        action: 'upload-url',
-        skill_id: skillId,
-        kind,
-        extension,
-      });
-
-      const { error: uploadError } = await supabase.storage
-        .from('activity-videos')
-        .uploadToSignedUrl(path, token, file);
-      if (uploadError) throw uploadError;
+      const { path } = await uploadAdminFile(file, kind, extension, skillId);
 
       const existing = videos[skillId];
       const payload = {
