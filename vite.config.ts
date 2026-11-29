@@ -5,6 +5,7 @@ import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 import type { Plugin } from "vite";
 import { routeMetadataPlugin } from './routeMetadataPlugin';
+import { lessonVaultPlugin } from './lessonVaultPlugin';
 
 // Lists every bundled photo so the app can save them for offline use a few at a time (src/lib/offlinePhotos.ts).
 const offlinePhotoList = (): Plugin => ({
@@ -30,6 +31,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
+    lessonVaultPlugin(),
     react(),
     mode === 'development' && componentTagger(),
     offlinePhotoList(),

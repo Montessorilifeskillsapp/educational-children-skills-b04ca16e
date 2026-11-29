@@ -15,6 +15,8 @@ export async function signOutAndReset(to: '/' | '/auth' = '/'): Promise<void> {
   try {
     const { revokeOfflineMedia } = await import('@/lib/offlineMedia');
     await revokeOfflineMedia(); // saved videos/songs belong to the signed-out account's access
+    const { purgeLessonVault } = await import('@/lib/lessonVault');
+    await purgeLessonVault(); // so are saved paid lessons
   } catch { /* cache unavailable */ }
   await supabase.auth.signOut({ scope: 'local' });
   try {

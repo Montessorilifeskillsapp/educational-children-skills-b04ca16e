@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Move paid lesson text and its translations out of the app download behind a server subscription check (critical scan finding; awaiting owner choice on offline behavior).
+- [x] Move paid lesson text and translations out of the app download behind a server subscription check; kept offline 7 days (subscriber view untestable here: no signed-in session).
 - [x] Fix deep scan: pending-signup passwords, exact/confirmed email ownership, product fetch hosts and push-token ownership; test and deploy six services.
 - [x] Guard direct lesson links in the shared activity page; verified free starters and locked URLs (frontend publishing required).
 - [x] Review media-link window: owner chose to retain offline downloads and existing one-hour authorized URLs; lead capture returns no private data.

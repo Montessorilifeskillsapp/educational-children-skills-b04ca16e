@@ -1,0 +1,1 @@
+- lessonVault: after editing lesson data run `WRITE_LESSON_VAULT=1 bunx vitest run src/__tests__/lessonVault.test.ts` and redeploy `lesson-content`. Why: new paid text otherwise ships publicly.

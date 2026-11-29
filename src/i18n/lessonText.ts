@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import i18n from './index';
 import { recoverIfStale } from '@/lib/staleBuild';
+import { resolveVaultToken, onLessonVaultChange, lessonVaultFresh, syncLessonVault } from '@/lib/lessonVault';
 
 /**
  * Lesson content (activity names, purposes, steps, notes, materials, section text) is authored in English.
@@ -29,7 +30,10 @@ export function loadLessonText(lang = current()): Promise<void> {
 
 /** The lesson text in the chosen language, or the English original when no translation exists. */
 export function lessonText(text: string, lang = current()): string {
-  if (!text || lang === 'en') return text;
+  if (!text) return text;
+  const paid = resolveVaultToken(text, lang);
+  if (paid !== null) return paid;
+  if (lang === 'en') return text;
   const dict = cache[lang];
   if (!dict) return text;
   return dict[text] ?? dict[text.trim()] ?? text;
@@ -40,7 +44,7 @@ const SKIP = new Set(['id', 'key', 'icon', 'emoji', 'image', 'imageUrl', 'videoU
 
 /** A copy of a lesson object with every reader-facing string translated. Materials stay English for photo and purchase-link lookups. */
 export function localizeLesson<T>(value: T, lang = current()): T {
-  if (lang === 'en' || !cache[lang]) return value;
+  // Always walk: paid lesson text arrives as tokens that resolve in every language, English included.
   const walk = (v: unknown, key?: string): unknown => {
     if (typeof v === 'string') return key && SKIP.has(key) ? v : lessonText(v, lang);
     if (Array.isArray(v)) return key && SKIP.has(key) ? v : v.map((x) => walk(x));
@@ -62,11 +66,12 @@ export function useLessonLanguage(): string {
     const refresh = () => { void loadLessonText().then(() => { if (alive) bump((n) => n + 1); }); bump((n) => n + 1); };
     refresh();
     i18n.on('languageChanged', refresh);
-    return () => { alive = false; i18n.off('languageChanged', refresh); };
+    const offVault = onLessonVaultChange(() => { if (alive) bump((n) => n + 1); });
+    return () => { alive = false; offVault(); i18n.off('languageChanged', refresh); };
   }, []);
   return current();
 }
 
 // Start loading as soon as a non-English language is active so lessons open already translated.
 void loadLessonText();
-i18n.on('languageChanged', (lng) => { void loadLessonText(lng.slice(0, 2)); });
+i18n.on('languageChanged', (lng) => { void loadLessonText(lng.slice(0, 2)); if (lessonVaultFresh()) void syncLessonVault(lng.slice(0, 2)); });

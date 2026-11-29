@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuthContext } from '@/components/AuthProvider';
@@ -169,6 +170,12 @@ export const SubscriptionProvider: React.FC<{ children: ReactNode }> = ({ childr
   const isSchoolStaff = useIsSchoolStaff(user?.id) === true;
   const isPremium = serverVerifiedPremium || isSchoolStaff;
   const isFamily = serverVerifiedFamily;
+
+  // Paid lesson text comes from the server (src/lib/lessonVault.ts); refresh it whenever access is re-checked.
+  useEffect(() => {
+    if (loading || !user) return;
+    void import('@/lib/lessonVault').then(({ syncLessonVault }) => syncLessonVault((i18n.resolvedLanguage || 'en').slice(0, 2)));
+  }, [loading, user?.id, isPremium]);
 
   const subscribe = (plan: SubscriptionPlan) => {
     // This is called after successful Stripe checkout redirect
