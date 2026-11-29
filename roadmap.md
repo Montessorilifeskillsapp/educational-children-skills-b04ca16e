@@ -1,4 +1,9 @@
 # Roadmap
+- [x] Deploy four November 29 fixes: separate song previews, creator-proof confirmation resend, retired add-on purchases, and per-request online video access checks; 475 tests pass and live anonymous guards/sample playback verified.
+- [ ] Close both invitation-email findings (awaiting owner's choice between shared invitation links and retaining automatic email delivery; neither finding ignored).
+- [ ] Verify real signed-in signup/resend and paid video playback/revocation (external Supabase cannot mint a test session; no active activity videos currently available).
+- [ ] Publish the updated confirmation-resend control (server guard is deployed; preview sends the new signed receipt).
+- [ ] Repair pricing layout and complete prior-risk, functionality, interface and performance verification from the earlier request.
 - [x] Move paid lesson text and translations out of the app download behind a server subscription check; kept offline 7 days (subscriber view untestable here: no signed-in session).
 - [x] Fix deep scan: pending-signup passwords, exact/confirmed email ownership, product fetch hosts and push-token ownership; test and deploy six services.
 - [x] Guard direct lesson links in the shared activity page; verified free starters and locked URLs (frontend publishing required).

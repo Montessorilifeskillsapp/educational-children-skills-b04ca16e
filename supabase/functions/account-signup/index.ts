@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { signupAccountAction } from '../_shared/identityRules.ts'
+import { issueReceipt, verifyReceipt } from '../_shared/accessReceipts.ts'
 
 // App-owned email sign-up. Confirmation emails go out through the connected Gmail account,
 // so new accounts never depend on the auth service's own email sender or its hourly cap.
@@ -134,7 +135,7 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: 'Invalid request' }, 400)
   }
-  const allowedKeys = new Set(['action', 'email', 'password', 'origin', 'token'])
+  const allowedKeys = new Set(['action', 'email', 'password', 'origin', 'token', 'resend_receipt'])
   if (!body || typeof body !== 'object' || Object.keys(body).some((k) => !allowedKeys.has(k))) {
     return json({ error: 'Invalid request' }, 400)
   }
@@ -154,11 +155,8 @@ Deno.serve(async (req) => {
 
     let userId = existingId as string | null
     if (userId) {
-      const { data: found, error: foundError } = await admin.auth.admin.getUserById(userId)
-      if (foundError || !found?.user) return json({ ok: true })
-      if (signupAccountAction(true, Boolean(found.user.email_confirmed_at)) === 'none') return json({ ok: true })
-      // Repeated signup may resend confirmation, but never changes an existing password.
-      // Only the mailbox-proven password-reset flow can replace it.
+      // Knowing an existing address never grants email-sending permission.
+      return json({ ok: true })
     } else {
       const { data: created, error: createError } = await admin.auth.admin.createUser({
         email,
@@ -169,18 +167,20 @@ Deno.serve(async (req) => {
       userId = created.user.id
     }
 
+    const receipt = await issueReceipt(serviceKey, 'signup-resend', { userId, email }, LINK_LIFETIME_MS)
     const failed = await sendConfirmation(admin, userId, email, origin)
-    return failed ?? json({ ok: true })
+    return failed ? json({ ...await failed.json(), resend_receipt: receipt }, failed.status) : json({ ok: true, resend_receipt: receipt })
   }
 
   if (body.action === 'resend') {
     if (!EMAIL_RE.test(email) || email.length > 254) return json({ error: 'invalid email' }, 400)
     // Same reply whether or not an unconfirmed account exists.
     const generic = json({ ok: true })
-    const { data: userId } = await admin.rpc('auth_user_id_for_email', { _email: email })
-    if (!userId) return generic
+    const receipt = await verifyReceipt(serviceKey, 'signup-resend', body.resend_receipt)
+    if (!receipt || receipt.email !== email || typeof receipt.userId !== 'string') return generic
+    const userId = receipt.userId
     const { data: found } = await admin.auth.admin.getUserById(userId as string)
-    if (!found?.user || found.user.email_confirmed_at) return generic
+    if (!found?.user || found.user.email?.toLowerCase() !== email || found.user.email_confirmed_at) return generic
     const failed = await sendConfirmation(admin, userId as string, email, origin)
     return failed ?? generic
   }

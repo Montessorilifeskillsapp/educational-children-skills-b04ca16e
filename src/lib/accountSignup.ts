@@ -11,12 +11,19 @@ const WEB_ORIGIN = 'https://montessorilifeskillsapp.com';
 export const CONFIRM_TOKEN_PARAM = 'confirm_token';
 
 const origin = () => (Capacitor.isNativePlatform() ? WEB_ORIGIN : window.location.origin);
+const receiptKey = (email: string) => `mls:signup-receipt:${email.trim().toLowerCase()}`;
+function rememberReceipt(email: string, data: unknown) {
+  if (data && typeof data === 'object' && 'resend_receipt' in data && typeof data.resend_receipt === 'string') {
+    try { sessionStorage.setItem(receiptKey(email), data.resend_receipt); } catch { /* storage unavailable */ }
+  }
+}
 
-async function readError(error: unknown): Promise<string> {
+async function readError(error: unknown, email?: string): Promise<string> {
   if (error instanceof FunctionsHttpError) {
     try {
       if (error.context.status === 429) return 'rate limit';
       const body = await error.context.json();
+      if (email) rememberReceipt(email, body);
       if (typeof body?.error === 'string') return body.error;
     } catch { /* fall through */ }
   }
@@ -27,13 +34,17 @@ export async function requestSignup(email: string, password: string): Promise<{ 
   const { data, error } = await supabase.functions.invoke('account-signup', {
     body: { action: 'signup', email: email.trim(), password, origin: origin() },
   });
-  if (error) return { error: await readError(error), existing: false };
+  rememberReceipt(email, data);
+  if (error) return { error: await readError(error, email), existing: false };
   return { error: null, existing: data?.existing === true };
 }
 
 export async function resendConfirmation(email: string): Promise<{ error: string | null }> {
+  let receipt: string | null = null;
+  try { receipt = sessionStorage.getItem(receiptKey(email)); } catch { /* storage unavailable */ }
+  if (!receipt) return { error: 'Please use the confirmation email sent when you signed up, or contact montessorilifeskills@gmail.com for help.' };
   const { error } = await supabase.functions.invoke('account-signup', {
-    body: { action: 'resend', email: email.trim(), origin: origin() },
+    body: { action: 'resend', email: email.trim(), origin: origin(), resend_receipt: receipt },
   });
   return { error: error ? await readError(error) : null };
 }

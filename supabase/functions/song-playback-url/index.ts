@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { isActiveSchoolStaff } from '../_shared/schoolStaff.ts';
+import { publicSongPreviewPath } from '../_shared/songAccess.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -97,7 +98,7 @@ Deno.serve(async (req) => {
         let fullUrl: string | null = null;
         let downloadUrl: string | null = null;
 
-        const previewPath = song.preview_path || song.storage_path;
+        const previewPath = publicSongPreviewPath(song);
         if (previewPath) {
           const { data } = await admin.storage.from(BUCKET).createSignedUrl(previewPath, SIGNED_URL_TTL);
           previewUrl = data?.signedUrl ?? null;

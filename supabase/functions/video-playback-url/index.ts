@@ -1,10 +1,11 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { isActiveSchoolStaff } from '../_shared/schoolStaff.ts';
+import { streamVideo, videoStreamUrl } from './stream.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, range',
+  'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
 };
 
 const json = (body: unknown, status = 200) =>
@@ -18,14 +19,18 @@ const SIGNED_URL_TTL = 10 * 60; // 10 minutes: links stop working soon after acc
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!['GET', 'HEAD', 'POST'].includes(req.method)) return json({ error: 'Method not allowed' }, 405);
 
   try {
+    const base = Deno.env.get('SUPABASE_URL');
+    const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!base || !secret) return json({ error: 'Server not configured' }, 500);
     const admin = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      base,
+      secret,
       { auth: { persistSession: false } }
     );
+    if (req.method === 'GET' || req.method === 'HEAD') return await streamVideo(req, admin, base, secret, corsHeaders);
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     // Offline download: every presentation video this person may watch, with download links.
@@ -44,9 +49,9 @@ Deno.serve(async (req) => {
         .select('skill_id, title, storage_path, thumbnail_path, duration_seconds, free_preview, section_key').eq('active', true);
       if (listErr) return json({ error: listErr.message }, 400);
       const videos = await Promise.all((all ?? []).filter((v) => entitled || v.free_preview).map(async (v) => {
-        const { data: s } = await admin.storage.from(BUCKET).createSignedUrl(v.storage_path, SIGNED_URL_TTL);
+        const url = await videoStreamUrl(base, secret, v.skill_id, user?.id ?? null);
         const thumb = v.thumbnail_path ? (await admin.storage.from(BUCKET).createSignedUrl(v.thumbnail_path, SIGNED_URL_TTL)).data?.signedUrl ?? null : null;
-        return { skill_id: v.skill_id, title: v.title, section_key: v.section_key, duration_seconds: v.duration_seconds, url: s?.signedUrl ?? null, thumbnailUrl: thumb };
+        return { skill_id: v.skill_id, title: v.title, section_key: v.section_key, duration_seconds: v.duration_seconds, url, thumbnailUrl: thumb };
       }));
       return json({ entitled, videos: videos.filter((v) => v.url) });
     }
@@ -81,11 +86,7 @@ Deno.serve(async (req) => {
     };
 
     if (video.free_preview) {
-      const { data: signed, error: signErr } = await admin.storage
-        .from(BUCKET)
-        .createSignedUrl(video.storage_path, SIGNED_URL_TTL);
-      if (signErr) return json({ error: signErr.message }, 400);
-      return json({ ...meta, locked: false, url: signed?.signedUrl ?? null });
+      return json({ ...meta, locked: false, url: await videoStreamUrl(base, secret, skillId, null) });
     }
 
     const authHeader = req.headers.get('Authorization');
@@ -111,12 +112,7 @@ Deno.serve(async (req) => {
 
     if (!entitled) return json({ ...meta, locked: true, reason: 'not_subscribed' });
 
-    const { data: signed, error: signErr } = await admin.storage
-      .from(BUCKET)
-      .createSignedUrl(video.storage_path, SIGNED_URL_TTL);
-    if (signErr) return json({ error: signErr.message }, 400);
-
-    return json({ ...meta, locked: false, url: signed?.signedUrl ?? null });
+    return json({ ...meta, locked: false, url: await videoStreamUrl(base, secret, skillId, user.id) });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     return json({ error: message }, 500);

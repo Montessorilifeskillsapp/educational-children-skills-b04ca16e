@@ -8,7 +8,7 @@ vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => false }
 import { confirmSignup, requestSignup, resendConfirmation } from '@/lib/accountSignup';
 
 describe('new-account confirmation emails', () => {
-  beforeEach(() => invoke.mockReset());
+  beforeEach(() => { invoke.mockReset(); sessionStorage.clear(); });
 
   it('email sign-up never uses the failing built-in confirmation sender', () => {
     const src = readFileSync('src/hooks/useAuth.ts', 'utf8');
@@ -28,9 +28,15 @@ describe('new-account confirmation emails', () => {
   });
 
   it('can resend a confirmation link for an unconfirmed address', async () => {
-    invoke.mockResolvedValue({ data: { ok: true }, error: null });
+    invoke.mockResolvedValue({ data: { ok: true, resend_receipt: 'creator-receipt' }, error: null });
+    await requestSignup('parent@example.com', 'secret12');
+    invoke.mockClear();
     expect(await resendConfirmation('parent@example.com')).toEqual({ error: null });
-    expect(invoke).toHaveBeenCalledWith('account-signup', { body: { action: 'resend', email: 'parent@example.com', origin: window.location.origin } });
+    expect(invoke).toHaveBeenCalledWith('account-signup', { body: { action: 'resend', email: 'parent@example.com', origin: window.location.origin, resend_receipt: 'creator-receipt' } });
+  });
+  it('does not request email delivery without the signup receipt', async () => {
+    expect((await resendConfirmation('other@example.com')).error).not.toBeNull();
+    expect(invoke).not.toHaveBeenCalled();
   });
 
   it('a used or expired confirmation link confirms nothing', async () => {
