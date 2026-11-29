@@ -1,0 +1,129 @@
+{
+  "title": "Orodha ya vidakuzi na hifadhi ya kifaa",
+  "intro": "Orodha hii inahusu vidakuzi, hifadhi ya ndani/kipindi na akiba za nje ya mtandao. Hifadhi muhimu huwezesha huduma zilizoombwa; mapendeleo hukumbuka chaguo zako; uchanganuzi hufuata chaguo zilizoelezwa juu. Kufuta data ya kivinjari kunaweza kukuondoa kwenye akaunti au kufuta kazi ambayo haijasawazishwa. Muda wa hifadhi ya kifaa si muda wa kuhifadhi rekodi kwenye seva.",
+  "headers": [
+    "Kitambulisho / mtoa huduma",
+    "Hifadhi na kundi",
+    "Madhumuni",
+    "Muda / kuondoa"
+  ],
+  "settings": "Mipangilio ya vidakuzi",
+  "draftTitle": "Nyongeza ya faragha ya data ya wanafunzi",
+  "draftNote": "Rasimu ya Kiingereza ya mapitio — haijasainiwa, haijaanza kutumika na si uthibitisho wa uzingatiaji. Taarifa za kampuni, maeneo/mikataba ya wachakataji, uhifadhi na ratiba za kisheria zithibitishwe kabla ya kusaini.",
+  "download": "Pakua nyongeza ya faragha ya shule (rasimu ya PDF ya Kiingereza)",
+  "providerNote": "Watoa huduma wa nje wana sera zao. Viungo vya kawaida vya nje havipachiki huduma hizo hapa vyenyewe.",
+  "rows": [
+    {
+      "identifier": "hosting",
+      "provider": "Lovable",
+      "category": "necessary",
+      "type": "Kidakuzi cha HTTP · muhimu",
+      "purpose": "Hakikisha kurasa zinatoka kwenye toleo lilelile lililochapishwa. Hakuna taarifa ya mgeni.",
+      "duration": "Huisha ndani ya siku 7."
+    },
+    {
+      "identifier": "sb-<project-ref>-auth-token",
+      "provider": "Supabase / App",
+      "category": "necessary",
+      "type": "Hifadhi ya ndani · muhimu",
+      "purpose": "Hudumisha kipindi cha akaunti iliyoingia.",
+      "duration": "Data ya ndani hadi kuondolewa/kutoka kwenye akaunti; Supabase hudhibiti uhalali na kuhuisha kipindi."
+    },
+    {
+      "identifier": "cookie_consent_analytics; cookie_consent_advertising; cookie_consent",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Hifadhi ya ndani · ridhaa",
+      "purpose": "Hukumbuka chaguo kwa kila madhumuni na kukataa kwa zamani. Hakuna kifuatiliaji cha matangazo cha programu kilichoorodheshwa sasa.",
+      "duration": "Huuliza tena baada ya siku 183 za kukataa au siku 365 za kukubali; rekodi za zamani zinaweza kubaki."
+    },
+    {
+      "identifier": "app-language; theme; accessibility-high-contrast; accessibility-large-text; accessibility-reduced-motion",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Hifadhi ya ndani · mapendeleo",
+      "purpose": "Hukumbuka mwonekano na mapendeleo ya ufikivu.",
+      "duration": "Hadi kubadilishwa au data ya kivinjari kufutwa; hakuna kuisha kiotomatiki."
+    },
+    {
+      "identifier": "post_auth_plan; post_auth_redirect; song_checkout_receipt; mls:signup-receipt:<email>",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Hifadhi ya kipindi · muhimu",
+      "purpose": "Huhifadhi sehemu ya kwenda baada ya kuingia, mpango uliochaguliwa na uthibitisho wa muda wa ununuzi/barua.",
+      "duration": "Hadi kutumika/kuondolewa au kipindi cha kichupo kuisha; vichupo vilivyorejeshwa vinaweza kurejesha hifadhi."
+    },
+    {
+      "identifier": "school:draft:*; school:outbox",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Hifadhi ya ndani · kazi ya shule",
+      "purpose": "Huhifadhi maandishi ya mwalimu ambayo hayajahifadhiwa na kupanga uchunguzi/maendeleo kwa usawazishaji, kwa mtumiaji.",
+      "duration": "Rasimu hadi kuhifadhiwa/kufutwa au kutoka; foleni hadi kushughulikiwa. Usifute kazi inayosubiri usawazishaji."
+    },
+    {
+      "identifier": "mls:offline-media; mls:offline-media-access; mls-offline-media-v1; mls:lesson-vault-access; mls-lesson-vault-v1",
+      "provider": "App",
+      "category": "offline",
+      "type": "Hifadhi ya ndani na Cache Storage · nje ya mtandao",
+      "purpose": "Huhifadhi media zilizochaguliwa na ukaguzi wa mwisho wa ruhusa. Maandishi ya masomo, picha na msimbo pia huhifadhiwa nje ya mtandao.",
+      "duration": "Ruhusa ya nje ya mtandao hudumu siku 7 tangu ukaguzi halali; kuisha hakufuti kila baiti ya akiba. Kutoka, kupoteza ruhusa au kuondoa hupurga maudhui yanayolindwa."
+    },
+    {
+      "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Hifadhi ya ndani · hali ya akaunti",
+      "purpose": "Hukumbuka mtoto aliyechaguliwa, usanidi wa mwanzo na hali ya ruhusa/ununuzi; seva huamua ruhusa.",
+      "duration": "Hadi kusasishwa, kuondolewa au data kufutwa; hakuna muda mmoja wa kuisha."
+    },
+    {
+      "identifier": "pwa-installed; pwa-install-banner-dismissed; readiness-offer-dismissed",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Hifadhi ya ndani · mapendeleo",
+      "purpose": "Hukumbuka usakinishaji na ofa zilizofungwa.",
+      "duration": "Hadi kuondolewa au data kufutwa; chaguo za kufunga hazina mwisho wa kiotomatiki."
+    },
+    {
+      "identifier": "mlsa_anon_id; feature_*_used",
+      "provider": "App / Supabase",
+      "category": "analytics",
+      "type": "Hifadhi ya ndani · uchanganuzi",
+      "purpose": "Hutumia kitambulisho nasibu kwa matukio ya matumizi, yanayoweza kuhusishwa na akaunti. Alama hukumbuka matumizi ya kipengele.",
+      "duration": "Hakuna mwisho wa kiotomatiki wa hifadhi ya kivinjari. Kukataa husimamisha matukio yanayohitaji ridhaa, si kufuta kitambulisho."
+    },
+    {
+      "identifier": "_ga; _ga_<measurement-id>",
+      "provider": "Google Analytics",
+      "category": "analytics",
+      "type": "Vidakuzi vya HTTP · uchanganuzi",
+      "purpose": "Hupima matumizi na kutuma data kwa Google. Vitambulisho havihakikishi kutotambulika. Consent Mode iliyokataliwa inaweza kutuma ishara bila vidakuzi.",
+      "duration": "Muda wa kawaida wa Google unaweza kufikia miaka 2 na kuhuishwa kwa matumizi; usanidi halisi lazima uthibitishwe. Kukataa si lazima kufute vidakuzi vilivyopo."
+    },
+    {
+      "identifier": "Lovable",
+      "provider": "Lovable",
+      "category": "cookieless",
+      "type": "Seva · hakuna hifadhi ya kifaa",
+      "purpose": "Huhesabu ziara za msingi kwa kila mgeni; mibofyo husubiri ridhaa mahali inapoombwa kwanza. Hakuna vidakuzi, hifadhi ya kifaa au anwani za IP zinazohifadhiwa.",
+      "duration": "Takwimu za kina: siku 90; muhtasari wa kila siku: mwaka 1."
+    },
+    {
+      "identifier": "Stripe",
+      "provider": "Stripe",
+      "category": "external",
+      "type": "Malipo ya nje · hifadhi ya mtoa huduma",
+      "purpose": "Hushughulikia malipo na ukaguzi wa udanganyifu kwenye Stripe Checkout nje ya tovuti hii.",
+      "duration": "Hudhibitiwa na Stripe; soma sera yake ya vidakuzi."
+    },
+    {
+      "identifier": "YouTube",
+      "provider": "Google / YouTube",
+      "category": "external",
+      "type": "Kichezaji kilichopachikwa · hifadhi ya mtoa huduma",
+      "purpose": "Kucheza video huwasiliana na Google/YouTube na kunaweza kutumia hifadhi yake. Kichezaji hutumia youtube.com; hali ya faragha iliyoimarishwa haijahakikishwa.",
+      "duration": "Hudhibitiwa na Google/YouTube; soma sera zake."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "title": "Verzeichnis der Cookies und Gerätespeicher",
+  "intro": "Das Verzeichnis umfasst Cookies, lokalen/Sitzungsspeicher und Offline-Caches. Notwendiger Speicher ermöglicht angeforderte Dienste; Einstellungen speichern Ihre Auswahl; Analysen folgen den oben erläuterten Entscheidungen. Das Löschen von Browserdaten kann Sie abmelden oder nicht synchronisierte Arbeit entfernen. Die lokale Speicherdauer entspricht nicht der Aufbewahrung auf dem Server.",
+  "headers": [
+    "Kennung / Anbieter",
+    "Speicher und Kategorie",
+    "Zweck",
+    "Dauer / Entfernung"
+  ],
+  "settings": "Cookie-Einstellungen",
+  "draftTitle": "Zusatzvereinbarung zum Datenschutz für Schülerdaten",
+  "draftNote": "Englischer Prüfentwurf — nicht unterschrieben, nicht wirksam und keine Konformitätsbescheinigung. Unternehmensdaten, Anbietervereinbarungen/-standorte, Aufbewahrung und lokale Anhänge sind vor Unterzeichnung zu prüfen.",
+  "download": "Schuldatenschutz-Zusatz herunterladen (englischer PDF-Entwurf)",
+  "providerNote": "Externe Anbieter haben eigene Richtlinien. Normale externe Links betten diese Dienste nicht automatisch hier ein.",
+  "rows": [
+    {
+      "identifier": "hosting",
+      "provider": "Lovable",
+      "category": "necessary",
+      "type": "HTTP-Cookie · notwendig",
+      "purpose": "Hält Seitenaufrufe auf derselben veröffentlichten Version. Keine Besucherinformationen.",
+      "duration": "Läuft innerhalb von 7 Tagen ab."
+    },
+    {
+      "identifier": "sb-<project-ref>-auth-token",
+      "provider": "Supabase / App",
+      "category": "necessary",
+      "type": "Lokaler Speicher · notwendig",
+      "purpose": "Erhält die angemeldete Kontositzung.",
+      "duration": "Lokale Daten bis Entfernung/Abmeldung; Supabase steuert Gültigkeit und Erneuerung der Sitzung."
+    },
+    {
+      "identifier": "cookie_consent_analytics; cookie_consent_advertising; cookie_consent",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Lokaler Speicher · Einwilligung",
+      "purpose": "Speichert Entscheidungen je Zweck und ältere Ablehnungen. Dieses Verzeichnis enthält derzeit keinen Werbetracker der App.",
+      "duration": "Erneute Abfrage nach 183 Tagen bei Ablehnung oder 365 Tagen bei Zustimmung; alte Einträge können bestehen bleiben."
+    },
+    {
+      "identifier": "app-language; theme; accessibility-high-contrast; accessibility-large-text; accessibility-reduced-motion",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Lokaler Speicher · Einstellungen",
+      "purpose": "Speichert Darstellungs- und Barrierefreiheitseinstellungen.",
+      "duration": "Bis Änderung oder Löschung der Browserdaten; kein automatischer Ablauf."
+    },
+    {
+      "identifier": "post_auth_plan; post_auth_redirect; song_checkout_receipt; mls:signup-receipt:<email>",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Sitzungsspeicher · notwendig",
+      "purpose": "Bewahrt Anmeldeziel, ausgewählten Tarif und vorübergehende Kauf-/Bestätigungsnachweise.",
+      "duration": "Bis Verwendung/Entfernung oder Ende der Tabsitzung; wiederhergestellte Tabs können Daten wiederherstellen."
+    },
+    {
+      "identifier": "school:draft:*; school:outbox",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Lokaler Speicher · Schularbeit",
+      "purpose": "Speichert ungesicherte Lehrkrafttexte und synchronisiert Beobachtungen/Fortschritt in einer benutzerbezogenen Warteschlange.",
+      "duration": "Entwürfe bis Speicherung/Löschung oder Abmeldung; Warteschlange bis Verarbeitung. Nicht bei ausstehender Synchronisierung löschen."
+    },
+    {
+      "identifier": "mls:offline-media; mls:offline-media-access; mls-offline-media-v1; mls:lesson-vault-access; mls-lesson-vault-v1",
+      "provider": "App",
+      "category": "offline",
+      "type": "Lokaler Speicher und Cache Storage · offline",
+      "purpose": "Speichert ausgewählte Medien und die letzte Zugriffsprüfung. Auch Lektionstexte, Fotos und Code werden offline gespeichert.",
+      "duration": "Offline-Zugriff 7 Tage ab erfolgreicher Berechtigungsprüfung; Ablauf löscht nicht automatisch alle Cache-Bytes. Abmeldung, Zugriffsverlust und Entfernung löschen geschützte Inhalte."
+    },
+    {
+      "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Lokaler Speicher · Kontostatus",
+      "purpose": "Merkt sich ausgewähltes Kind, Einrichtung und Zugriffs-/Kaufstatus; Serverprüfungen entscheiden über Zugriff.",
+      "duration": "Bis Aktualisierung, Entfernung oder Löschung der Browserdaten; kein einheitlicher Ablauf."
+    },
+    {
+      "identifier": "pwa-installed; pwa-install-banner-dismissed; readiness-offer-dismissed",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Lokaler Speicher · Einstellungen",
+      "purpose": "Merkt sich Installation und ausgeblendete Angebote.",
+      "duration": "Bis Entfernung oder Löschung der Browserdaten; ausgeblendete Angebote laufen nicht automatisch ab."
+    },
+    {
+      "identifier": "mlsa_anon_id; feature_*_used",
+      "provider": "App / Supabase",
+      "category": "analytics",
+      "type": "Lokaler Speicher · Analyse",
+      "purpose": "Verwendet eine zufällige Kennung für Nutzungsereignisse, die einem Konto zugeordnet werden können. Funktionsmerker speichern die Nutzung.",
+      "duration": "Kein automatischer lokaler Ablauf. Ablehnung stoppt einwilligungsabhängige Ereignisse, löscht aber nicht automatisch die Kennung."
+    },
+    {
+      "identifier": "_ga; _ga_<measurement-id>",
+      "provider": "Google Analytics",
+      "category": "analytics",
+      "type": "HTTP-Cookies · Analyse",
+      "purpose": "Misst Nutzung und sendet Daten an Google. Kennungen garantieren keine Anonymität. Auch bei Ablehnung kann Consent Mode cookielose Signale senden.",
+      "duration": "Googles Standarddauer kann bis zu 2 Jahre betragen und durch Nutzung verlängert werden; tatsächliche Einstellung zu prüfen. Ablehnung löscht bestehende Cookies nicht zwingend."
+    },
+    {
+      "identifier": "Lovable",
+      "provider": "Lovable",
+      "category": "cookieless",
+      "type": "Serverseitig · kein Gerätespeicher",
+      "purpose": "Zählt grundlegende Besuche aller Besucher; Klicks warten auf Einwilligung, wo diese abgefragt wird. Ohne Cookies, Gerätespeicher oder gespeicherte IP-Adressen.",
+      "duration": "Detaildaten: 90 Tage; Tageszusammenfassungen: 1 Jahr."
+    },
+    {
+      "identifier": "Stripe",
+      "provider": "Stripe",
+      "category": "external",
+      "type": "Externe Zahlung · Anbieterspeicher",
+      "purpose": "Verarbeitet Zahlungen und Betrugsprüfungen auf Stripe Checkout außerhalb dieser Website.",
+      "duration": "Von Stripe bestimmt; siehe Cookie-Richtlinie."
+    },
+    {
+      "identifier": "YouTube",
+      "provider": "Google / YouTube",
+      "category": "external",
+      "type": "Eingebetteter Player · Anbieterspeicher",
+      "purpose": "Videowiedergabe kontaktiert Google/YouTube und kann Anbieterspeicher verwenden. Der Player nutzt youtube.com, nicht garantiert den erweiterten Datenschutzmodus.",
+      "duration": "Von Google/YouTube bestimmt; siehe deren Richtlinien."
+    }
+  ]
+}

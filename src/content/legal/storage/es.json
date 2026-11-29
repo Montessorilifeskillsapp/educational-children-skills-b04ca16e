@@ -1,0 +1,129 @@
+{
+  "title": "Inventario de cookies y almacenamiento en el dispositivo",
+  "intro": "Este inventario abarca cookies, almacenamiento local/de sesión y cachés sin conexión. El almacenamiento necesario permite prestar los servicios solicitados; las preferencias recuerdan tus elecciones; el análisis sigue las opciones descritas arriba. Borrar los datos del navegador puede cerrar tu sesión o eliminar trabajo sin sincronizar. La duración local no equivale a la conservación en el servidor.",
+  "headers": [
+    "Identificador / proveedor",
+    "Almacenamiento y categoría",
+    "Finalidad",
+    "Duración / eliminación"
+  ],
+  "settings": "Configuración de cookies",
+  "draftTitle": "Anexo de privacidad de datos estudiantiles",
+  "draftNote": "Borrador en inglés para revisión: no firmado, no vigente ni certificado de cumplimiento. Antes de firmar deben verificarse la entidad, los proveedores, la conservación y los anexos locales.",
+  "download": "Descargar anexo de privacidad escolar (borrador PDF en inglés)",
+  "providerNote": "Los proveedores externos tienen sus propias políticas. Los enlaces externos normales no integran por sí mismos esos servicios aquí.",
+  "rows": [
+    {
+      "identifier": "hosting",
+      "provider": "Lovable",
+      "category": "necessary",
+      "type": "Cookie HTTP · necesaria",
+      "purpose": "Mantiene las páginas en la misma versión publicada. No contiene información del visitante.",
+      "duration": "Caduca en un máximo de 7 días."
+    },
+    {
+      "identifier": "sb-<project-ref>-auth-token",
+      "provider": "Supabase / App",
+      "category": "necessary",
+      "type": "Almacenamiento local · necesario",
+      "purpose": "Mantiene la sesión de la cuenta.",
+      "duration": "Los datos locales persisten hasta eliminarlos/cerrar sesión; Supabase controla la validez y renovación."
+    },
+    {
+      "identifier": "cookie_consent_analytics; cookie_consent_advertising; cookie_consent",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Almacenamiento local · consentimiento",
+      "purpose": "Recuerda las decisiones por finalidad y rechazos anteriores. No se incluye actualmente ningún rastreador publicitario en este inventario.",
+      "duration": "Se vuelve a preguntar tras 183 días desde el rechazo o 365 desde la aceptación; pueden quedar entradas antiguas."
+    },
+    {
+      "identifier": "app-language; theme; accessibility-high-contrast; accessibility-large-text; accessibility-reduced-motion",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Almacenamiento local · preferencias",
+      "purpose": "Recuerda la apariencia y la accesibilidad.",
+      "duration": "Hasta cambiarlas o borrar datos; sin caducidad automática."
+    },
+    {
+      "identifier": "post_auth_plan; post_auth_redirect; song_checkout_receipt; mls:signup-receipt:<email>",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Almacenamiento de sesión · necesario",
+      "purpose": "Conserva el destino tras iniciar sesión, el plan elegido y comprobantes temporales de compra/confirmación.",
+      "duration": "Hasta usarlos/eliminarlos o terminar la sesión de la pestaña; las pestañas restauradas pueden restaurarlos."
+    },
+    {
+      "identifier": "school:draft:*; school:outbox",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Almacenamiento local · trabajo escolar",
+      "purpose": "Guarda textos docentes sin guardar y pone observaciones/progreso en cola para sincronizarlos, por usuario.",
+      "duration": "Borradores hasta guardarlos/borrarlos o cerrar sesión; cola hasta procesarla. No borrar si hay trabajo pendiente."
+    },
+    {
+      "identifier": "mls:offline-media; mls:offline-media-access; mls-offline-media-v1; mls:lesson-vault-access; mls-lesson-vault-v1",
+      "provider": "App",
+      "category": "offline",
+      "type": "Almacenamiento local y Cache Storage · sin conexión",
+      "purpose": "Guarda medios seleccionados y la última comprobación de acceso. También hay cachés de lecciones, fotos y código.",
+      "duration": "Acceso sin conexión durante 7 días desde la última comprobación válida; el vencimiento no borra todos los bytes. Cerrar sesión, perder acceso o eliminar contenido purga el contenido protegido."
+    },
+    {
+      "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Almacenamiento local · estado de la cuenta",
+      "purpose": "Recuerda el niño seleccionado, la configuración inicial y el estado de acceso/compras; el servidor decide el acceso.",
+      "duration": "Hasta actualizarlo, eliminarlo o borrar datos; sin caducidad uniforme."
+    },
+    {
+      "identifier": "pwa-installed; pwa-install-banner-dismissed; readiness-offer-dismissed",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Almacenamiento local · preferencias",
+      "purpose": "Recuerda la instalación y las ofertas descartadas.",
+      "duration": "Hasta eliminarlas o borrar datos; los descartes no caducan automáticamente."
+    },
+    {
+      "identifier": "mlsa_anon_id; feature_*_used",
+      "provider": "App / Supabase",
+      "category": "analytics",
+      "type": "Almacenamiento local · análisis",
+      "purpose": "Usa un identificador aleatorio para eventos de uso, que pueden asociarse a una cuenta. Los indicadores recuerdan si se usó una función.",
+      "duration": "Sin caducidad automática local. El rechazo detiene eventos sujetos a consentimiento, pero no borra el identificador."
+    },
+    {
+      "identifier": "_ga; _ga_<measurement-id>",
+      "provider": "Google Analytics",
+      "category": "analytics",
+      "type": "Cookies HTTP · análisis",
+      "purpose": "Mide el uso y envía datos a Google. Los identificadores no garantizan anonimato. El modo de consentimiento denegado puede enviar señales sin cookies.",
+      "duration": "El plazo predeterminado de Google puede alcanzar 2 años y renovarse con el uso; hay que verificar la configuración. El rechazo no necesariamente borra cookies existentes."
+    },
+    {
+      "identifier": "Lovable",
+      "provider": "Lovable",
+      "category": "cookieless",
+      "type": "Servidor · sin almacenamiento local",
+      "purpose": "Cuenta estadísticas básicas de todos los visitantes; los clics esperan consentimiento donde el aviso lo pide. Sin cookies, almacenamiento local ni direcciones IP conservadas.",
+      "duration": "Detalle: 90 días; resúmenes diarios: 1 año."
+    },
+    {
+      "identifier": "Stripe",
+      "provider": "Stripe",
+      "category": "external",
+      "type": "Pago externo · almacenamiento del proveedor",
+      "purpose": "Procesa pagos y controles antifraude en Stripe Checkout, fuera de este sitio.",
+      "duration": "Lo controla Stripe; consulta su política de cookies."
+    },
+    {
+      "identifier": "YouTube",
+      "provider": "Google / YouTube",
+      "category": "external",
+      "type": "Reproductor integrado · almacenamiento del proveedor",
+      "purpose": "Al reproducir un video se contacta con Google/YouTube y puede usarse su almacenamiento. El reproductor usa youtube.com; no se garantiza el modo de privacidad mejorada.",
+      "duration": "Lo controla Google/YouTube; consulta sus políticas."
+    }
+  ]
+}

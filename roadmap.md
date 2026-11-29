@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add six-language cookie/storage inventory with desktop table and readable mobile rows; Cookie settings saves refusal and reopens correctly from policy and homepage footer. Full suite: 532 tests pass.
+- [x] Make the school privacy addendum English review PDF downloadable from the privacy page; verify actual 51,750-byte PDF download and inspect all three pages. Unverified company/subprocessor/retention/local schedules remain held for legal completion and signature; public-site publishing still required.
 - [x] Build legally cautious safety, consumer-rights and copyright updates in all six languages; preserve statutory rights, reconcile licensed downloads/offline copies and correct cookie disclosures; no blanket waiver or unapproved arbitration.
 - [x] Add one-action adult confirmation for public external links, sharing and purchases; test wrong answers/cancellation/replay and fresh post-sign-in consent; desktop/mobile and all six languages checked, 526 tests pass.
 - [x] Prepare school privacy addendum and company-disclosure framework as private review drafts, without invented details or unsupported deletion/consent promises; not signed or represented as effective agreements.

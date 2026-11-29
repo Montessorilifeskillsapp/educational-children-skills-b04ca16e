@@ -1,0 +1,129 @@
+{
+  "title": "कुकी और डिवाइस संग्रहण सूची",
+  "intro": "यह सूची कुकी, स्थानीय/सत्र संग्रहण और ऑफ़लाइन कैश को शामिल करती है। आवश्यक संग्रहण अनुरोधित सेवाएँ प्रदान करता है; प्राथमिकताएँ आपके विकल्प याद रखती हैं; विश्लेषण ऊपर दिए विकल्पों का पालन करता है। ब्राउज़र डेटा मिटाने से आप साइन आउट हो सकते हैं या असिंक काम खो सकते हैं। डिवाइस की संग्रहण अवधि सर्वर रिकॉर्ड की अवधि नहीं है।",
+  "headers": [
+    "पहचान / प्रदाता",
+    "संग्रहण और श्रेणी",
+    "उद्देश्य",
+    "अवधि / हटाना"
+  ],
+  "settings": "कुकी सेटिंग",
+  "draftTitle": "विद्यालय छात्र डेटा गोपनीयता परिशिष्ट",
+  "draftNote": "अंग्रेज़ी समीक्षा ड्राफ़्ट — हस्ताक्षरित या प्रभावी नहीं और अनुपालन प्रमाण नहीं। हस्ताक्षर से पहले कंपनी विवरण, प्रोसेसर स्थान/समझौते, अवधियाँ और स्थानीय अनुसूचियाँ सत्यापित हों।",
+  "download": "विद्यालय गोपनीयता परिशिष्ट डाउनलोड करें (अंग्रेज़ी PDF ड्राफ़्ट)",
+  "providerNote": "बाहरी प्रदाताओं की अपनी नीतियाँ हैं। सामान्य बाहरी लिंक स्वयं इन सेवाओं को यहाँ एम्बेड नहीं करते।",
+  "rows": [
+    {
+      "identifier": "hosting",
+      "provider": "Lovable",
+      "category": "necessary",
+      "type": "HTTP कुकी · आवश्यक",
+      "purpose": "पृष्ठों को एक ही प्रकाशित संस्करण पर रखता है। आगंतुक की जानकारी नहीं।",
+      "duration": "7 दिनों के भीतर समाप्त।"
+    },
+    {
+      "identifier": "sb-<project-ref>-auth-token",
+      "provider": "Supabase / App",
+      "category": "necessary",
+      "type": "स्थानीय संग्रहण · आवश्यक",
+      "purpose": "साइन-इन खाते का सत्र बनाए रखता है।",
+      "duration": "हटाने/साइन आउट तक स्थानीय डेटा रहता है; Supabase सत्र की वैधता और नवीनीकरण नियंत्रित करता है।"
+    },
+    {
+      "identifier": "cookie_consent_analytics; cookie_consent_advertising; cookie_consent",
+      "provider": "App",
+      "category": "necessary",
+      "type": "स्थानीय संग्रहण · सहमति",
+      "purpose": "हर उद्देश्य का विकल्प और पुरानी अस्वीकृति याद रखता है। अभी सूची में ऐप का कोई विज्ञापन ट्रैकर नहीं है।",
+      "duration": "अस्वीकृति के 183 दिनों या स्वीकृति के 365 दिनों बाद फिर पूछता है; पुरानी प्रविष्टियाँ रह सकती हैं।"
+    },
+    {
+      "identifier": "app-language; theme; accessibility-high-contrast; accessibility-large-text; accessibility-reduced-motion",
+      "provider": "App",
+      "category": "preferences",
+      "type": "स्थानीय संग्रहण · प्राथमिकताएँ",
+      "purpose": "रूप और सुलभता के विकल्प याद रखता है।",
+      "duration": "बदलने या ब्राउज़र डेटा मिटाने तक; स्वतः समाप्ति नहीं।"
+    },
+    {
+      "identifier": "post_auth_plan; post_auth_redirect; song_checkout_receipt; mls:signup-receipt:<email>",
+      "provider": "App",
+      "category": "necessary",
+      "type": "सत्र संग्रहण · आवश्यक",
+      "purpose": "साइन-इन के बाद का गंतव्य, चुनी योजना और अस्थायी खरीद/पुष्टि प्रमाण रखता है।",
+      "duration": "उपयोग/हटाने या टैब सत्र समाप्त होने तक; बहाल टैब संग्रहण बहाल कर सकते हैं।"
+    },
+    {
+      "identifier": "school:draft:*; school:outbox",
+      "provider": "App",
+      "category": "necessary",
+      "type": "स्थानीय संग्रहण · विद्यालय का काम",
+      "purpose": "शिक्षक का असहेजा पाठ रखता है और अवलोकन/प्रगति को साइन-इन उपयोगकर्ता के अनुसार सिंक की कतार में रखता है।",
+      "duration": "ड्राफ़्ट सहेजने/मिटाने या साइन आउट तक; कतार प्रक्रिया तक। सिंक बाकी हो तो न मिटाएँ।"
+    },
+    {
+      "identifier": "mls:offline-media; mls:offline-media-access; mls-offline-media-v1; mls:lesson-vault-access; mls-lesson-vault-v1",
+      "provider": "App",
+      "category": "offline",
+      "type": "स्थानीय संग्रहण और Cache Storage · ऑफ़लाइन",
+      "purpose": "चुना मीडिया और अंतिम पहुँच जाँच रखता है। पाठ, फोटो और कोड कैश भी ऑफ़लाइन उपयोग देते हैं।",
+      "duration": "आखिरी सफल अनुमति जाँच से 7 दिन ऑफ़लाइन पहुँच; समाप्ति हर कैश बाइट नहीं मिटाती। साइन आउट, पहुँच खोने या हटाने पर संरक्षित सामग्री मिटती है।"
+    },
+    {
+      "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",
+      "provider": "App",
+      "category": "necessary",
+      "type": "स्थानीय संग्रहण · खाते की स्थिति",
+      "purpose": "चुना बच्चा, शुरुआती सेटअप और कैश किया पहुँच/खरीद स्थिति याद रखता है; सर्वर पहुँच तय करता है।",
+      "duration": "अपडेट, हटाने या ब्राउज़र डेटा मिटाने तक; एकसमान समाप्ति नहीं।"
+    },
+    {
+      "identifier": "pwa-installed; pwa-install-banner-dismissed; readiness-offer-dismissed",
+      "provider": "App",
+      "category": "preferences",
+      "type": "स्थानीय संग्रहण · प्राथमिकताएँ",
+      "purpose": "इंस्टॉलेशन और बंद किए ऑफ़र याद रखता है।",
+      "duration": "हटाने या ब्राउज़र डेटा मिटाने तक; बंद करने के विकल्प स्वतः समाप्त नहीं होते।"
+    },
+    {
+      "identifier": "mlsa_anon_id; feature_*_used",
+      "provider": "App / Supabase",
+      "category": "analytics",
+      "type": "स्थानीय संग्रहण · विश्लेषण",
+      "purpose": "उपयोग घटनाओं के लिए यादृच्छिक पहचान रखता है, जिसे खाते से जोड़ा जा सकता है। फ़ीचर संकेत उपयोग याद रखते हैं।",
+      "duration": "अभी ब्राउज़र में स्वतः समाप्ति नहीं। अस्वीकृति सहमति-निर्भर घटनाएँ रोकती है, पहचान अपने आप नहीं मिटाती।"
+    },
+    {
+      "identifier": "_ga; _ga_<measurement-id>",
+      "provider": "Google Analytics",
+      "category": "analytics",
+      "type": "HTTP कुकी · विश्लेषण",
+      "purpose": "उपयोग मापकर Google को भेजता है। पहचानकर्ता गुमनामी की गारंटी नहीं हैं। सहमति अस्वीकार होने पर भी बिना कुकी संकेत जा सकते हैं।",
+      "duration": "Google की सामान्य कुकी अवधि 2 वर्ष तक हो सकती है और उपयोग से बढ़ सकती है; वास्तविक सेटिंग की जाँच आवश्यक है। अस्वीकृति पुरानी कुकी हमेशा नहीं मिटाती।"
+    },
+    {
+      "identifier": "Lovable",
+      "provider": "Lovable",
+      "category": "cookieless",
+      "type": "सर्वर पर · डिवाइस संग्रहण नहीं",
+      "purpose": "सभी आगंतुकों की मूल यात्रा गिनता है; जहाँ पहले अनुमति माँगी जाती है, क्लिक सहमति की प्रतीक्षा करते हैं। कुकी, डिवाइस संग्रहण या सहेजे IP पते नहीं।",
+      "duration": "विस्तृत आँकड़े: 90 दिन; दैनिक सारांश: 1 वर्ष।"
+    },
+    {
+      "identifier": "Stripe",
+      "provider": "Stripe",
+      "category": "external",
+      "type": "बाहरी भुगतान · प्रदाता संग्रहण",
+      "purpose": "इस साइट के बाहर Stripe Checkout में भुगतान और धोखाधड़ी जाँच करता है।",
+      "duration": "Stripe नियंत्रित करता है; उसकी कुकी नीति देखें।"
+    },
+    {
+      "identifier": "YouTube",
+      "provider": "Google / YouTube",
+      "category": "external",
+      "type": "एम्बेडेड प्लेयर · प्रदाता संग्रहण",
+      "purpose": "वीडियो चलाने पर Google/YouTube से संपर्क होता है और उनका संग्रहण इस्तेमाल हो सकता है। प्लेयर youtube.com का उपयोग करता है; उन्नत गोपनीयता मोड की गारंटी नहीं।",
+      "duration": "Google/YouTube नियंत्रित करता है; उनकी नीतियाँ देखें।"
+    }
+  ]
+}

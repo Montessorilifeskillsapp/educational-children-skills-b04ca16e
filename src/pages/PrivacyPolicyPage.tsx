@@ -9,6 +9,8 @@ import { Download } from 'lucide-react';
 import { policyEn, type PrivacyPolicy } from '@/content/privacy/policy.en';
 import { Block } from '@/components/legal/LegalText';
 import { hasPolicyTranslation, loadPolicy } from '@/content/privacy/loadPolicy';
+import { CookieInventory, SchoolAddendumDownload } from '@/components/legal/StorageInventory';
+import { inventoryEn, loadStorageInventory } from '@/content/legal/storageInventory';
 
 const PrivacyPolicyPage: React.FC = () => {
   const navigate = useNavigate();
@@ -16,11 +18,12 @@ const PrivacyPolicyPage: React.FC = () => {
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').slice(0, 2);
   const [policy, setPolicy] = useState<PrivacyPolicy>(policyEn);
   const [shownLang, setShownLang] = useState('en');
+  const [inventory, setInventory] = useState(inventoryEn);
 
   useEffect(() => {
     let alive = true;
-    if (!hasPolicyTranslation(lang)) { setPolicy(policyEn); setShownLang('en'); return; }
-    void loadPolicy(lang).then((p) => { if (alive) { setPolicy(p); setShownLang(p === policyEn ? 'en' : lang); } });
+    if (!hasPolicyTranslation(lang)) { setPolicy(policyEn); setInventory(inventoryEn); setShownLang('en'); return; }
+    void Promise.all([loadPolicy(lang), loadStorageInventory(lang)]).then(([p, storage]) => { if (alive) { setPolicy(p); setInventory(storage); setShownLang(p === policyEn ? 'en' : lang); } });
     return () => { alive = false; };
   }, [lang]);
 
@@ -48,6 +51,7 @@ const PrivacyPolicyPage: React.FC = () => {
                     <Download className="h-4 w-4" aria-hidden="true" /> {policy.compliance.pdf}
                   </a>
                   <a href="#schools-student-records" className="font-medium text-primary hover:underline">{policy.compliance.readBelow}</a>
+                  <a href="#school-addendum" className="font-medium text-foreground hover:underline">{inventory.draftTitle}</a>
                 </div>
               </section>
 
@@ -55,8 +59,10 @@ const PrivacyPolicyPage: React.FC = () => {
                 <section key={i} id={section.id} className={`mb-8${section.id ? ' scroll-mt-24' : ''}`}>
                   {section.title && <h2 className="text-xl font-semibold mb-4">{section.title}</h2>}
                   {section.blocks.map((block, j) => <Block key={j} block={block} lang={shownLang} />)}
+                  {section.id === 'cookie-storage' && <CookieInventory doc={inventory} />}
                 </section>
               ))}
+              <SchoolAddendumDownload doc={inventory} />
             </CardContent>
           </Card>
         </div>

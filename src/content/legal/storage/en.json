@@ -1,0 +1,129 @@
+{
+  "title": "Cookie and device-storage inventory",
+  "intro": "This inventory covers cookies, local/session storage and offline caches. Necessary storage supports requested services; preferences remember your choices; analytics follows the choices described above. Clearing browser data removes local copies and may sign you out or remove unsynced work. Storage duration is not the same as server-record retention.",
+  "headers": [
+    "Identifier / provider",
+    "Storage and category",
+    "Purpose",
+    "Duration / removal"
+  ],
+  "settings": "Cookie settings",
+  "draftTitle": "School student data privacy addendum",
+  "draftNote": "English review draft — not signed, not effective and not a compliance certification. Company details, processor locations/agreements, retention and jurisdiction-specific schedules must be verified before signature.",
+  "download": "Download school privacy addendum (English draft PDF)",
+  "providerNote": "External providers maintain their own policies. Ordinary external links do not by themselves embed those providers here.",
+  "rows": [
+    {
+      "identifier": "hosting",
+      "provider": "Lovable",
+      "category": "necessary",
+      "type": "HTTP cookie · necessary",
+      "purpose": "Keeps page loads on the same published version. No visitor information.",
+      "duration": "Expires within 7 days."
+    },
+    {
+      "identifier": "sb-<project-ref>-auth-token",
+      "provider": "Supabase / App",
+      "category": "necessary",
+      "type": "Local storage · necessary",
+      "purpose": "Maintains the signed-in account session.",
+      "duration": "Local data persists until removed/sign-out; session validity and refresh are controlled by Supabase."
+    },
+    {
+      "identifier": "cookie_consent_analytics; cookie_consent_advertising; cookie_consent",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Local storage · consent",
+      "purpose": "Remembers per-purpose choices and any older refusal. No advertising tracker is currently listed in this app inventory.",
+      "duration": "Ask again after 183 days following refusal or 365 days following acceptance; old local entries may remain."
+    },
+    {
+      "identifier": "app-language; theme; accessibility-high-contrast; accessibility-large-text; accessibility-reduced-motion",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Local storage · preferences",
+      "purpose": "Remembers appearance and accessibility choices.",
+      "duration": "Until changed or browser data is cleared; no automatic expiry."
+    },
+    {
+      "identifier": "post_auth_plan; post_auth_redirect; song_checkout_receipt; mls:signup-receipt:<email>",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Session storage · necessary",
+      "purpose": "Preserves the intended sign-in destination, selected plan and temporary purchase/confirmation proof.",
+      "duration": "Until consumed/removed or the browser tab session ends; restored tabs may restore session storage."
+    },
+    {
+      "identifier": "school:draft:*; school:outbox",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Local storage · classroom work",
+      "purpose": "Keeps unsaved teacher text and queues observations/progress for synchronization, scoped to the signed-in user.",
+      "duration": "Drafts until saved/cleared or sign-out; queued items until processed. Do not clear while work is waiting to sync."
+    },
+    {
+      "identifier": "mls:offline-media; mls:offline-media-access; mls-offline-media-v1; mls:lesson-vault-access; mls-lesson-vault-v1",
+      "provider": "App",
+      "category": "offline",
+      "type": "Local storage and Cache Storage · offline",
+      "purpose": "Stores selected media and the latest access check. Saved lesson text and photo/code caches also support offline use.",
+      "duration": "Offline access lasts 7 days after the last successful entitlement check; access expiry does not itself erase every cached byte. Sign-out/access-loss/removal paths purge protected content."
+    },
+    {
+      "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",
+      "provider": "App",
+      "category": "necessary",
+      "type": "Local storage · account state",
+      "purpose": "Remembers the selected family child, onboarding state and cached access/purchase state; server checks determine access.",
+      "duration": "Until updated, removed or browser data is cleared; no uniform expiry."
+    },
+    {
+      "identifier": "pwa-installed; pwa-install-banner-dismissed; readiness-offer-dismissed",
+      "provider": "App",
+      "category": "preferences",
+      "type": "Local storage · preferences",
+      "purpose": "Remembers installation and offer dismissal choices.",
+      "duration": "Until removed or browser data is cleared; dismissal choices have no automatic expiry."
+    },
+    {
+      "identifier": "mlsa_anon_id; feature_*_used",
+      "provider": "App / Supabase",
+      "category": "analytics",
+      "type": "Local storage · analytics",
+      "purpose": "Uses a random visitor identifier for app usage events, which can be associated with a signed-in account. Feature-use flags remember whether a feature was used.",
+      "duration": "No automatic browser expiry currently enforced. Refusal stops consent-dependent events; it does not automatically erase this identifier."
+    },
+    {
+      "identifier": "_ga; _ga_<measurement-id>",
+      "provider": "Google Analytics",
+      "category": "analytics",
+      "type": "HTTP cookies · analytics",
+      "purpose": "Measures usage and sends usage data to Google. These identifiers are not a guarantee of anonymous data. Denied Google Consent Mode can still send cookieless signals.",
+      "duration": "Google default cookie lifetime may be up to 2 years and refreshed by use; actual configuration requires verification. Refusal does not necessarily delete existing cookies."
+    },
+    {
+      "identifier": "Lovable",
+      "provider": "Lovable",
+      "category": "cookieless",
+      "type": "Server-side · no device storage",
+      "purpose": "Counts basic visit statistics for every visitor; clicks wait for consent where the banner asks first. No cookies, device storage or retained IP addresses.",
+      "duration": "Detailed statistics: 90 days; daily summaries: 1 year."
+    },
+    {
+      "identifier": "Stripe",
+      "provider": "Stripe",
+      "category": "external",
+      "type": "External checkout · provider storage",
+      "purpose": "Processes payments and fraud checks on Stripe Checkout, outside this site.",
+      "duration": "Controlled by Stripe; see its cookie policy."
+    },
+    {
+      "identifier": "YouTube",
+      "provider": "Google / YouTube",
+      "category": "external",
+      "type": "Embedded player · provider storage",
+      "purpose": "Playing an embedded video contacts Google/YouTube and may use provider cookies/storage. The current player uses youtube.com, not guaranteed privacy-enhanced mode.",
+      "duration": "Controlled by Google/YouTube; see its policies."
+    }
+  ]
+}
