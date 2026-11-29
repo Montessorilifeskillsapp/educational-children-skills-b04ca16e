@@ -8,7 +8,7 @@
 - Materials-list thumbnails resolve from a local exact-name item-photo registry, not from affiliate product pages or activity scenes. Why: listings change; wrong photos mislead.
 - Native subscriptions use four stable products (`premium_monthly`, `premium_annual`, `family_monthly`, `family_annual`) and preserve independent valid web/store access. Why: tier identity and allowance must not depend on price matching.
 - School Portal lives in `src/components/school/` with lazy `/school` and `/admin/schools` routes; school tables are member-read-only via RLS and all writes go through the `school-portal` edge function (role rules in its `rules.ts`). Why: keeps schools isolated from family data and the rest of the app unchanged.
-- School invitations use the runtime-independent invitations helper and may carry same-school classroom_ids that are assigned on acceptance; email queue acceptance is separate from saving a school/invite, and acceptance follows a successful membership write. Why: failed email or membership writes must not masquerade as successful onboarding.
+- School invitations use the runtime-independent helper for shared links and same-school classroom_ids assigned on acceptance; acceptance follows a successful membership write. Why: links never grant access and failed writes must not consume invitations.
 - Staff detection reads own school_members rows directly (`me` accepts invites in background); staff land on /school; `portalCache.ts` prewarms. Why: no cold-start waits.
 
 - School observations, student dialogs, data refreshes, parent reports, the global `ClassroomDrawer`, child profile writes and the child form: see `src/components/school/AGENTS.md`.

@@ -66,10 +66,10 @@ export default function StaffTab({ schoolId, members, invites, classrooms, staff
   };
   const run = async (body: Record<string, unknown>, ok?: string) => {
     try {
-      const result = await schoolCall<{ invitation?: { queued: boolean; error: string | null } }>(body);
+      const result = await schoolCall<{ invitation?: { delivery: 'shared_link'; link: string | null; error: string | null } }>(body);
       if (body.action === 'invite') {
         setInviteWarning(result.invitation?.error ?? null);
-        toast({ title: result.invitation?.queued ? t('school.st.queued') : t('school.st.saved'), description: result.invitation?.error ?? t('school.st.unconfirmed'), variant: result.invitation?.error ? 'destructive' : 'default' });
+        toast({ title: t('school.st.saved'), description: result.invitation?.error ?? t('school.st.unconfirmed'), variant: result.invitation?.error ? 'destructive' : 'default' });
       } else if (ok) toast({ title: ok });
       onChange(); return true;
     }
@@ -174,11 +174,10 @@ export default function StaffTab({ schoolId, members, invites, classrooms, staff
               {invites.map((i) => (
                 <li key={i.id} className="p-4 flex items-center justify-between gap-3 flex-wrap">
                   <div>
-                    <p className="text-lg">{i.email} <Badge variant="outline" className="ml-1 text-sm">{ROLE_LABEL[i.role]}</Badge></p>
-                    {!!i.classroom_ids?.length && <p className="text-muted-foreground">{t('school.st.joins', { rooms: classrooms.filter((c) => i.classroom_ids!.includes(c.id)).map((c) => c.name).join(', ') })}</p>}
+                    <div className="flex flex-wrap items-center gap-1 text-lg"><span className="break-all">{i.email}</span><Badge variant="outline" className="text-sm">{ROLE_LABEL[i.role]}</Badge></div>
+                    {!!i.classroom_ids?.length && <p className="text-muted-foreground">{t('school.st.joins', { rooms: classrooms.filter((c) => i.classroom_ids?.includes(c.id)).map((c) => c.name).join(', ') })}</p>}
                   </div>
                   <div className="flex gap-2 flex-wrap">
-                    <Button variant="outline" onClick={() => run({ action: 'invite', school_id: schoolId, email: i.email, role: i.role, classroom_ids: i.classroom_ids ?? [] })}>{t('school.st.resend')}</Button>
                     <Button variant="outline" onClick={() => copyInvite(i.email, i.role)}>{t('school.st.copy')}</Button>
                     <Button variant="ghost" onClick={() => setPending({ title: t('school.st.cancelQ', { email: i.email }), body: t('school.st.cancelBody'), action: t('school.st.cancelInvite'), run: () => run({ action: 'invite_cancel', id: i.id }, t('school.st.cancelled')) })}>{t('shared.cancel')}</Button>
                   </div>

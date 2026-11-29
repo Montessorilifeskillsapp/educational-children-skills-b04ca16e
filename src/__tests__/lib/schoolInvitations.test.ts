@@ -1,18 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
-import { acceptSchoolInvite, queueSchoolInvite } from '../../../supabase/functions/school-portal/invitations';
+import { acceptSchoolInvite, sharedSchoolInvite } from '../../../supabase/functions/school-portal/invitations';
 
 describe('school invitation delivery', () => {
-  it.each([
-    { data: null, error: new Error('Unavailable') },
-    { data: { success: false, reason: 'email_suppressed' }, error: null },
-    { data: { success: true }, error: null },
-  ])('does not confirm an unaccepted email request', async (response) => {
-    const admin = { functions: { invoke: vi.fn().mockResolvedValue(response) } };
-    expect((await queueSchoolInvite(admin, 'staff@example.com', 'School', 'teacher', 'key')).queued).toBe(false);
+  it('returns a shared sign-in link without granting membership', () => {
+    expect(sharedSchoolInvite('https://montessorilifeskillsapp.com')).toEqual({ delivery: 'shared_link', link: 'https://montessorilifeskillsapp.com/auth?redirect=%2Fschool', error: null });
   });
-  it('confirms only explicit email queue acceptance', async () => {
-    const admin = { functions: { invoke: vi.fn().mockResolvedValue({ data: { success: true, queued: true }, error: null }) } };
-    expect(await queueSchoolInvite(admin, 'staff@example.com', 'School', 'teacher', 'key')).toEqual({ queued: true, error: null });
+  it('never creates a link to a caller-controlled host', () => {
+    expect(new URL(sharedSchoolInvite('https://attacker.example').link).hostname).toBe('id-preview--cad132a6-4b28-41b0-93d9-ba4b9938bbc8.lovable.app');
   });
 });
 

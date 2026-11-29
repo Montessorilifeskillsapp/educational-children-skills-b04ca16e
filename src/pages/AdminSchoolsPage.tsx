@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuthContext } from '@/components/AuthProvider';
 import { supabase } from '@/integrations/supabase/client';
 import { ROLE_LABEL, schoolCall, SchoolRole } from '@/components/school/api';
+import { Copy } from 'lucide-react';
 
 interface School { id: string; name: string; contact_email: string | null; seat_limit: number; active: boolean }
 interface Row { school_id: string; email: string; role: SchoolRole; accepted_at?: string | null }
@@ -37,14 +38,22 @@ export default function AdminSchoolsPage() {
 
   const save = async () => {
     if (!draft?.name?.trim()) return;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.contact_email?.trim() ?? '')) { toast({ title: 'School email required', description: "Enter the school's own email address. Parent reports are sent from the school's email.", variant: 'destructive' }); return; }
+    const contactEmail = draft.contact_email?.trim() ?? '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) { toast({ title: 'School email required', description: "Enter the school's own email address. Parent reports are sent from the school's email.", variant: 'destructive' }); return; }
     try {
-      const result = await schoolCall<{ invitation?: { queued: boolean; error: string | null } }>({ action: 'admin_school_save', id: draft.id, name: draft.name.trim(), contact_email: draft.contact_email!.trim(),
+      const result = await schoolCall<{ invitation?: { delivery: 'shared_link'; link: string | null; error: string | null } }>({ action: 'admin_school_save', id: draft.id, name: draft.name.trim(), contact_email: contactEmail,
         seat_limit: Number(draft.seat_limit) || 30, active: draft.active ?? true, first_admin_email: draft.first_admin_email?.trim() || undefined });
       setInviteWarning(result.invitation?.error ?? null);
-      toast({ title: 'School saved', description: result.invitation?.queued ? 'Invitation queued for email, not yet confirmed delivered.' : result.invitation?.error ?? undefined, variant: result.invitation?.error ? 'destructive' : 'default' });
+      toast({ title: 'School saved', description: result.invitation?.error ?? (result.invitation ? 'Invitation saved. Copy the invitation below to share it.' : undefined), variant: result.invitation?.error ? 'destructive' : 'default' });
       setDraft(null); load();
     } catch (e) { toast({ title: 'Could not save', description: (e as Error).message, variant: 'destructive' }); }
+  };
+
+  const copyInvite = async (school: School, invite: Row) => {
+    const link = `${window.location.origin}/auth?redirect=%2Fschool`;
+    const text = `You're invited to join ${school.name} on Montessori Life Skills as ${ROLE_LABEL[invite.role]}.\n\nOpen ${link} and sign in or create an account with ${invite.email}.`;
+    try { await navigator.clipboard.writeText(text); toast({ title: 'Invitation copied' }); }
+    catch { toast({ title: 'Could not copy', description: text }); }
   };
 
   const remove = async (s: School) => {
@@ -94,7 +103,7 @@ export default function AdminSchoolsPage() {
           <CardContent className="text-sm text-muted-foreground space-y-1">
             <p>{s.seat_limit} places per classroom{s.contact_email ? ` · ${s.contact_email}` : ''}</p>
             {data.members.filter((m) => m.school_id === s.id).map((m) => <p key={m.email}>{m.email} · {ROLE_LABEL[m.role]}</p>)}
-            {data.invites.filter((i) => i.school_id === s.id && !i.accepted_at).map((i) => <p key={i.email}>{i.email} · {ROLE_LABEL[i.role]} · pending sign-in</p>)}
+            {data.invites.filter((i) => i.school_id === s.id && !i.accepted_at).map((i) => <div key={i.email} className="flex flex-wrap items-center justify-between gap-2"><p className="min-w-0 break-words">{i.email} · {ROLE_LABEL[i.role]} · pending sign-in</p><Button size="sm" variant="outline" onClick={() => copyInvite(s, i)}><Copy className="mr-2 h-4 w-4" />Copy invitation</Button></div>)}
           </CardContent>
         </Card>
       ))}

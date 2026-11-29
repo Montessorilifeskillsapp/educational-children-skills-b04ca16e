@@ -1,7 +1,3 @@
-const ROLE_LABEL: Record<string, string> = { school_admin: 'School Admin', teacher: 'Teacher', assistant: 'Assistant' };
-
-// Saving an invitation and delivering its email are separate outcomes.
-// deno-lint-ignore no-explicit-any
 // Invites sent from the live site link to the live site; anything else (editor preview,
 // preview domains) links to the shareable preview where the portal already exists.
 export function portalBase(origin: string | null | undefined): string {
@@ -15,23 +11,9 @@ export function portalBase(origin: string | null | undefined): string {
   return preview
 }
 
-export async function queueSchoolInvite(admin: any, to: string, schoolName: string, role: string, key: string, origin?: string | null) {
-  const base = portalBase(origin)
-  const link = `${base}/auth?redirect=%2Fschool`
-  const shown = base.replace(/^https:\/\//, '') + '/school'
-  try {
-    const { data, error } = await admin.functions.invoke('send-transactional-email', {
-      body: { templateName: 'school-notice', recipientEmail: to, idempotencyKey: key, templateData: {
-        title: `You're invited to ${schoolName}`,
-        body: `Welcome! You've been added to ${schoolName} on Montessori Life Skills as ${ROLE_LABEL[role]}.\nHow to sign in:\n1. Tap "Open School Portal" below (or go to ${shown}).\n2. Sign in with this email address (${to}). Already have a Montessori Life Skills login? Use it. New here? Choose "Sign up" and create your own password.\n3. Your school access is added automatically once you're signed in.\nNo separate school password is issued. Questions? Reply to this email or write to montessorilifeskills@gmail.com.`,
-        cta: 'Open School Portal', url: link,
-      } },
-    });
-    if (!error && data?.success === true && data?.queued === true) return { queued: true, error: null };
-  } catch {
-    // Preserve the saved invitation when the email service is unavailable.
-  }
-  return { queued: false, error: `Invitation saved, but its email could not be queued. Share ${link} directly. They must sign in or create an account using the invited email address; no separate school password is issued.` };
+// Links carry no credentials; confirmed invited-email ownership grants membership.
+export function sharedSchoolInvite(origin?: string | null) {
+  return { delivery: 'shared_link' as const, link: `${portalBase(origin)}/auth?redirect=%2Fschool`, error: null };
 }
 
 // Never consume an invitation before its membership write succeeds.

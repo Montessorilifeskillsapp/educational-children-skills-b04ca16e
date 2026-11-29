@@ -1,6 +1,7 @@
 # Roadmap
 - [x] Deploy four November 29 fixes: separate song previews, creator-proof confirmation resend, retired add-on purchases, and per-request online video access checks; 475 tests pass and live anonymous guards/sample playback verified.
-- [ ] Close both invitation-email findings (awaiting owner's choice between shared invitation links and retaining automatic email delivery; neither finding ignored).
+- [x] Close both invitation-email findings with owner-approved shared links; school-portal deployed, both handlers and manual staff copy tested, 479 tests pass. Live database triggers and notification job have no invitation mail path.
+- [ ] Verify staff/first-admin shared invitations with real signed-in accounts (user-managed authentication cannot mint a session); publish the updated invitation controls.
 - [ ] Verify real signed-in signup/resend and paid video playback/revocation (external Supabase cannot mint a test session; no active activity videos currently available).
 - [ ] Publish the updated confirmation-resend control (server guard is deployed; preview sends the new signed receipt).
 - [ ] Repair pricing layout and complete prior-risk, functionality, interface and performance verification from the earlier request.

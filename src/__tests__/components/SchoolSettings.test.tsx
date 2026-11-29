@@ -8,6 +8,24 @@ vi.mock('@/components/AuthProvider', () => ({ useAuthContext: () => ({ user: { i
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
+it('saves a staff invitation and copies it for manual sharing', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+  const base = { schoolId: 'school', schoolName: 'School', members: [], invites: [], classrooms: [], staff: [], onChange: vi.fn() };
+  const { rerender } = render(<StaffTab {...base} />);
+  call.mockResolvedValue({ invitation: { delivery: 'shared_link', link: 'https://montessorilifeskillsapp.com/auth?redirect=%2Fschool', error: null } });
+  fireEvent.change(screen.getByPlaceholderText('Email they sign in with'), { target: { value: 'staff@example.com' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save invitation' }));
+  await waitFor(() => expect(base.onChange).toHaveBeenCalledTimes(1));
+  expect(call).toHaveBeenCalledWith({ action: 'invite', school_id: 'school', email: 'staff@example.com', role: 'teacher', classroom_ids: [] });
+  rerender(<StaffTab {...base} invites={[{ id: 'invite', email: 'staff@example.com', role: 'teacher', accepted_at: null }]} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Copy invitation' }));
+  await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+  expect(writeText.mock.calls[0][0]).toContain('staff@example.com');
+  expect(writeText.mock.calls[0][0]).toContain('/auth?redirect=%2Fschool');
+  expect(call).toHaveBeenCalledTimes(1);
+});
+
 it('shows late-loaded school information, saves once, and keeps it on refresh', async () => {
   const base = { schoolId: 'school', members: [], invites: [], classrooms: [], staff: [], onChange: vi.fn() };
   const { rerender } = render(<StaffTab {...base} />);

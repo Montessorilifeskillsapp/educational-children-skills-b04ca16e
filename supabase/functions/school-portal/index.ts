@@ -4,7 +4,7 @@ import { z } from 'npm:zod@3.23.8'
 import { Body } from './body.ts'
 import { sameClassroom, containsOnlyClassroomStudents } from './validation.ts'
 import { roleAllows, resolvePolicies, type SchoolRole, type SchoolPolicies } from './rules.ts'
-import { acceptSchoolInvite, queueSchoolInvite } from './invitations.ts'
+import { acceptSchoolInvite, sharedSchoolInvite } from './invitations.ts'
 import { parentOwnsRecord, exactEmailPattern } from './parentRecords.ts'
 import { canAcceptInvite } from '../_shared/identityRules.ts'
 
@@ -208,7 +208,7 @@ Deno.serve(async (req) => {
         const inviteEmail = b.email.toLowerCase()
         const { data: already } = await checked(admin.from('school_members').select('id').eq('school_id', b.school_id).ilike('email', exactEmailPattern(inviteEmail)).maybeSingle())
         if (already) return json({ error: 'This person is already on your staff. Change their role in the list below instead.' }, 400)
-        // Bound how many invitation emails one school can send per day.
+        // Bound invitation creation even though delivery is manual.
         const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
         const { count: recent } = await checked(admin.from('school_invites').select('id', { count: 'exact', head: true }).eq('school_id', b.school_id).gte('created_at', since))
         if ((recent ?? 0) >= 50) return json({ error: 'Your school has sent the maximum number of invitations for today. Please try again tomorrow.' }, 429)
@@ -219,9 +219,7 @@ Deno.serve(async (req) => {
         }
         const { error } = await checked(admin.from('school_invites').upsert({ school_id: b.school_id, email: inviteEmail, role: b.role, classroom_ids: roomIds, accepted_at: null }, { onConflict: 'school_id,email' }))
         if (error) throw error
-        const { data: school } = await checked(admin.from('schools').select('name').eq('id', b.school_id).single())
-        const delivery = await queueSchoolInvite(admin, inviteEmail, school.name, b.role, `${b.school_id}-${inviteEmail}-${Date.now()}`, req.headers.get('Origin'))
-        return json({ ok: true, invitation: delivery })
+        return json({ ok: true, invitation: sharedSchoolInvite(req.headers.get('Origin')) })
       }
       case 'invite_cancel': {
         const { data: inv } = await checked(admin.from('school_invites').select('school_id').eq('id', b.id).maybeSingle())
@@ -449,8 +447,8 @@ Deno.serve(async (req) => {
         if (b.first_admin_email) {
           const e = b.first_admin_email.toLowerCase()
           const { error: inviteError } = await admin.from('school_invites').upsert({ school_id: data.id, email: e, role: 'school_admin', accepted_at: null }, { onConflict: 'school_id,email' })
-          if (inviteError) return json({ school: data, invitation: { queued: false, error: 'School saved, but the invitation could not be saved. Edit this school to retry.' } })
-          invitation = await queueSchoolInvite(admin, e, data.name, 'school_admin', `${data.id}-${e}-${Date.now()}`, req.headers.get('Origin'))
+          if (inviteError) return json({ school: data, invitation: { delivery: 'shared_link', link: null, error: 'School saved, but the invitation could not be saved. Edit this school to retry.' } })
+          invitation = sharedSchoolInvite(req.headers.get('Origin'))
         }
         return json({ school: data, invitation })
       }
