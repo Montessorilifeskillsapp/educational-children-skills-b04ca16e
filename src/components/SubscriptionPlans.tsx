@@ -29,6 +29,7 @@ import ConsultationDialog from './ConsultationDialog';
 import PlanComparison from './PlanComparison';
 import { Trans, useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
+import CheckoutRights from '@/components/legal/CheckoutRights';
 
 // Plan constants keep English copy as identifiers; screen text comes from pricing.plans.<key>.
 const PLAN_KEYS: Record<string, string> = {
@@ -346,13 +347,11 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
     const pendingPlanId = sessionStorage.getItem('post_auth_plan');
     if (!['premium-monthly', 'premium-yearly', 'family-monthly', 'family-yearly'].includes(pendingPlanId ?? '')) return;
 
-    const pendingPlan = pendingPlanId === 'premium-yearly' ? PREMIUM_YEARLY
-      : pendingPlanId === 'family-yearly' ? FAMILY_YEARLY
-      : pendingPlanId === 'family-monthly' ? FAMILY_MONTHLY
-      : PREMIUM_MONTHLY;
     pendingCheckoutStarted.current = true;
     sessionStorage.removeItem('post_auth_plan');
-    void startStripeCheckout(pendingPlan);
+    // Restore selection, not consent: returning from sign-in must never auto-charge.
+    setBillingCycle(pendingPlanId?.endsWith('monthly') ? 'monthly' : 'yearly');
+    setTermsAccepted(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
@@ -575,6 +574,7 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
               />
             </span>
           </label>
+          <CheckoutRights />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
@@ -648,6 +648,7 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
                           : ''
                       }`}
                       variant={plan.id === 'free' || (!plan.popular && !plan.premium) ? 'outline' : 'default'}
+                      data-adult-action={plan.id !== 'free' ? 'purchase' : undefined}
                       onClick={() => handleSubscribe(plan)}
                       disabled={(currentPlan?.id === plan.id && plan.id !== 'free') || loading === plan.id || (plan.id !== 'free' && plan.id !== 'consultation' && !termsAccepted)}
                       aria-label={t('pricing.page.choose', { name: planText(plan).name })}

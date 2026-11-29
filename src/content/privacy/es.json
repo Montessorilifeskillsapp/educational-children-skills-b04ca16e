@@ -2,7 +2,7 @@
  "seoTitle": "Política de Privacidad - Montessori Life Skills",
  "seoDescription": "Nuestra política de privacidad describe cómo Montessori Life Skills recopila, utiliza y protege tu información personal cuando utilizas nuestro servicio.",
  "pageTitle": "Política de Privacidad",
- "updated": "Última actualización: 23 de noviembre de 2026",
+ "updated": "Última actualización: 29 de noviembre de 2026",
  "translationNote": "Esta traducción se proporciona para tu comodidad. Si difiere de la versión en inglés, prevalece la versión en inglés.",
  "compliance": {
   "title": "Cumplimiento normativo y privacidad en las escuelas",
@@ -273,7 +273,7 @@
      "h3": "Recuento de visitas de Lovable (sin cookies)"
     },
     {
-     "p": "Nuestro proveedor de alojamiento, Lovable, cuenta las visitas al sitio web publicado. No utiliza cookies, no almacena nada en Tu dispositivo, no conserva direcciones IP y no identifica a los visitantes. Registra las páginas visitadas, de dónde proceden los visitantes, su país, navegador, sistema operativo y tipo de dispositivo, cuánto tiempo permanecen, la rapidez con que se cargan las páginas y los errores. Estos datos se registran para cada visitante, sin cookies y sin identificar a nadie, independientemente de lo que elijas en el banner. Los datos detallados se conservan durante 90 días y los resúmenes diarios durante un año. Lovable recopila estos datos para nosotros. La [política de privacidad de Lovable](https://lovable.dev/privacy) explica cómo los trata."
+     "p": "Donde pedimos permiso primero, registramos clics solo después de que aceptes. En otros lugares, los registramos hasta que digas que no. Si tu navegador envía una señal de Control Global de Privacidad, nunca los registramos. Tu elección se guarda en tu navegador durante 6 meses después de rechazar y 12 meses después de aceptar. Nuestro proveedor de alojamiento, Lovable, cuenta las visitas al sitio web publicado. No utiliza cookies, no almacena nada en Tu dispositivo, no conserva direcciones IP y no identifica a los visitantes. Registra las páginas visitadas, de dónde proceden los visitantes, su país, navegador, sistema operativo y tipo de dispositivo, cuánto tiempo permanecen, la rapidez con que se cargan las páginas y los errores. Estos datos se registran para cada visitante, sin cookies y sin identificar a nadie, independientemente de lo que elijas en el banner. Los datos detallados se conservan durante 90 días y los resúmenes diarios durante un año. Lovable recopila estos datos para nosotros. La [política de privacidad de Lovable](https://lovable.dev/privacy) explica cómo los trata."
     },
     {
      "h3": "Google Analytics (cookies, solo con consentimiento cuando sea obligatorio)"
@@ -292,6 +292,7 @@
     },
     {
      "ul": [
+      "Nuestro proveedor de alojamiento instala una cookie estrictamente necesaria. Garantiza que cada página que cargues pertenezca a la misma versión del sitio. No contiene información sobre ti y caduca en un máximo de 7 días.",
       "**Inicio de sesión:** nuestro proveedor de cuentas, Supabase, mantiene Tu sesión iniciada en Tu navegador. Si inicias sesión con Google o Apple, esa empresa nos confirma Tu identidad.",
       "**Configuración y uso sin conexión:** la configuración de Tu aplicación, los borradores no guardados, Tus preferencias de cookies y las lecciones, fotos, videos y canciones guardados para su uso sin conexión se almacenan en Tu dispositivo.",
       "**Pagos:** los pagos en la web se realizan en la página de pago propia de Stripe, que instala sus propias cookies conforme a la política de privacidad de Stripe.",

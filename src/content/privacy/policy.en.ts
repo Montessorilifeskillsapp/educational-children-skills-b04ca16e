@@ -27,7 +27,7 @@ export const policyEn: PrivacyPolicy = {
   seoTitle: 'Privacy Policy - Montessori Life Skills',
   seoDescription: 'Our privacy policy describes how Montessori Life Skills collects, uses, and protects your personal information when you use our service.',
   pageTitle: 'Privacy Policy',
-  updated: 'Last updated: November 23, 2026',
+  updated: 'Last updated: November 29, 2026',
   translationNote: 'This translation is provided for convenience. If it differs from the English version, the English version applies.',
   compliance: {
     title: 'School Compliance and Privacy',
@@ -159,13 +159,14 @@ export const policyEn: PrivacyPolicy = {
     { title: 'Cookies, Visit Counting and Your Choices', blocks: [
       { p: 'The first time You visit from the European Union, the European Economic Area, the United Kingdom, Switzerland, Canada, China, Brazil, India, Kenya, Uganda or South Korea (or from a place We cannot identify), We show a banner asking about analytics. Everywhere else analytics is on unless You turn it off. You can change Your choice at any time with the [[cookies|Cookie settings]] link, which is also at the bottom of the home page. Your choice is saved in Your browser for up to 12 months. If Your browser sends a Global Privacy Control signal, We treat it as a refusal.' },
       { h3: 'Visit counting by Lovable (no cookies)' },
-      { p: "Our hosting provider, Lovable, counts visits to the published website. It uses no cookies, stores nothing on Your device, does not keep IP addresses and does not identify visitors. It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, and errors. These are recorded for every visitor, without cookies and without identifying anyone, whatever You choose on the banner. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us. [Lovable's privacy policy](https://lovable.dev/privacy) explains how it handles it." },
+      { p: "Where we ask first, we record clicks only after you accept. Elsewhere, we record them until you say no. If your browser sends a Global Privacy Control signal, we never record them. Your choice is saved in your browser for 6 months after you reject and 12 months after you accept. Our hosting provider, Lovable, counts visits to the published website. It uses no cookies, stores nothing on Your device, does not keep IP addresses and does not identify visitors. It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, and errors. These are recorded for every visitor, without cookies and without identifying anyone, whatever You choose on the banner. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us. [Lovable's privacy policy](https://lovable.dev/privacy) explains how it handles it." },
       { h3: 'Google Analytics (cookies, only with consent where required)' },
       { p: 'Google Analytics sets cookies (named `_ga`) to measure how the website is used, and sends that usage data to Google. For visitors in the European Union, the European Economic Area, the United Kingdom, Switzerland, Quebec, China, Brazil, India, Kenya, Uganda and South Korea it runs without cookies until You accept analytics. Elsewhere, including the rest of Canada, it runs until You reject. If You reject, it runs without cookies. It is switched off entirely in the School Portal and on admin pages.' },
       { h3: 'Our own usage records (only with consent where required)' },
       { p: 'With Your consent where required, the app records which pages and activities are opened and steps such as starting a plan purchase, stored in our own database with a random visitor number kept in Your browser and, if You are signed in, Your account. We use this only to improve the app.' },
       { h3: 'Necessary storage (always on)' },
       { ul: [
+        "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.",
         '**Sign-in:** our account provider, Supabase, keeps Your sign-in session in Your browser. If You sign in with Google or Apple, that company confirms Your identity to us.',
         '**Settings and offline use:** Your app settings, unsaved drafts, Your cookie choices and saved lessons, photos, videos and songs for offline use are stored on Your device.',
         "**Payments:** web payments happen on Stripe's own checkout page, which sets its own cookies under Stripe's privacy policy.",

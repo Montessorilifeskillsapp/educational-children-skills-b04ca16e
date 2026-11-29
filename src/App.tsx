@@ -42,6 +42,7 @@ const UnsubscribePage = lazy(() => import("./pages/UnsubscribePage"));
 import AppUpdateDialog from "@/components/AppUpdateDialog";
 import InstallBanner from "@/components/InstallBanner";
 import CookieConsent from "@/components/consent/CookieConsent";
+import ParentalGate from "@/components/ParentalGate";
 const NotFound = lazy(() => import("./pages/NotFound"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const ClassroomSetupPage = lazy(() => import("./pages/ClassroomSetupPage"));
@@ -117,6 +118,7 @@ const App = () => {
                         <ClassroomDrawerGate />
                         {!Capacitor.isNativePlatform() && <InstallBanner />}
                         <CookieConsent />
+                        <ParentalGate />
                         <ReadinessOffer />
                         <ErrorBoundary>
                         <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center" role="status"><LoadingSpinner size="lg" /></div>}>

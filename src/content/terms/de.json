@@ -2,7 +2,7 @@
   "seoTitle": "Nutzungsbedingungen - Montessori Learning App",
   "seoDescription": "Nutzungsbedingungen und Nutzervereinbarung für unsere Montessori-Lern-App. Erfahren Sie mehr über Ihre Rechte und Pflichten.",
   "pageTitle": "Nutzungsbedingungen",
-  "updated": "Zuletzt aktualisiert: {{date}}",
+  "updated": "Zuletzt aktualisiert: 29. November 2026",
   "translationNote": "Diese Übersetzung dient Ihrer Bequemlichkeit. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.",
   "sections": [
     {
@@ -123,7 +123,7 @@
           "h3": "Kerrys Montessori-Lieder"
         },
         {
-          "p": "Kerry Howard behält die Rechte an ihren eigenen Liedern und Aufnahmen. Der Kauf der Liedersammlung für die Familie ermöglicht es Ihrer Familie, die vollständigen Lieder über die App zu streamen. Kostenlose Hörproben sind ohne Kauf verfügbar. Keine der beiden Zugangsoptionen erlaubt es, die Lieder herunterzuladen, zu kopieren, aufzunehmen, weiterzuverbreiten, weiterzuverkaufen oder in einem anderen Produkt oder einer anderen Veröffentlichung zu verwenden. Der Kauf des Familienzugangs gewährt weder eine Schullizenz noch Rechte zur Nutzung von Namen oder Marken."
+          "p": "Kerry Howard behält die Rechte an ihren eigenen Liedern und Aufnahmen. Die Liedersammlung wird lizenziert; das Eigentum wird nicht verkauft. Haushalts- und Schulnutzung einschließlich erlaubter Downloads unterliegen der vollständigen [Lizenzvereinbarung für die Lieder](/songs-licence). Kostenlose Hörproben gewähren keine Rechte an vollständigen Aufnahmen oder zur Weiterverbreitung. Ohne schriftliche Erlaubnis dürfen Sie Dateien nicht außerhalb des lizenzierten Haushalts oder der Schule teilen, weiterverkaufen oder in anderen Produkten verwenden. Ein Haushaltskauf gewährt weder eine Schullizenz noch Rechte an Namen oder Marken."
         },
         {
           "h3": "Schullizenz"
@@ -135,7 +135,73 @@
           "h3": "Lehrvideos und App-Inhalte"
         },
         {
-          "p": "Originale Lehrvideos und andere originale App-Materialien gehören Montessori Life Skills oder den jeweiligen Rechteinhabern. Der Zugang dient dem Ansehen innerhalb der App unter Ihrem Konto, entsprechend der bei jeder Aktivität angegebenen Zugangsstufe. Sie dürfen diese Videos oder Materialien ohne schriftliche Erlaubnis des jeweiligen Rechteinhabers nicht herunterladen, aufnehmen, kopieren, teilen, erneut veröffentlichen, verkaufen oder abgeleitete Werke daraus erstellen. Für Anfragen zu Genehmigungen oder Lizenzen schreiben Sie an montessorilifeskills@gmail.com."
+          "p": "Originale Lehrvideos und andere App-Materialien gehören Montessori Life Skills oder den jeweiligen Rechteinhabern. Der Zugang ist auf Ihr Konto und die für jede Aktivität angegebene Berechtigung beschränkt. Wenn die App autorisiertes Offline-Speichern anbietet, unterliegen diese Kopien dem geltenden Zugangszeitraum und dürfen nicht extrahiert, geteilt, erneut veröffentlicht, verkauft oder für abgeleitete Werke genutzt werden. Andere Vervielfältigungen oder Verbreitungen erfordern die schriftliche Erlaubnis des jeweiligen Rechteinhabers. Für Genehmigungen oder Lizenzen kontaktieren Sie montessorilifeskills@gmail.com."
+        }
+      ]
+    },
+    {
+      "id": "child-safety",
+      "title": "Kindersicherheit und Aufsicht durch Erwachsene",
+      "blocks": [
+        {
+          "p": "Der Lehrplan ist eine pädagogische Orientierung für Erwachsene, keine medizinische Beratung, Therapie, Kinderbetreuung oder ein Ersatz für fachliches Urteil. Ein Erwachsener muss die Bereitschaft jedes Kindes beurteilen und jede praktische Aktivität beaufsichtigen."
+        },
+        {
+          "ul": [
+            "Wählen Sie Materialien, die zum Alter, den Fähigkeiten und dem Entwicklungsstand des Kindes passen; prüfen Sie Werkzeuge und Umgebung vor der Nutzung.",
+            "Sorgen Sie für aktive, unmittelbare Aufsicht durch Erwachsene, wenn ein Kind Glas, Wasser, Schneidwerkzeuge, Hitze, Lebensmittel oder andere potenziell gefährliche Materialien verwendet. Beachten Sie die Sicherheitshinweise des Herstellers.",
+            "Kleine Gegenstände können eine Erstickungsgefahr darstellen, besonders für Kinder unter 3 Jahren. Geben Sie einem Kind, das Gegenstände in den Mund nimmt, keine Kleinteile. Aufsicht macht ein unsicheres Material nicht sicher.",
+            "Prüfen Sie Allergien, Hygiene und Lebensmittelsicherheit vor der Zubereitung. Beenden Sie eine Aktivität, wenn das Kind müde oder belastet ist oder die Materialien nicht sicher handhaben kann."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consumer-rights",
+      "title": "Gesetzliche Verbraucherrechte und Widerruf",
+      "blocks": [
+        {
+          "p": "Diese Bedingungen und unsere freiwillige Garantie beschränken keine zwingenden Verbraucherrechte, einschließlich Ansprüchen bei mangelhaften digitalen Inhalten oder Dienstleistungen. Der Beginn des Zugangs, die Zustimmung zu diesen Bedingungen oder eine Erwachsenenbestätigung bewirken für sich genommen keinen Verzicht auf ein gesetzliches Widerrufsrecht."
+        },
+        {
+          "p": "Für Verbraucher in der EU, dem EWR und dem Vereinigten Königreich beträgt eine anwendbare gesetzliche Widerrufsfrist in der Regel 14 Tage ab Vertragsschluss. Für Lehrplanabonnements berufen wir uns nicht auf einen pauschalen Verzicht. Zum Widerruf senden Sie vor Ablauf der geltenden Frist eine eindeutige Erklärung mit Ihrer Konto-E-Mail und dem Kaufdatum an montessorilifeskills@gmail.com. Ein bestimmtes Formular ist nicht erforderlich. Muster: „Hiermit widerrufe ich meinen Vertrag über [Kauf], geschlossen am [Datum]. Mein Name ist [Name] und meine Konto-E-Mail ist [E-Mail].“"
+        },
+        {
+          "p": "Wenn ein gesetzliches Widerrufsrecht besteht, leisten wir die gesetzlich erforderliche Erstattung, in der Regel innerhalb von 14 Tagen nach Eingang Ihrer Erklärung, über das ursprüngliche Zahlungsmittel, sofern nichts anderes vereinbart wurde. Unsere freiwillige 30-tägige Geld-zurück-Garantie für Webkäufe ergänzt Ihre gesetzlichen Rechte und ersetzt sie nicht. Storekäufe nutzen das jeweilige Erstattungsverfahren, ohne zwingende Rechte einzuschränken."
+        },
+        {
+          "p": "Das Abschalten der automatischen Verlängerung erhält den Zugang normalerweise bis zum Ende des bezahlten Zeitraums; der gesetzliche Widerruf ist ein eigenständiges Recht und kann den Zugang früher beenden. Wir erheben keine Kündigungsgebühr. Sie können die Online-Abonnementverwaltung ohne vorherigen Kontakt zum Support nutzen."
+        }
+      ]
+    },
+    {
+      "id": "copyright-complaints",
+      "title": "Urheberrechtsbeschwerden",
+      "blocks": [
+        {
+          "p": "Senden Sie Urheberrechtsbeschwerden an montessorilifeskills@gmail.com. Damit wir eine Mitteilung nach 17 U.S.C. § 512(c)(3) prüfen können, geben Sie Folgendes an:"
+        },
+        {
+          "ul": [
+            "Eine handschriftliche oder elektronische Unterschrift des Rechteinhabers oder seines bevollmächtigten Vertreters.",
+            "Die Bezeichnung des geschützten Werks oder eine repräsentative Liste von Werken.",
+            "Die Bezeichnung und den Ort des mutmaßlich rechtsverletzenden Materials, ausreichend, um es zu finden. Legen Sie keine unbeteiligten Kinderakten offen.",
+            "Ihren Namen, Ihre Postanschrift, Telefonnummer und E-Mail-Adresse.",
+            "Eine Erklärung nach bestem Wissen, dass die beanstandete Nutzung nicht vom Rechteinhaber, seinem Vertreter oder dem Gesetz erlaubt ist.",
+            "Eine Erklärung, dass die Angaben zutreffen und Sie unter Strafandrohung wegen Meineids zur Vertretung des Rechteinhabers berechtigt sind."
+          ]
+        },
+        {
+          "p": "Wir prüfen Mitteilungen und reagieren nach anwendbarem Recht. Dieser Kontakt bedeutet nicht, dass ein benannter Vertreter beim U.S. Copyright Office registriert wurde oder der Dienst unter eine Haftungsprivilegierung fällt. Ein anwendbares Gegendarstellungsverfahren und gesetzlich erforderliche Offenlegungen werden der betroffenen Person erläutert."
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "Beschwerden und zwingende gesetzliche Schutzrechte",
+      "blocks": [
+        {
+          "p": "Sie können montessorilifeskills@gmail.com kontaktieren, um eine informelle Lösung zu suchen. Eine vorherige Kontaktaufnahme ist keine Voraussetzung für die Ausübung gesetzlicher Rechte, die Kontaktaufnahme mit einer Behörde oder eine Klage. Diese Bedingungen schreiben weder ein verbindliches Schiedsverfahren noch einen Verzicht auf Sammelklagen vor und schließen keine für Sie zwingend geltende Gerichtszuständigkeit oder Rechtsordnung aus."
         }
       ]
     },
@@ -143,7 +209,7 @@
       "title": "Haftungsbeschränkung",
       "blocks": [
         {
-          "p": "Wir haften nicht für indirekte, beiläufige, besondere, Folge- oder Strafschäden, die aus Ihrer Nutzung des Dienstes oder der Unmöglichkeit seiner Nutzung entstehen."
+          "p": "Soweit das anwendbare Recht dies zulässt, haften wir nicht für indirekte, beiläufige, besondere, Folge- oder Strafschäden aus der Nutzung des Dienstes. Nichts schließt eine Haftung aus oder beschränkt sie, wenn dies rechtlich unzulässig ist, einschließlich der Haftung für Betrug oder für Tod oder Körperverletzung durch unsere Fahrlässigkeit sowie zwingender Verbraucheransprüche."
         }
       ]
     },

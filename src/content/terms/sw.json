@@ -2,7 +2,7 @@
   "seoTitle": "Masharti ya huduma - Montessori Learning App",
   "seoDescription": "Masharti ya huduma na makubaliano ya mtumiaji ya programu yetu ya kujifunza Montessori. Fahamu haki na wajibu wako.",
   "pageTitle": "Masharti ya huduma",
-  "updated": "Ilisasishwa mwisho: {{date}}",
+  "updated": "Ilisasishwa mwisho: 29 Novemba 2026",
   "translationNote": "Tafsiri hii imetolewa kwa urahisi wako. Ikiwa inatofautiana na toleo la Kiingereza, toleo la Kiingereza ndilo litakalotumika.",
   "sections": [
     {
@@ -123,7 +123,7 @@
           "h3": "Nyimbo za Montessori za Kerry"
         },
         {
-          "p": "Kerry Howard anabaki na haki za nyimbo na rekodi zake asilia. Ununuzi wa mkusanyiko wa nyimbo kwa familia huipa familia yako ufikiaji wa kusikiliza nyimbo kamili mtandaoni kupitia programu. Vipande vya bure vinapatikana bila ununuzi. Hakuna chaguo lolote la ufikiaji linaloruhusu kupakua, kunakili, kurekodi, kusambaza upya, kuuza upya au kutumia nyimbo katika bidhaa au chapisho lingine. Kununua ufikiaji wa familia hakutoi leseni ya shule wala haki za kutumia jina au nembo yoyote."
+          "p": "Kerry Howard anabaki na haki za nyimbo na rekodi zake asilia. Mkusanyiko wa nyimbo unatolewa kwa leseni, si kwa kuhamisha umiliki. Matumizi ya kaya na shule, pamoja na upakuaji unaoruhusiwa, yanatawaliwa na [Makubaliano ya Leseni ya Nyimbo](/songs-licence) kamili. Vipande vya bure havitoi haki za nyimbo kamili au kusambaza upya. Bila ruhusa ya maandishi, huruhusiwi kushiriki faili nje ya kaya au shule yenye leseni, kuziuza upya au kuzitumia katika bidhaa nyingine. Ununuzi wa kaya hautoi leseni ya shule wala haki za majina au alama."
         },
         {
           "h3": "Leseni ya shule"
@@ -135,7 +135,73 @@
           "h3": "Video za mafunzo na maudhui ya programu"
         },
         {
-          "p": "Video asilia za mafunzo na vifaa vingine asilia vya programu ni mali ya Montessori Life Skills au wamiliki husika wa haki. Ufikiaji ni kwa ajili ya kutazama ndani ya programu kwa akaunti yako, kulingana na kiwango cha ufikiaji kinachoonyeshwa kwa kila shughuli. Huruhusiwi kupakua, kurekodi, kunakili, kushiriki, kuchapisha upya, kuuza au kuunda kazi tokanizi kutoka kwa video au vifaa hivi bila ruhusa ya maandishi kutoka kwa mmiliki husika wa haki. Kwa maombi ya ruhusa au leseni, wasiliana na montessorilifeskills@gmail.com."
+          "p": "Video asilia za mafunzo na vifaa vingine vya programu ni mali ya Montessori Life Skills au wenye haki husika. Ufikiaji umewekewa kikomo kwa akaunti yako na ruhusa inayoonyeshwa kwa kila shughuli. Programu inapotoa uhifadhi ulioidhinishwa bila intaneti, nakala hizo hubaki chini ya muda wa ufikiaji unaotumika na hazipaswi kutolewa, kushirikiwa, kuchapishwa upya, kuuzwa au kutumika kuunda kazi tokanizi. Kunakili au kusambaza vingine kunahitaji ruhusa ya maandishi ya mwenye haki husika. Kwa ruhusa au leseni, wasiliana na montessorilifeskills@gmail.com."
+        }
+      ]
+    },
+    {
+      "id": "child-safety",
+      "title": "Usalama wa watoto na usimamizi wa mtu mzima",
+      "blocks": [
+        {
+          "p": "Mtaala ni mwongozo wa elimu kwa watu wazima, si ushauri wa matibabu, tiba, huduma ya kulea watoto wala mbadala wa uamuzi wa kitaalamu. Mtu mzima lazima atathmini utayari wa kila mtoto na asimamie kila shughuli ya vitendo."
+        },
+        {
+          "ul": [
+            "Chagua vifaa vinavyofaa umri, uwezo na utayari wa ukuaji wa mtoto; kagua zana na mazingira kabla ya kutumia.",
+            "Toa usimamizi hai na wa moja kwa moja wa mtu mzima mtoto anapotumia glasi, maji, zana za kukata, joto, chakula au vifaa vingine vinavyoweza kuwa hatari. Fuata maelekezo ya usalama ya mtengenezaji.",
+            "Vitu vidogo vinaweza kusababisha kukabwa, hasa kwa watoto walio chini ya miaka 3. Usimpe vipande vidogo mtoto anayeweka vitu mdomoni. Usimamizi haufanyi kifaa kisicho salama kuwa salama.",
+            "Kagua mzio, usafi na usalama wa chakula kabla ya kuandaa chakula. Sitisha shughuli mtoto akiwa amechoka, ana huzuni au hawezi kutumia vifaa kwa usalama."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consumer-rights",
+      "title": "Haki za kisheria za mlaji na kujiondoa",
+      "blocks": [
+        {
+          "p": "Masharti haya na dhamana yetu ya hiari hayapunguzi haki za lazima za mlaji, pamoja na suluhisho kwa maudhui au huduma za kidijitali zenye kasoro. Kuanza kutumia, kukubali masharti au kutumia uthibitisho wa mtu mzima hakumaanishi peke yake kuachilia haki ya kisheria ya kujiondoa."
+        },
+        {
+          "p": "Kwa walaji wa EU, EEA na Ufalme wa Muungano, kipindi cha kisheria cha kujiondoa kinachotumika kwa kawaida ni siku 14 tangu kuingia mkataba. Hatutegemei kuachilia haki kwa jumla katika usajili wa mtaala. Ukitaka kujiondoa, tuma tamko wazi lenye barua pepe ya akaunti na tarehe ya ununuzi kwa montessorilifeskills@gmail.com kabla ya muda unaotumika. Hakuna fomu maalum inayohitajika. Mfano: “Natoa taarifa kwamba ninajiondoa kwenye mkataba wangu wa [ununuzi], uliofanywa tarehe [tarehe]. Jina langu ni [jina] na barua pepe ya akaunti ni [barua pepe].”"
+        },
+        {
+          "p": "Haki ya kisheria ya kujiondoa ikitumika, tutarejesha pesa kama sheria inavyotaka, kwa kawaida ndani ya siku 14 baada ya kupokea taarifa, kupitia njia ya awali ya malipo isipokuwa ikikubaliwa vingine. Dhamana yetu ya hiari ya kurejesha pesa ya siku 30 kwa ununuzi wa wavuti inaongezea haki zako za kisheria, si kuzibadilisha. Ununuzi kupitia maduka hutumia utaratibu wa duka husika bila kupunguza haki za lazima."
+        },
+        {
+          "p": "Kuzima usasishaji wa kiotomatiki kwa kawaida huendeleza ufikiaji hadi mwisho wa kipindi kilicholipiwa; kujiondoa kisheria ni haki tofauti inayoweza kusitisha ufikiaji mapema. Hatutozi ada ya kughairi. Unaweza kutumia udhibiti wa usajili mtandaoni bila kuwasiliana kwanza na usaidizi."
+        }
+      ]
+    },
+    {
+      "id": "copyright-complaints",
+      "title": "Malalamiko ya hakimiliki",
+      "blocks": [
+        {
+          "p": "Tuma malalamiko ya hakimiliki kwa montessorilifeskills@gmail.com. Ili kutusaidia kutathmini taarifa chini ya 17 U.S.C. § 512(c)(3), jumuisha:"
+        },
+        {
+          "ul": [
+            "Saini ya mkono au ya kielektroniki ya mwenye haki au mwakilishi aliyeidhinishwa.",
+            "Utambulisho wa kazi yenye hakimiliki au orodha wakilishi ya kazi.",
+            "Utambulisho na mahali pa maudhui yanayodaiwa kukiuka haki, vya kutosha kuyapata. Usifichue rekodi za watoto zisizohusika.",
+            "Jina lako, anwani ya posta, nambari ya simu na barua pepe.",
+            "Tamko la nia njema kwamba matumizi yanayolalamikiwa hayajaidhinishwa na mwenye haki, wakala wake au sheria.",
+            "Tamko kwamba taarifa ni sahihi na, chini ya adhabu ya kutoa ushahidi wa uongo, kwamba umeidhinishwa kumwakilisha mwenye haki."
+          ]
+        },
+        {
+          "p": "Tunatathmini taarifa na kujibu ipasavyo chini ya sheria inayotumika. Mawasiliano haya hayamaanishi kwamba wakala amesajiliwa katika Ofisi ya Hakimiliki ya Marekani au kwamba huduma inastahili kinga ya dhima. Utaratibu wowote wa taarifa ya kupinga na ufichuzi unaohitajika kisheria utaelezwa kwa mhusika."
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "Malalamiko na ulinzi wa lazima wa kisheria",
+      "blocks": [
+        {
+          "p": "Unaweza kuwasiliana na montessorilifeskills@gmail.com kutafuta suluhisho lisilo rasmi. Kutuwasiliana kwanza si sharti la kutumia haki za kisheria, kuwasiliana na mdhibiti au kufungua madai. Masharti haya hayalazimishi usuluhishi wala kuachilia madai ya pamoja, na hayaondoi mamlaka ya mahakama au sheria inayokuhusu kwa lazima."
         }
       ]
     },
@@ -143,7 +209,7 @@
       "title": "Kikomo cha dhima",
       "blocks": [
         {
-          "p": "Hatutawajibika kwa hasara yoyote isiyo ya moja kwa moja, ya bahati, maalum, inayotokana au ya adhabu itakayotokana na matumizi yako ya huduma au kushindwa kuitumia."
+          "p": "Kwa kiwango kinachoruhusiwa na sheria inayotumika, hatuwajibiki kwa hasara zisizo za moja kwa moja, za bahati, maalum, zinazotokana au za adhabu kutokana na matumizi ya huduma. Hakuna kinachoondoa au kupunguza dhima ambayo haiwezi kuondolewa au kupunguzwa kisheria, ikijumuisha udanganyifu, kifo au jeraha kutokana na uzembe wetu, au suluhisho zako za lazima kama mlaji."
         }
       ]
     },

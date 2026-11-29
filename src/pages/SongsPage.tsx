@@ -18,6 +18,7 @@ import { useSEO } from '@/hooks/useSEO';
 import SEOOptimizer from '@/components/SEOOptimizer';
 import { useTranslation } from 'react-i18next';
 import { formatDate } from '@/i18n/format';
+import CheckoutRights from '@/components/legal/CheckoutRights';
 
 const SONGS_PRICE = '$99.99';
 
@@ -171,10 +172,11 @@ const SongsPage: React.FC = () => {
                   {k('signedAs', { email: user?.email ?? '', date: formatDate(new Date(), { dateStyle: 'medium' }) })}
                 </p>
               </div>
+              <CheckoutRights />
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setSignOpen(false)} disabled={busy}>{k('cancel')}</Button>
-              <Button onClick={startCheckout} disabled={!canSign || busy}>
+              <Button data-adult-action="purchase" onClick={startCheckout} disabled={!canSign || busy}>
                 {busy && <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" />}
                 {k('signAndPay')}
               </Button>
@@ -212,7 +214,7 @@ const SongsPage: React.FC = () => {
                   <p className="text-sm text-muted-foreground">
                     {k('nativeNote')}
                   </p>
-                  <Button onClick={openWebsite} variant="outline">
+                  <Button data-adult-action="external" onClick={openWebsite} variant="outline">
                     <ExternalLink className="w-4 h-4 mr-2" aria-hidden="true" />
                     {k('buyWebsite')}
                   </Button>
@@ -223,7 +225,7 @@ const SongsPage: React.FC = () => {
                     <p className="text-lg font-bold text-primary">{k('priceLabel', { price: SONGS_PRICE })}</p>
                     <p className="text-xs text-muted-foreground">{k('separate')}</p>
                   </div>
-                  <Button onClick={handleBuy} disabled={busy} className="sm:ml-auto">
+                  <Button data-adult-action="purchase" onClick={handleBuy} disabled={busy} className="sm:ml-auto">
                     {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" /> : <Music className="w-4 h-4 mr-2" aria-hidden="true" />}
                     {user ? k('getFull') : k('signInToBuy')}
                   </Button>

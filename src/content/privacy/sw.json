@@ -2,7 +2,7 @@
  "seoTitle": "Sera ya Faragha - Montessori Life Skills",
  "seoDescription": "Sera yetu ya faragha inaeleza jinsi Montessori Life Skills inavyokusanya, kutumia na kulinda taarifa zako binafsi unapotumia huduma yetu.",
  "pageTitle": "Sera ya Faragha",
- "updated": "Ilisasishwa mara ya mwisho: 23 Novemba 2026",
+ "updated": "Ilisasishwa mara ya mwisho: 29 Novemba 2026",
  "translationNote": "Tafsiri hii imetolewa kwa ajili ya urahisi. Ikiwa inatofautiana na toleo la Kiingereza, toleo la Kiingereza ndilo litakalotumika.",
  "compliance": {
   "title": "Uzingatiaji wa Sheria na Faragha Shuleni",
@@ -273,7 +273,7 @@
      "h3": "Kuhesabu ziara na Lovable (bila vidakuzi)"
     },
     {
-     "p": "Mtoa huduma wetu wa upangishaji, Lovable, huhesabu ziara kwenye tovuti iliyochapishwa. Haitumii vidakuzi, haihifadhi chochote kwenye kifaa Chako, haihifadhi anwani za IP na haitambui wageni. Hurekodi kurasa zilizotembelewa, wageni walikotoka, nchi yao, kivinjari, mfumo wa uendeshaji na aina ya kifaa, muda wanaokaa, kasi ya kupakiwa kwa kurasa, na hitilafu. Haya hurekodiwa kwa kila mgeni, bila vidakuzi na bila kumtambua yeyote, bila kujali chaguo unalofanya kwenye bango. Data za kina huhifadhiwa kwa siku 90 na mihtasari ya kila siku kwa mwaka mmoja. Lovable hukusanya data hizi kwa niaba yetu. [Sera ya faragha ya Lovable](https://lovable.dev/privacy) inaeleza jinsi inavyozishughulikia."
+     "p": "Tunapoomba ruhusa kwanza, tunarekodi mibofyo baada ya kukubali tu. Kwingineko, tunairekodi hadi ukatae. Kivinjari chako kikituma ishara ya Global Privacy Control, hatuirekodi kamwe. Chaguo lako huhifadhiwa kwenye kivinjari kwa miezi 6 baada ya kukataa na miezi 12 baada ya kukubali. Mtoa huduma wetu wa upangishaji, Lovable, huhesabu ziara kwenye tovuti iliyochapishwa. Haitumii vidakuzi, haihifadhi chochote kwenye kifaa Chako, haihifadhi anwani za IP na haitambui wageni. Hurekodi kurasa zilizotembelewa, wageni walikotoka, nchi yao, kivinjari, mfumo wa uendeshaji na aina ya kifaa, muda wanaokaa, kasi ya kupakiwa kwa kurasa, na hitilafu. Haya hurekodiwa kwa kila mgeni, bila vidakuzi na bila kumtambua yeyote, bila kujali chaguo unalofanya kwenye bango. Data za kina huhifadhiwa kwa siku 90 na mihtasari ya kila siku kwa mwaka mmoja. Lovable hukusanya data hizi kwa niaba yetu. [Sera ya faragha ya Lovable](https://lovable.dev/privacy) inaeleza jinsi inavyozishughulikia."
     },
     {
      "h3": "Google Analytics (vidakuzi, kwa ridhaa tu pale inapohitajika)"
@@ -292,6 +292,7 @@
     },
     {
      "ul": [
+      "Mtoa huduma wetu wa upangishaji huweka kidakuzi kimoja cha lazima. Kinahakikisha kila ukurasa unaopakia unatoka kwenye toleo lilelile la tovuti. Hakina taarifa kukuhusu na huisha ndani ya siku 7.",
       "**Kuingia:** mtoa huduma wetu wa akaunti, Supabase, huhifadhi kipindi Chako cha kuingia katika kivinjari Chako. Ukiingia kwa kutumia Google au Apple, kampuni hiyo hututhibitishia utambulisho Wako.",
       "**Mipangilio na matumizi bila intaneti:** mipangilio ya programu Yako, rasimu ambazo hazijahifadhiwa, chaguo Zako za vidakuzi pamoja na masomo, picha, video na nyimbo zilizohifadhiwa kwa matumizi bila intaneti huhifadhiwa kwenye kifaa Chako.",
       "**Malipo:** malipo ya kupitia wavuti hufanyika kwenye ukurasa wa malipo wa Stripe yenyewe, ambao huweka vidakuzi vyake chini ya sera ya faragha ya Stripe.",

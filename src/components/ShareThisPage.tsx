@@ -153,6 +153,7 @@ const ShareThisPage: React.FC<ShareThisPageProps> = ({
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button
+          data-adult-action="share"
           onClick={handleNativeShare}
           aria-label={canNativeShare ? t('pages.share.shareAria') : t('pages.share.copyAria')}
           className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-5"
@@ -165,6 +166,7 @@ const ShareThisPage: React.FC<ShareThisPageProps> = ({
           {nativeCopied ? t('pages.share.linkCopied') : canNativeShare ? t('pages.share.share') : t('pages.share.copyLink')}
         </Button>
         <Button
+          data-adult-action="external"
           onClick={handleFacebookShare}
           aria-label={t('pages.share.fbAria')}
           className="bg-[#1877F2] hover:bg-[#166FE5] text-white rounded-full px-5"
@@ -173,6 +175,7 @@ const ShareThisPage: React.FC<ShareThisPageProps> = ({
           {t('pages.share.fb')}
         </Button>
         <Button
+          data-adult-action="share"
           onClick={handleInstagramCopy}
           aria-label={t('pages.share.igAria')}
           className="bg-gradient-to-r from-[#E1306C] via-[#C13584] to-[#833AB4] hover:opacity-90 text-white rounded-full px-5"

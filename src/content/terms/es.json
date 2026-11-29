@@ -2,7 +2,7 @@
   "seoTitle": "Términos del servicio - Montessori Learning App",
   "seoDescription": "Términos del servicio y acuerdo de usuario de nuestra aplicación de aprendizaje Montessori. Conoce tus derechos y responsabilidades.",
   "pageTitle": "Términos del servicio",
-  "updated": "Última actualización: {{date}}",
+  "updated": "Última actualización: 29 de noviembre de 2026",
   "translationNote": "Esta traducción se ofrece para tu comodidad. Si difiere de la versión en inglés, prevalece la versión en inglés.",
   "sections": [
     {
@@ -123,7 +123,7 @@
           "h3": "Las canciones Montessori de Kerry"
         },
         {
-          "p": "Kerry Howard conserva los derechos sobre sus canciones y grabaciones originales. La compra de la colección de canciones para la familia da acceso para escuchar las canciones completas en streaming a través de la app para tu familia. Los fragmentos gratuitos están disponibles sin compra. Ninguna de las dos opciones de acceso permite descargar, copiar, grabar, redistribuir, revender ni usar las canciones en otro producto o publicación. La compra del acceso familiar no otorga una licencia escolar ni derechos para usar ningún nombre o marca."
+          "p": "Kerry Howard conserva los derechos sobre sus canciones y grabaciones originales. La colección se ofrece bajo licencia, no se vende su propiedad. El uso en hogares y escuelas, incluidas las descargas permitidas, se rige por el [Acuerdo de licencia de las canciones](/songs-licence) completo. Los fragmentos gratuitos no otorgan derechos sobre las pistas completas ni de redistribución. No puedes compartir archivos fuera del hogar o escuela con licencia, revenderlos ni usarlos en otro producto sin permiso escrito. Una compra para el hogar no otorga licencia escolar ni derechos sobre nombres o marcas."
         },
         {
           "h3": "Licencia escolar"
@@ -135,7 +135,73 @@
           "h3": "Videos instructivos y contenido de la app"
         },
         {
-          "p": "Los videos instructivos originales y otros materiales originales de la app pertenecen a Montessori Life Skills o a sus respectivos titulares de derechos. El acceso es para verlos dentro de la app con tu cuenta, según el nivel de acceso indicado en cada actividad. No puedes descargar, grabar, copiar, compartir, volver a publicar, vender ni crear obras derivadas de estos videos o materiales sin el permiso por escrito del titular de derechos correspondiente. Para solicitar permisos o licencias, escribe a montessorilifeskills@gmail.com."
+          "p": "Los videos instructivos originales y otros materiales de la app pertenecen a Montessori Life Skills o a sus respectivos titulares. El acceso se limita a tu cuenta y al permiso indicado en cada actividad. Cuando la app permite guardar sin conexión de forma autorizada, las copias quedan sujetas al plazo de acceso aplicable y no pueden extraerse, compartirse, publicarse de nuevo, venderse ni usarse para crear obras derivadas. Otras copias o distribuciones requieren permiso escrito del titular correspondiente. Para permisos o licencias, escribe a montessorilifeskills@gmail.com."
+        }
+      ]
+    },
+    {
+      "id": "child-safety",
+      "title": "Seguridad infantil y supervisión adulta",
+      "blocks": [
+        {
+          "p": "El currículo es orientación educativa para personas adultas, no consejo médico, terapia, cuidado infantil ni un sustituto del criterio profesional. Una persona adulta debe evaluar la preparación de cada niño y supervisar toda actividad física."
+        },
+        {
+          "ul": [
+            "Elige materiales adecuados para la edad, las capacidades y el desarrollo del niño; revisa las herramientas y el entorno antes de usarlos.",
+            "Proporciona supervisión adulta activa y directa cuando el niño utilice vidrio, agua, herramientas de corte, calor, alimentos u otros materiales potencialmente peligrosos. Sigue las instrucciones de seguridad del fabricante.",
+            "Los objetos pequeños pueden causar atragantamiento, especialmente en menores de 3 años. No ofrezcas piezas pequeñas a un niño que se lleve objetos a la boca. La supervisión no convierte un material inseguro en seguro.",
+            "Comprueba las alergias, la higiene y la seguridad alimentaria antes de preparar alimentos. Detén la actividad si el niño está cansado, angustiado o no puede manejar los materiales de forma segura."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consumer-rights",
+      "title": "Derechos legales del consumidor y desistimiento",
+      "blocks": [
+        {
+          "p": "Estos términos y nuestra garantía voluntaria no limitan los derechos obligatorios del consumidor, incluidos los remedios por contenido o servicios digitales defectuosos. Iniciar el acceso, aceptar estos términos o usar una confirmación para adultos no implica por sí solo renunciar al derecho legal de desistimiento."
+        },
+        {
+          "p": "Para consumidores de la UE, el EEE y el Reino Unido, el plazo legal de desistimiento aplicable es generalmente de 14 días desde la celebración del contrato. No nos basamos en una renuncia general para las suscripciones al currículo. Para desistir, envía una declaración inequívoca con el correo de tu cuenta y la fecha de compra a montessorilifeskills@gmail.com antes del plazo aplicable. No se requiere un formulario específico. Modelo: «Por la presente comunico que desisto de mi contrato para [compra], celebrado el [fecha]. Mi nombre es [nombre] y el correo de mi cuenta es [correo]»."
+        },
+        {
+          "p": "Cuando se aplique un derecho legal de desistimiento, efectuaremos el reembolso exigido por la ley, generalmente en los 14 días siguientes a la recepción de tu aviso, por el método de pago original salvo acuerdo distinto. Nuestra garantía voluntaria de devolución de 30 días para compras web se suma a tus derechos legales y no los sustituye. Las compras en tiendas utilizan su proceso de reembolso sin limitar los derechos obligatorios."
+        },
+        {
+          "p": "Desactivar la renovación automática normalmente conserva el acceso hasta el final del periodo pagado; el desistimiento legal es un derecho distinto que puede finalizar el acceso antes. No cobramos una comisión de cancelación. Puedes usar los controles de suscripción en línea sin contactar primero con soporte."
+        }
+      ]
+    },
+    {
+      "id": "copyright-complaints",
+      "title": "Reclamaciones de derechos de autor",
+      "blocks": [
+        {
+          "p": "Envía las reclamaciones de derechos de autor a montessorilifeskills@gmail.com. Para ayudarnos a evaluar un aviso conforme a 17 U.S.C. § 512(c)(3), incluye:"
+        },
+        {
+          "ul": [
+            "La firma física o electrónica del titular de derechos o de su representante autorizado.",
+            "La identificación de la obra protegida o una lista representativa de obras.",
+            "La identificación y ubicación del material supuestamente infractor, suficiente para encontrarlo. No reveles registros de niños ajenos al asunto.",
+            "Tu nombre, dirección postal, teléfono y correo electrónico.",
+            "Una declaración de buena fe de que el uso cuestionado no está autorizado por el titular, su agente o la ley.",
+            "Una declaración de que la información es exacta y, bajo pena de perjurio, de que tienes autorización para actuar en nombre del titular."
+          ]
+        },
+        {
+          "p": "Evaluamos los avisos y respondemos según corresponda conforme a la ley aplicable. Este contacto no implica que se haya registrado un agente designado ante la Oficina de Derechos de Autor de EE. UU. ni que el servicio reúna las condiciones de una exención de responsabilidad. Explicaremos a la persona afectada cualquier proceso aplicable de contranotificación y las divulgaciones exigidas por ley."
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "Reclamaciones y protecciones legales obligatorias",
+      "blocks": [
+        {
+          "p": "Puedes contactar con montessorilifeskills@gmail.com para buscar una solución informal. Contactarnos primero no es un requisito para ejercer derechos legales, acudir a un regulador o presentar una demanda. Estos términos no imponen arbitraje obligatorio ni renuncia a acciones colectivas y no excluyen ninguna jurisdicción ni ley que te resulte obligatoriamente aplicable."
         }
       ]
     },
@@ -143,7 +209,7 @@
       "title": "Limitación de responsabilidad",
       "blocks": [
         {
-          "p": "No seremos responsables de ningún daño indirecto, incidental, especial, consecuente o punitivo derivado del uso o la imposibilidad de uso del servicio."
+          "p": "En la medida permitida por la ley aplicable, no respondemos por pérdidas indirectas, incidentales, especiales, consecuentes o punitivas derivadas del uso del servicio. Nada excluye ni limita responsabilidades que no puedan excluirse o limitarse legalmente, incluidas las relativas a fraude, muerte o lesiones personales causadas por nuestra negligencia, ni tus remedios obligatorios como consumidor."
         }
       ]
     },

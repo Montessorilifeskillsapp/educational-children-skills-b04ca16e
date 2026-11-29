@@ -38,4 +38,12 @@ describe('Pricing selection and purchase safeguards', () => {
     expect(screen.getByRole('button', { name: 'Choose Family plan' })).toBeDisabled();
     expect(mocks.invoke.mock.calls.some(([name]) => name === 'create-checkout')).toBe(false);
   });
+
+  it('returning from sign-in restores selection without bypassing fresh consent', async () => {
+    sessionStorage.setItem('post_auth_plan', 'premium-monthly');
+    await show();
+    expect(screen.getByRole('button', { name: /^Monthly$/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Choose Premium plan' })).toBeDisabled();
+    expect(mocks.invoke.mock.calls.some(([name]) => name === 'create-checkout')).toBe(false);
+  });
 });
