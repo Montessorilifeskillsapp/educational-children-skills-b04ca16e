@@ -48,6 +48,14 @@ export const lessonVaultPlugin = (): Plugin => {
     name: 'lesson-vault',
     enforce: 'pre',
     configResolved(config) { hashes = loadHashes(config.root); },
+    configureServer(server) { server.watcher.add(`${server.config.root}/${HASHES_FILE}`); },
+    handleHotUpdate({ file, server }) {
+      if (!file.endsWith(HASHES_FILE)) return;
+      hashes = loadHashes(server.config.root);
+      server.moduleGraph.invalidateAll();
+      server.ws.send({ type: 'full-reload' });
+      return [];
+    },
     transform(code, id) {
       const file = id.split('?')[0];
       if (/\/src\/data\/[^/]+\.ts$/.test(file)) return { code: stripDataModule(code, hashes), map: null };

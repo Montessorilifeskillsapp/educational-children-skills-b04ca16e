@@ -1,13 +1,14 @@
 import Stripe from 'https://esm.sh/stripe@14.21.0';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { verifyReceipt } from '../_shared/accessReceipts.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
 // Confirms a completed one-time Stripe checkout for the Songs collection and
 // records ownership for the signed-in buyer. Follows the project's
-// check-subscription pattern (query Stripe directly; no webhook needed).
+// Only the checkout issued to this buyer may select a Stripe record.
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
@@ -16,20 +17,30 @@ Deno.serve(async (req) => {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) return json({ error: 'unauthorized' }, 401);
 
+    const base = Deno.env.get('SUPABASE_URL');
+    const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!base || !secret) return json({ error: 'Server not configured' }, 500);
     const supabase = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      base,
+      secret,
       { auth: { persistSession: false } }
     );
 
     const { data: userData } = await supabase.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
     const user = userData?.user;
-    if (!user?.email) return json({ error: 'unauthorized' }, 401);
+    if (!user?.email || !user.email_confirmed_at) return json({ error: 'unauthorized' }, 401);
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const sessionId = String(body.session_id ?? '').trim();
     // Only well-formed Stripe checkout session ids are looked up.
     if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sessionId)) return json({ purchased: false }, 200);
+
+    const receipt = await verifyReceipt(secret, 'song-checkout', body.checkout_receipt);
+    if (!receipt || receipt.userId !== user.id || receipt.sessionId !== sessionId) {
+      // Existing ownership still reads back without making any Stripe request.
+      const { data: purchase } = await supabase.from('song_purchases').select('id').eq('user_id', user.id).eq('product', 'songs_bundle').maybeSingle();
+      return json({ purchased: Boolean(purchase) });
+    }
 
     const stripeKey = Deno.env.get('STRIPE_SECRET_KEY');
     if (!stripeKey) return json({ error: 'Stripe is not configured.' }, 500);

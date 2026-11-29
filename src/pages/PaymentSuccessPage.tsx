@@ -48,11 +48,12 @@ const PaymentSuccessPage: React.FC = () => {
         // One-time purchase: confirm with Stripe and record ownership.
         for (let attempt = 0; attempt < 3; attempt += 1) {
           const { data } = await supabase.functions.invoke('verify-song-purchase', {
-            body: { session_id: sessionId },
+            body: { session_id: sessionId, checkout_receipt: sessionStorage.getItem('song_checkout_receipt') },
           });
           const purchased = Boolean((data as { purchased?: boolean } | null)?.purchased);
           if (purchased || !isMounted) {
             if (isMounted) setSongsUnlocked(purchased);
+            if (purchased) sessionStorage.removeItem('song_checkout_receipt');
             break;
           }
           if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 1500));

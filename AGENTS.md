@@ -41,3 +41,5 @@
 - Password-reset and sign-up confirmation emails are app-owned (`password-reset`, `account-signup`): single-use hashed tokens in service-only tables, sent from the connected Gmail; links never sign anyone in (reset only sets a password and ends all sessions; confirm only confirms). Legacy `type=recovery` links only reach the new-password form via `src/lib/passwordRecovery.ts`. No flow may use the auth service's own mailer. Why: its SMTP failed, and an emailed link must never grant account access.
 
 - Paid lesson text: tokenized (`lessonVaultPlugin.ts`), served by `lesson-content`. Why: client gating leaked it.
+
+- Pricing uses app tokens and one heading. Why: consistent plan selection.

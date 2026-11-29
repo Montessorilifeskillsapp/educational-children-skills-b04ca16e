@@ -10,7 +10,7 @@ function handler(name: string, admin: unknown) {
   const source = readFileSync(`supabase/functions/${name}/index.ts`, 'utf8').replace(/^import .*$/gm, '');
   const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
   let serve: ((request: Request) => Promise<Response>) | undefined;
-  const deps = { Deno: { env: { get: () => 'server-test-secret' }, serve: (fn: typeof serve) => { serve = fn; } }, createClient: () => admin, corsHeaders: {}, issueReceipt, verifyReceipt, publicSongPreviewPath, isActiveSchoolStaff: async () => false };
+  const deps = { EdgeRuntime: { waitUntil: (p: Promise<unknown>) => p }, Deno: { env: { get: () => 'server-test-secret' }, serve: (fn: typeof serve) => { serve = fn; } }, createClient: () => admin, corsHeaders: {}, issueReceipt, verifyReceipt, publicSongPreviewPath, isActiveSchoolStaff: async () => false };
   new Function(...Object.keys(deps), code)(...Object.values(deps));
   if (!serve) throw new Error('Missing handler');
   return serve;

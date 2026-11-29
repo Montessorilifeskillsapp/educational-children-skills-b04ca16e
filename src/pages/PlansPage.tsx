@@ -1,16 +1,14 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import SubscriptionPlans from '@/components/SubscriptionPlans';
-import PageLayout from '@/components/PageLayout';
+import SectionNav from '@/components/SectionNav';
 import SEOOptimizer from '@/components/SEOOptimizer';
 import { useSEO } from '@/hooks/useSEO';
-import { useTranslation } from 'react-i18next';
 import { publicPageMetadata } from '@/lib/pageMetadata';
 
 const PlansPage: React.FC = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { t } = useTranslation();
   
   // SEO optimization for plans page
   useSEO({
@@ -25,9 +23,12 @@ const PlansPage: React.FC = () => {
 
   return (
     <SEOOptimizer>
-      <PageLayout title={t('pricing.page.title')} onBack={handleBack}>
-        <SubscriptionPlans onBack={handleBack} />
-      </PageLayout>
+      <main className="min-h-screen bg-background text-foreground">
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+          <SectionNav />
+          <div className="mt-6"><SubscriptionPlans onBack={handleBack} /></div>
+        </div>
+      </main>
     </SEOOptimizer>
   );
 

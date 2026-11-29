@@ -121,8 +121,10 @@ const SongsPage: React.FC = () => {
         body: { planId: 'songs-bundle', licenceSignature: { name: signName.trim(), agreed } },
       });
       if (error) throw new Error(error.message);
-      const url = (data as { url?: string }).url;
+      const checkout = data as { url?: string; checkout_receipt?: string };
+      const url = checkout.url;
       if (!url) throw new Error(k('checkoutNotStarted'));
+      if (checkout.checkout_receipt) sessionStorage.setItem('song_checkout_receipt', checkout.checkout_receipt);
       window.location.href = url;
     } catch (err) {
       toast({

@@ -25,6 +25,8 @@ function collect() {
     const lesson = !Array.isArray(v) && ('steps' in v || 'detailedSteps' in v || 'presentation' in v);
     const keyId = key && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(key) ? key : undefined;
     const ownId = typeof v.id === 'string' ? v.id : keyId ?? id ?? (lesson ? key : undefined);
+    // Registry names are public, including when reused verbatim inside a paid presentation.
+    if ((typeof v.id === 'string' || keyId) && typeof v.title === 'string') strings(v.title, free);
     for (const [k, x] of Object.entries(v)) {
       if (lesson && SECRET_FIELDS.has(k)) strings(x, PUBLIC_IDS.has(ownId!) || !ownId ? free : paid);
       else visit(x, Array.isArray(v) ? key : k, ownId, depth + 1);
@@ -72,6 +74,16 @@ describe('lesson vault', () => {
     expect(stripDataModule(`export const a = { steps: [${JSON.stringify(s)}] };`, h)).toContain(vaultToken(vaultHash(s)));
     expect(stripDataModule(`export const a = { steps: [${JSON.stringify(s)}] };`, h)).not.toContain(s);
     expect(JSON.parse(stripLessonJson(JSON.stringify({ [s]: 'x', keep: 'y' }), h))).toEqual({ keep: 'y' });
+  });
+
+  it('retains public registry names without exposing protected presentation steps', () => {
+    const publicTitle = "Walking Around Another Child's Work";
+    expect(secret).not.toContain(publicTitle);
+    const protectedStep = secret.find(s => s.length > 100);
+    if (!protectedStep) throw new Error('Missing protected presentation text');
+    const stripped = stripDataModule(`export const activity = ${JSON.stringify({ title: publicTitle, steps: [protectedStep] })};`, new Set(hashes));
+    expect(stripped).toContain(JSON.stringify(publicTitle));
+    expect(stripped).not.toContain(JSON.stringify(protectedStep));
   });
 });
 

@@ -489,7 +489,7 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
       )}
 
       <div className="text-center max-w-3xl mx-auto">
-        <h1 className="text-4xl font-bold text-foreground mb-3">
+        <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
           {t('pricing.page.heading')}
         </h1>
         <p className="text-lg text-muted-foreground mb-5">
@@ -510,34 +510,11 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
           {t('pricing.page.schools')}
         </p>
 
-        <div className="mb-8">
-          <AccessCodeRedeem />
-        </div>
-
-
-
-        {/* Comparison strip */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto mb-8 text-left">
-          <div className="p-3 sm:p-4 rounded-xl border border-border/60 bg-muted/40">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">{t('pricing.page.kits')}</p>
-            <p className="text-lg sm:text-2xl font-bold text-foreground">$400+</p>
-            <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{t('pricing.page.kitsNote')}</p>
-          </div>
-          <div className="p-3 sm:p-4 rounded-xl border border-border/60 bg-muted/40">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">{t('pricing.page.privateSchool')}</p>
-            <p className="text-lg sm:text-2xl font-bold text-foreground">$15k+</p>
-            <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{t('pricing.page.privateSchoolNote')}</p>
-          </div>
-          <div className="p-3 sm:p-4 rounded-xl border-2 border-primary/40 bg-gradient-to-br from-primary/10 to-accent/10">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-primary mb-1">{t('pricing.page.thisApp')}</p>
-            <p className="text-lg sm:text-2xl font-bold text-foreground">$199<span className="text-sm font-medium text-muted-foreground">{t('pricing.page.perYearShort')}</span></p>
-            <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{t('pricing.page.oneChild')}</p>
-          </div>
-        </div>
-
         {/* Billing toggle */}
         <div className="inline-flex items-center bg-muted rounded-full p-1 border border-border">
-          <button
+          <Button
+            variant="ghost"
+            aria-pressed={billingCycle === 'monthly'}
             onClick={() => setBillingCycle('monthly')}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
               billingCycle === 'monthly'
@@ -546,8 +523,10 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
             }`}
           >
             {t('pricing.page.monthly')}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            aria-pressed={billingCycle === 'yearly'}
             onClick={() => setBillingCycle('yearly')}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-all inline-flex items-center gap-2 ${
               billingCycle === 'yearly'
@@ -557,18 +536,18 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
           >
             {t('pricing.page.annual')}
             <Badge className="bg-secondary text-secondary-foreground text-[10px] px-2 py-0">{t('pricing.page.annualValue')}</Badge>
-          </button>
+          </Button>
         </div>
       </div>
 
       <section aria-label={t('pricing.page.sectionLabel')}>
-        <div className="mb-8"><PlanComparison /></div>
         <h2 className="sr-only">{t('pricing.page.title')}</h2>
 
         {/* Apple / Google Play required EULA & auto-renewal disclosure */}
-        <div className="max-w-3xl mx-auto mb-6 rounded-xl border border-border bg-muted/40 p-4 text-left text-sm text-foreground">
-          <p className="font-semibold mb-2">{t('pricing.page.details')}</p>
-          <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+        <div className="max-w-3xl mx-auto mb-8 border-y border-border py-4 text-left text-sm text-foreground">
+          <details>
+          <summary className="cursor-pointer font-semibold">{t('pricing.page.details')}</summary>
+          <ul className="mt-3 list-disc list-inside space-y-1 text-muted-foreground">
             <li><Trans i18nKey="pricing.page.d1" components={[<strong key="b" />]} /></li>
             <li><Trans i18nKey="pricing.page.d2" components={[<strong key="b" />]} /></li>
             <li><Trans i18nKey="pricing.page.d3" components={[<strong key="b" />]} /></li>
@@ -577,6 +556,7 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
             <li>{t('pricing.page.d6')}</li>
             <li>{t('pricing.page.d7')}</li>
           </ul>
+          </details>
           <label className="mt-4 flex items-start gap-2 cursor-pointer select-none">
             <input
               type="checkbox"
@@ -597,16 +577,12 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
           </label>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
           {plans.map((plan) => (
-            <article key={plan.id} className={plan.popular ? 'md:-my-2' : ''}>
+            <article key={plan.id} className="min-w-0">
               <Card
-                className={`${montessoriTheme.card.base} relative hover:shadow-xl transition-all duration-300 h-full flex flex-col ${
-                  plan.popular
-                    ? 'ring-2 ring-primary shadow-xl bg-gradient-to-br from-primary/5 via-card to-accent/5'
-                    : plan.premium
-                    ? montessoriTheme.card.accent
-                    : montessoriTheme.card.primary
+                className={`relative rounded-lg border bg-card h-full flex flex-col ${
+                  plan.popular ? 'border-primary ring-1 ring-primary' : 'border-border'
                 }`}
               >
                 {plan.popular && (
@@ -632,10 +608,10 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
                       </>
                     ) : (
                       <>
-                        <span className="text-5xl font-extrabold text-foreground">${plan.price}</span>
+                        <span className="text-4xl font-bold text-foreground">${plan.price}</span>
                         <span className="text-muted-foreground">/{t(`pricing.period.${plan.period}`)}</span>
                         {plan.meta && (
-                          <div className="text-sm text-secondary font-semibold mt-2">{planText(plan).meta}</div>
+                          <div className="text-sm text-muted-foreground font-semibold mt-2">{planText(plan).meta}</div>
                         )}
                         {plan.id === 'premium-monthly' && (
                           <div className="text-xs text-muted-foreground mt-2">
@@ -661,23 +637,6 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
                         </li>
                       ))}
                   </ul>
-
-                  {plan.id !== 'free' && plan.id !== 'consultation' && (
-                    <div className="mb-6 rounded-lg border border-border bg-muted/40 p-3 text-sm">
-                      <p className="font-medium text-foreground">
-                        {isNative ? t('pricing.page.addConsult') : t('pricing.page.addConsultPrice')}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => handleSubscribe(CONSULTATION)}
-                        className="mt-1 text-primary underline underline-offset-2 hover:text-primary/80"
-                      >
-                        {t('pricing.page.bookConsult')}
-                      </button>
-                    </div>
-                  )}
-
-
 
                   <div className="mt-auto">
                     <Button
@@ -726,6 +685,9 @@ const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ onBack }) => {
           ))}
         </div>
       </section>
+
+      <PlanComparison />
+      <div className="mx-auto max-w-3xl"><AccessCodeRedeem /></div>
 
       {isNative && (
         <div className="text-center pt-2">

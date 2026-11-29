@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { issueReceipt } from '../_shared/accessReceipts.ts';
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -217,7 +218,10 @@ serve(async (req) => {
         },
       });
       logStep("Songs checkout session created", { sessionId: songsSession.id });
-      return new Response(JSON.stringify({ url: songsSession.url }), {
+      const receiptSecret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+      if (!receiptSecret) throw new CheckoutError('Server not configured.', 500);
+      const checkoutReceipt = await issueReceipt(receiptSecret, 'song-checkout', { userId: user.id, sessionId: songsSession.id }, 24 * 60 * 60 * 1000);
+      return new Response(JSON.stringify({ url: songsSession.url, checkout_receipt: checkoutReceipt }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
       });

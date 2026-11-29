@@ -64,6 +64,7 @@ import PasswordRecoveryRedirect from "@/components/PasswordRecoveryRedirect";
 const ClassroomDrawer = lazy(() => import("@/components/school/ClassroomDrawer"));
 import SplashDebugOverlay from "@/components/SplashDebugOverlay";
 import ScrollToTop from "@/components/ScrollToTop";
+import LoadingSpinner from "@/components/LoadingSpinner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { analytics } from "@/lib/analytics";
 import { useUtmTracking } from "@/hooks/useUtmTracking";
@@ -108,12 +109,7 @@ const App = () => {
                     <Toaster />
                     {Capacitor.isNativePlatform() && <AppUpdateDialog />}
                     <SplashDebugOverlay />
-                    <BrowserRouter
-                      future={{
-                        v7_startTransition: true,
-                        v7_relativeSplatPath: true
-                      }}
-                    >
+                    <BrowserRouter>
                         <ScrollToTop />
                         <RouteEffects />
                         <PasswordRecoveryRedirect />
@@ -123,7 +119,7 @@ const App = () => {
                         <CookieConsent />
                         <ReadinessOffer />
                         <ErrorBoundary>
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center" role="status"><LoadingSpinner size="lg" /></div>}>
                         <Routes>
                           <Route path="/" element={<Index />} />
                           <Route path="/index" element={<Index />} />

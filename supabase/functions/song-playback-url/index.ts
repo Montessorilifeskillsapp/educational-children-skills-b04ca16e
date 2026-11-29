@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { isActiveSchoolStaff } from '../_shared/schoolStaff.ts';
 import { publicSongPreviewPath } from '../_shared/songAccess.ts';
+import { songStreamUrl, streamSong } from './stream.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -11,14 +12,18 @@ const SIGNED_URL_TTL = 10 * 60; // 10 minutes: links stop working soon after acc
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!['POST', 'GET', 'HEAD'].includes(req.method)) return json({ error: 'Method not allowed' }, 405);
 
   try {
+    const base = Deno.env.get('SUPABASE_URL');
+    const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!base || !secret) return json({ error: 'Server not configured' }, 500);
     const admin = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      base,
+      secret,
       { auth: { persistSession: false } }
     );
+    if (req.method === 'GET' || req.method === 'HEAD') return await streamSong(req, admin, base, secret, corsHeaders);
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const songId = typeof body.song_id === 'string' ? body.song_id : null;
@@ -107,15 +112,9 @@ Deno.serve(async (req) => {
           const { data } = await admin.storage.from(BUCKET).createSignedUrl(song.cover_path, SIGNED_URL_TTL);
           coverUrl = data?.signedUrl ?? null;
         }
-        if (purchased && song.storage_path) {
-          const { data } = await admin.storage.from(BUCKET).createSignedUrl(song.storage_path, SIGNED_URL_TTL);
-          fullUrl = data?.signedUrl ?? null;
-          const ext = (song.storage_path.split('.').pop() || 'mp3').toLowerCase();
-          const safe = song.title.replace(/[^a-z0-9 \-]/gi, '').trim() || 'song';
-          const { data: dl } = await admin.storage.from(BUCKET).createSignedUrl(song.storage_path, SIGNED_URL_TTL, {
-            download: `${safe} - Montessori Life Skills (Household License).${ext}`,
-          });
-          downloadUrl = dl?.signedUrl ?? null;
+        if (purchased && userId && song.storage_path) {
+          fullUrl = await songStreamUrl(base, secret, song.id, userId);
+          downloadUrl = await songStreamUrl(base, secret, song.id, userId, true);
         }
 
         return {

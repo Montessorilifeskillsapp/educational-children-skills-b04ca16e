@@ -155,21 +155,26 @@ Deno.serve(async (req) => {
 
     let userId = existingId as string | null
     if (userId) {
-      // Knowing an existing address never grants email-sending permission.
-      return json({ ok: true })
+      // The same signed-receipt shape, but no existing account identity or sending permission.
+      const receipt = await issueReceipt(serviceKey, 'signup-resend', { userId: crypto.randomUUID(), email }, LINK_LIFETIME_MS)
+      return json({ ok: true, resend_receipt: receipt })
     } else {
       const { data: created, error: createError } = await admin.auth.admin.createUser({
         email,
         password,
         email_confirm: false,
       })
-      if (createError || !created?.user) return json({ error: createError?.message ?? 'Could not create the account.' }, 400)
+      if (createError || !created?.user) {
+        const receipt = await issueReceipt(serviceKey, 'signup-resend', { userId: crypto.randomUUID(), email }, LINK_LIFETIME_MS)
+        return json({ ok: true, resend_receipt: receipt })
+      }
       userId = created.user.id
     }
 
     const receipt = await issueReceipt(serviceKey, 'signup-resend', { userId, email }, LINK_LIFETIME_MS)
-    const failed = await sendConfirmation(admin, userId, email, origin)
-    return failed ? json({ ...await failed.json(), resend_receipt: receipt }, failed.status) : json({ ok: true, resend_receipt: receipt })
+    // Email delivery must not change the public reply or expose account existence through delivery time.
+    EdgeRuntime.waitUntil(sendConfirmation(admin, userId, email, origin).catch(() => console.error('Confirmation delivery failed')))
+    return json({ ok: true, resend_receipt: receipt })
   }
 
   if (body.action === 'resend') {
@@ -179,10 +184,13 @@ Deno.serve(async (req) => {
     const receipt = await verifyReceipt(serviceKey, 'signup-resend', body.resend_receipt)
     if (!receipt || receipt.email !== email || typeof receipt.userId !== 'string') return generic
     const userId = receipt.userId
-    const { data: found } = await admin.auth.admin.getUserById(userId as string)
-    if (!found?.user || found.user.email?.toLowerCase() !== email || found.user.email_confirmed_at) return generic
-    const failed = await sendConfirmation(admin, userId as string, email, origin)
-    return failed ?? generic
+    const sendIfOwned = async () => {
+      const { data: found } = await admin.auth.admin.getUserById(userId)
+      if (!found?.user || found.user.email?.toLowerCase() !== email || found.user.email_confirmed_at) return
+      await sendConfirmation(admin, userId, email, origin)
+    }
+    EdgeRuntime.waitUntil(sendIfOwned().catch(() => console.error('Confirmation delivery failed')))
+    return generic
   }
 
   if (body.action === 'confirm') {

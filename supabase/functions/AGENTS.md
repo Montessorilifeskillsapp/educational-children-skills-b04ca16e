@@ -2,8 +2,12 @@
 - Email ownership filters escape SQL pattern characters and school invitations additionally compare exact confirmed identity emails. Why: percent and underscore are valid email characters, not authorization wildcards.
 - Push registration inserts without replacing token owners, then updates only the current owner's row. Why: a supplied token must not transfer another account's notification registration.
 - Product-photo server fetches accept only explicitly approved HTTPS hosts and reject redirects. Why: stored product links must not become arbitrary server fetches.- Access-code uses are reserved by compare-and-swap on redemption_count before inserting a redemption. Why: concurrent redemptions must not exceed the limit.
-- Online video bytes go through the video-playback-url streaming proxy with current entitlement checked on every request and ranges capped at 1 MB; songs/thumbnails retain 10-minute links. Offline media retains its 7-day window and sign-out purge. Why: old online video links must not bypass revocation.
+- Online video and full-song bytes use entitlement-checking streaming proxies with 1 MB range caps; only public previews/thumbnails use signed storage links. Offline media retains its 7-day window and sign-out purge. Why: playback and download links must not bypass revoked access.
 - Transactional email accepts only a caller presenting the project's real service-role key, compared in constant time; a self-made token claiming the role is refused. Why: reading a token's claims without verifying the credential lets anyone mail from the owner's account.
 - Activity-video uploads accept only allowlisted video/image extensions, and the bucket enforces MIME types and a 50 MB cap. Why: admin upload links must not allow arbitrary files.
 - Public song previews require a separate uploaded clip; missing or identical full-track paths produce no sample URL. Why: client playback limits cannot protect a full audio file.
 - update-child-addons returns Gone without billing or allowance writes. Why: retired add-ons must not bypass current family tiers.
+- Song checkout verification requires an account/session-bound signed receipt before fetching Stripe; existing ownership reads without it. Why: callers must not select another buyer's payment record.
+- Signup always returns the same receipt shape, using non-account identifiers for existing addresses; confirmation delivery and resend ownership checks run in background. Why: public responses must not reveal account existence or grant email-sending rights.
+
+- Public registry activity names are excluded from the lesson vault even when repeated in paid instructions; regenerated hashes hot-reload in preview. Why: payment protection must not hide activity navigation labels.

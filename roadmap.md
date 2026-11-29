@@ -4,7 +4,11 @@
 - [ ] Verify staff/first-admin shared invitations with real signed-in accounts (user-managed authentication cannot mint a session); publish the updated invitation controls.
 - [ ] Verify real signed-in signup/resend and paid video playback/revocation (external Supabase cannot mint a test session; no active activity videos currently available).
 - [ ] Publish the updated confirmation-resend control (server guard is deployed; preview sends the new signed receipt).
-- [ ] Repair pricing layout and complete prior-risk, functionality, interface and performance verification from the earlier request.
+- [x] Repair pricing layout: shared app background, single heading/back control, readable plans, comparison after choices; verified 390/768/1181 widths and all six languages.
+- [x] Run full regression suite: 493 tests pass; production dependency scan has no known vulnerabilities; basic scan passes. Deep scan found four warnings, repaired/tested/deployed and marked fixed; no active findings remain.
+- [ ] Fresh deep rescan of the saved final changes (the completed scan inspected the pre-repair revision).
+- [x] Sweep 69 route/viewport combinations: no runtime errors, broken loaded images or page-wide overflow; verify monthly pricing, terms gate, sign-in redirect, free lesson, paid gate, translated pricing and restored activity title. Measured local readiness median 1.41s, slowest 7.76s; added visible lazy-page loading state.
+- [ ] Full signed-in family, billing, school, account-erasure, offline/native and production-speed certification remains blocked by unavailable real account session and device/network tests; local preview timing is not production certification.
 - [x] Move paid lesson text and translations out of the app download behind a server subscription check; kept offline 7 days (subscriber view untestable here: no signed-in session).
 - [x] Fix deep scan: pending-signup passwords, exact/confirmed email ownership, product fetch hosts and push-token ownership; test and deploy six services.
 - [x] Guard direct lesson links in the shared activity page; verified free starters and locked URLs (frontend publishing required).
@@ -18,7 +22,7 @@
 - [x] Add Pricing after Classroom Setup in homepage navigation and replace three footer Product buttons with page links.
 - [x] Fix free sample activity access and clarify its copy in all six languages.
 - [x] Generate pricing, about, welcome and curriculum page HTML with self-canonicals and pricing title; preview checks pass.
-- [ ] Verify route-specific HTML on published hosting (requires publishing these changes).
+- [x] Verify published homepage, pricing, plans and comparison HTML: all return 200 with their own canonical links and page-specific titles.
 - [x] Correct Monthly Premium structured-data price to $29.99.
 - [x] Make the adult-guided, off-screen message visible above the fold and in the second homepage section.
 - [x] Privacy compliance: consent regions (CN, BR, IN, KE, KR), self-serve data download/delete, policy addenda
