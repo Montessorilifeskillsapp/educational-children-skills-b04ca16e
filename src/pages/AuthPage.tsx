@@ -15,6 +15,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { clearPasswordRecovery, isPasswordRecoveryPending } from '@/lib/passwordRecovery';
 import { completePasswordReset, requestPasswordReset, RESET_TOKEN_PARAM } from '@/lib/passwordResetRequest';
 import { CONFIRM_TOKEN_PARAM, confirmSignup, resendConfirmation } from '@/lib/accountSignup';
+import { safeInternalRedirect } from '@/lib/safeRedirect';
 
 const AuthPage = () => {
   const { t } = useTranslation();
@@ -139,8 +140,7 @@ const AuthPage = () => {
 
   const getPostAuthRedirect = useCallback(() => {
     const params = new URLSearchParams(location.search);
-    const redirect = params.get('redirect') || sessionStorage.getItem('post_auth_redirect');
-    return redirect?.startsWith('/') && !redirect.startsWith('//') ? redirect : null;
+    return safeInternalRedirect(params.get('redirect') || sessionStorage.getItem('post_auth_redirect'));
   }, [location.search]);
 
   // Redirect authenticated users. Brand-new accounts (created within the last

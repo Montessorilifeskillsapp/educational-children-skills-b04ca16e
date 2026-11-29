@@ -6,6 +6,14 @@ const json = (body: unknown, status = 200) =>
 
 const BUCKET = 'songs';
 
+// Upload links must not become a way to store arbitrary files: only the audio
+// and image types this page actually uploads are accepted.
+const ALLOWED_EXTENSIONS: Record<string, string[]> = {
+  full: ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'flac'],
+  preview: ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'flac'],
+  cover: ['jpg', 'jpeg', 'png', 'webp'],
+};
+
 function safeSegment(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9.-]+/g, '-').replace(/^-+|-+$/g, '');
 }
@@ -55,7 +63,10 @@ Deno.serve(async (req) => {
 
     if (action === 'upload-url') {
       const kind = String(body.kind ?? 'full'); // full | preview | cover
+      const permitted = ALLOWED_EXTENSIONS[kind];
+      if (!permitted) return json({ error: 'Unknown file kind' }, 400);
       const extension = safeSegment(String(body.extension ?? (kind === 'cover' ? 'jpg' : kind === 'preview' ? 'wav' : 'mp3')));
+      if (!permitted.includes(extension)) return json({ error: 'Unsupported file type' }, 400);
       const folder = kind === 'cover' ? 'covers' : kind === 'preview' ? 'previews' : 'tracks';
       const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
 
@@ -67,7 +78,9 @@ Deno.serve(async (req) => {
     if (action === 'full-url') {
       const path = String(body.path ?? '');
       if (!path.startsWith('tracks/')) return json({ error: 'Invalid track path' }, 400);
-      const { data, error } = await admin.storage.from(BUCKET).createSignedUrl(path, 600);
+      // A short lifetime keeps a link handed out before an admin's access was
+      // removed useful for the playback it was fetched for, and nothing longer.
+      const { data, error } = await admin.storage.from(BUCKET).createSignedUrl(path, 60);
       if (error) return json({ error: error.message }, 400);
       return json({ url: data.signedUrl });
     }

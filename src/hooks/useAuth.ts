@@ -6,6 +6,7 @@ import { Browser } from '@capacitor/browser'
 import { supabase } from '@/integrations/supabase/client'
 import { dbOperations } from '@/lib/supabase'
 import { analytics } from '@/lib/analytics'
+import { safeInternalRedirect } from '@/lib/safeRedirect'
 import { accessTokenIsRecovery, clearPasswordRecovery, markPasswordRecovery } from '@/lib/passwordRecovery'
 import type { Session } from '@supabase/supabase-js'
 
@@ -22,8 +23,8 @@ const getAuthCallbackUrl = () => {
   // For web, use the full URL with optional redirect parameter
   const url = new URL('/auth/callback', window.location.origin)
   try {
-    const redirect = sessionStorage.getItem('post_auth_redirect')
-    if (redirect?.startsWith('/') && !redirect.startsWith('//')) {
+    const redirect = safeInternalRedirect(sessionStorage.getItem('post_auth_redirect'))
+    if (redirect) {
       url.searchParams.set('redirect', redirect)
     }
   } catch {
