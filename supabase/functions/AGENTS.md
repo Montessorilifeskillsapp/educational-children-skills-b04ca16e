@@ -4,3 +4,4 @@
 - Product-photo server fetches accept only explicitly approved HTTPS hosts and reject redirects. Why: stored product links must not become arbitrary server fetches.- Access-code uses are reserved by compare-and-swap on redemption_count before inserting a redemption. Why: concurrent redemptions must not exceed the limit.
 - Media signed links last 10 minutes; offline media plays only within 7 days of a server access confirmation and is purged on sign-out or lost access. Why: withdrawn access must stop working.
 - Transactional email accepts only a caller presenting the project's real service-role key, compared in constant time; a self-made token claiming the role is refused. Why: reading a token's claims without verifying the credential lets anyone mail from the owner's account.
+- Activity-video uploads accept only allowlisted video/image extensions, and the bucket enforces MIME types and a 50 MB cap. Why: admin upload links must not allow arbitrary files.

@@ -56,6 +56,9 @@ Deno.serve(async (req) => {
       const kind = String(body.kind ?? 'video');
       const extension = safeSegment(String(body.extension ?? (kind === 'thumbnail' ? 'jpg' : 'mp4')));
       if (!skillId) return json({ error: 'skill_id is required' }, 400);
+      const ALLOWED: Record<string, string[]> = { video: ['mp4', 'webm', 'mov'], thumbnail: ['jpg', 'jpeg', 'png', 'webp'] };
+      if (!ALLOWED[kind]) return json({ error: 'kind must be video or thumbnail' }, 400);
+      if (!ALLOWED[kind].includes(extension.toLowerCase())) return json({ error: `Unsupported file type for ${kind}` }, 400);
 
       const folder = kind === 'thumbnail' ? 'thumbnails' : 'videos';
       const path = `${folder}/${skillId}-${Date.now()}.${extension}`;
