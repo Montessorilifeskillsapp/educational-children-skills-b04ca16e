@@ -39,13 +39,15 @@ export async function requestSignup(email: string, password: string): Promise<{ 
   return { error: null, existing: data?.existing === true };
 }
 
-export async function resendConfirmation(email: string): Promise<{ error: string | null }> {
+export async function resendConfirmation(email: string, password = ''): Promise<{ error: string | null }> {
   let receipt: string | null = null;
   try { receipt = sessionStorage.getItem(receiptKey(email)); } catch { /* storage unavailable */ }
-  if (!receipt) return { error: 'Please use the confirmation email sent when you signed up, or contact montessorilifeskills@gmail.com for help.' };
-  const { error } = await supabase.functions.invoke('account-signup', {
-    body: { action: 'resend', email: email.trim(), origin: origin(), resend_receipt: receipt },
-  });
+  if (!receipt && !password) return { error: 'Enter your email and password first.' };
+  const body: Record<string, string> = { action: 'resend', email: email.trim(), origin: origin() };
+  if (receipt) body.resend_receipt = receipt;
+  // Later sessions and other devices prove ownership with the original password.
+  if (password) body.password = password;
+  const { error } = await supabase.functions.invoke('account-signup', { body });
   return { error: error ? await readError(error) : null };
 }
 

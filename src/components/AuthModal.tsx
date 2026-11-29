@@ -10,6 +10,7 @@ import { Chrome, Apple } from 'lucide-react'
 import { Capacitor } from '@capacitor/core'
 import { useTranslation } from 'react-i18next'
 import { requestPasswordReset } from '@/lib/passwordResetRequest'
+import { resendConfirmation } from '@/lib/accountSignup'
 
 interface AuthModalProps {
   isOpen: boolean
@@ -21,6 +22,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [unconfirmed, setUnconfirmed] = useState(false)
   const { signIn, signUp, signInWithGoogle, signInWithApple } = useAuth()
   const { toast } = useToast()
   const { t } = useTranslation()
@@ -41,6 +43,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    setUnconfirmed(false)
 
     const result = isSignUp 
       ? await signUp(email, password)
@@ -48,6 +51,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     const { error } = result
 
     if (error) {
+      if (!isSignUp && /email not confirmed/i.test(error.message)) setUnconfirmed(true)
       toast({
         title: 'Error',
         description: error.message,
@@ -66,6 +70,18 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       onClose()
     }
     setLoading(false)
+  }
+
+  const handleResend = async () => {
+    setLoading(true)
+    const { error } = await resendConfirmation(email.trim(), password)
+    setLoading(false)
+    if (error) {
+      toast({ title: 'Error', description: error, variant: 'destructive' })
+      return
+    }
+    setUnconfirmed(false)
+    toast({ title: t('auth.page.checkEmail'), description: t('auth.page.confirmSent', { email: email.trim() }).replace(/<\/?1>/g, '') })
   }
 
   const handleGoogleSignIn = async () => {
@@ -163,6 +179,11 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <button type="button" onClick={handleForgot} disabled={loading} className="text-sm text-primary hover:underline">
               {t('auth.page.forgot')}
             </button>
+          )}
+          {!isSignUp && unconfirmed && (
+            <Button type="button" variant="outline" onClick={handleResend} disabled={loading} className="w-full">
+              {t('auth.page.resendConfirm')}
+            </Button>
           )}
           <Button type="submit" disabled={loading} className="w-full">
             {loading ? 'Loading...' : (isSignUp ? 'Sign Up' : 'Sign In')}

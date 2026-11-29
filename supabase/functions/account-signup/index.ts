@@ -120,6 +120,35 @@ async function sendConfirmation(admin: Admin, userId: string, email: string, ori
   return null
 }
 
+// A later browser session has no creator receipt. The account's own password is
+// an alternative proof: Supabase returns email_not_confirmed only after the
+// password matches an existing unconfirmed account. Confirmed accounts are never
+// signed in here, and every public response remains identical.
+async function sendConfirmationWithPassword(
+  admin: Admin,
+  url: string,
+  email: string,
+  password: string,
+  origin: string,
+  knownUserId?: string,
+) {
+  let userId = knownUserId ?? null
+  if (!userId) {
+    const { data } = await admin.rpc('auth_user_id_for_email', { _email: email })
+    userId = data as string | null
+  }
+  if (!userId || password.length < 6 || password.length > 72) return
+  const { data: found } = await admin.auth.admin.getUserById(userId)
+  if (!found?.user || found.user.email?.toLowerCase() !== email || found.user.email_confirmed_at) return
+
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY')
+  if (!anonKey) return
+  const passwordClient = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } })
+  const { error } = await passwordClient.auth.signInWithPassword({ email, password })
+  if (error?.code !== 'email_not_confirmed' && !/email not confirmed/i.test(error?.message ?? '')) return
+  await sendConfirmation(admin, userId, email, origin)
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
@@ -156,7 +185,9 @@ Deno.serve(async (req) => {
     let userId = existingId as string | null
     if (userId) {
       // The same signed-receipt shape, but no existing account identity or sending permission.
+      // Repeating signup with the correct original password can still send a fresh link.
       const receipt = await issueReceipt(serviceKey, 'signup-resend', { userId: crypto.randomUUID(), email }, LINK_LIFETIME_MS)
+      EdgeRuntime.waitUntil(sendConfirmationWithPassword(admin, url, email, password, origin, userId).catch(() => console.error('Confirmation delivery failed')))
       return json({ ok: true, resend_receipt: receipt })
     } else {
       const { data: created, error: createError } = await admin.auth.admin.createUser({
@@ -181,13 +212,22 @@ Deno.serve(async (req) => {
     if (!EMAIL_RE.test(email) || email.length > 254) return json({ error: 'invalid email' }, 400)
     // Same reply whether or not an unconfirmed account exists.
     const generic = json({ ok: true })
+    const password = typeof body.password === 'string' ? body.password : ''
     const receipt = await verifyReceipt(serviceKey, 'signup-resend', body.resend_receipt)
-    if (!receipt || receipt.email !== email || typeof receipt.userId !== 'string') return generic
-    const userId = receipt.userId
+    const receiptMatches = Boolean(receipt && receipt.email === email && typeof receipt.userId === 'string')
+    if (!receiptMatches && !password) return generic
     const sendIfOwned = async () => {
-      const { data: found } = await admin.auth.admin.getUserById(userId)
-      if (!found?.user || found.user.email?.toLowerCase() !== email || found.user.email_confirmed_at) return
-      await sendConfirmation(admin, userId, email, origin)
+      if (receiptMatches) {
+        const userId = receipt!.userId as string
+        const { data: found } = await admin.auth.admin.getUserById(userId)
+        if (found?.user && found.user.email?.toLowerCase() === email && !found.user.email_confirmed_at) {
+          await sendConfirmation(admin, userId, email, origin)
+          return
+        }
+      }
+      // A fake receipt from repeat signup never grants sending by itself; the
+      // password fallback also covers closed tabs, expired storage and new devices.
+      if (password) await sendConfirmationWithPassword(admin, url, email, password, origin)
     }
     EdgeRuntime.waitUntil(sendIfOwned().catch(() => console.error('Confirmation delivery failed')))
     return generic

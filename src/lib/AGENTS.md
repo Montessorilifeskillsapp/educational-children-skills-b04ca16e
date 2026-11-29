@@ -1,2 +1,2 @@
 - lessonVault: after editing lesson data run `WRITE_LESSON_VAULT=1 bunx vitest run src/__tests__/lessonVault.test.ts` and redeploy `lesson-content`. Why: new paid text otherwise ships publicly.
-- Confirmation resend uses the email-bound signed receipt returned on new signup, stored only for the current browser session; missing receipts direct users to their original email or support. Why: an email address alone must not authorize sending to an existing account.
+- Confirmation resend accepts either the email-bound signed receipt from new signup or the account's original password, verified server-side through the unconfirmed sign-in error; an address alone never sends. Why: later sessions and other devices need a fresh link without reopening anonymous email abuse.

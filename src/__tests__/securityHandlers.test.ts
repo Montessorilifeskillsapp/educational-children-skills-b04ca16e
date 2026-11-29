@@ -14,7 +14,7 @@ function handler(name: string, admin: unknown, extra: Record<string, unknown> = 
   const source = readFileSync(`supabase/functions/${name}/index.ts`, 'utf8').replace(/^import .*$/gm, '');
   const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
   let serve: ((request: Request) => Promise<Response>) | undefined;
-  const deps = { Deno: { env: { get: () => 'test-value' }, serve: (fn: typeof serve) => { serve = fn; } }, createClient: () => admin, corsHeaders: {}, issueReceipt, verifyReceipt, z, signupAccountAction, exactEmailPattern, ...extra };
+  const deps = { Deno: { env: { get: () => 'test-value' }, serve: (fn: typeof serve) => { serve = fn; } }, EdgeRuntime: { waitUntil: (p: Promise<unknown>) => p }, createClient: () => admin, corsHeaders: {}, issueReceipt, verifyReceipt, z, signupAccountAction, exactEmailPattern, ...extra };
   new Function(...Object.keys(deps), code)(...Object.values(deps));
   if (!serve) throw new Error('Handler did not register');
   return serve;

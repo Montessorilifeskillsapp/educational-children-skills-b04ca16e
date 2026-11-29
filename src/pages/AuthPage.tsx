@@ -63,7 +63,7 @@ const AuthPage = () => {
   const sendNewConfirmation = async () => {
     setFormError('');
     setIsSubmitting(true);
-    const { error } = await resendConfirmation(email.trim());
+    const { error } = await resendConfirmation(email.trim(), password);
     setIsSubmitting(false);
     if (error) { setFormError(describeAuthError(error)); return; }
     setUnconfirmed(false);

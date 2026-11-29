@@ -21,11 +21,28 @@ function handler(name: string, admin: unknown, extra: Record<string, unknown> = 
 const post = (body: unknown) => new Request('https://app.example/functions', { method: 'POST', headers: { Authorization: 'Bearer test', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 function query(data: unknown) {
   const q: any = { maybeSingle: async () => ({ data }), then: (resolve: (v: unknown) => unknown) => Promise.resolve({ data, count: 5 }).then(resolve) };
-  for (const m of ['select', 'eq', 'gte', 'upsert', 'limit']) q[m] = vi.fn(() => q);
+  for (const m of ['select', 'eq', 'gte', 'upsert', 'insert', 'limit']) q[m] = vi.fn(() => q);
   return q;
 }
 
 describe('Complete security sweep regressions', () => {
+  function passwordAccount(error: { code: string; message: string } | null, confirmed = false) {
+    const insert = vi.fn(async () => ({ error: null }));
+    const mailQuery = query(null);
+    mailQuery.then = (resolve: (v: unknown) => unknown) => Promise.resolve({ count: 0 }).then(resolve);
+    mailQuery.insert = insert;
+    const signInWithPassword = vi.fn(async () => ({ error }));
+    const admin = {
+      rpc: async () => ({ data: 'existing-account' }),
+      auth: {
+        admin: { getUserById: async () => ({ data: { user: { id: 'existing-account', email: 'parent@example.com', email_confirmed_at: confirmed ? 'now' : null } } }) },
+        signInWithPassword,
+      },
+      from: () => mailQuery,
+    };
+    return { admin, insert, signInWithPassword };
+  }
+
   it('existing and new addresses receive identical signup response shapes without exposing existing account IDs', async () => {
     const accountId = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
     const send = vi.fn(() => query(null));
@@ -50,6 +67,43 @@ describe('Complete security sweep regressions', () => {
     expect(await (await serve(post({ action: 'resend', email: 'parent@example.com', resend_receipt: result.resend_receipt }))).json()).toEqual({ ok: true });
     await Promise.all(pending);
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it.each(['resend', 'signup'])('%s with the correct password sends a later-session confirmation', async action => {
+    const { admin, insert, signInWithPassword } = passwordAccount({ code: 'email_not_confirmed', message: 'Email not confirmed' });
+    const serve = handler('account-signup', admin);
+    const mail = vi.fn(async () => new Response('ok'));
+    vi.stubGlobal('fetch', mail);
+    const response = await serve(post({ action, email: 'parent@example.com', password: 'original-password' }));
+    expect(response.status).toBe(200);
+    await Promise.all(pending);
+    expect(signInWithPassword).toHaveBeenCalledWith({ email: 'parent@example.com', password: 'original-password' });
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'existing-account', token_hash: expect.any(String) }));
+    expect(mail).toHaveBeenCalledTimes(1);
+  });
+
+  it('a wrong password cannot send a confirmation to another account', async () => {
+    const { admin, insert, signInWithPassword } = passwordAccount({ code: 'invalid_credentials', message: 'Invalid login credentials' });
+    const mail = vi.fn();
+    vi.stubGlobal('fetch', mail);
+    const response = await handler('account-signup', admin)(post({ action: 'resend', email: 'parent@example.com', password: 'wrong-password' }));
+    expect(await response.json()).toEqual({ ok: true });
+    await Promise.all(pending);
+    expect(signInWithPassword).toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
+    expect(mail).not.toHaveBeenCalled();
+  });
+
+  it('a confirmed repeat signup neither signs in nor sends another confirmation', async () => {
+    const { admin, insert, signInWithPassword } = passwordAccount(null, true);
+    const mail = vi.fn();
+    vi.stubGlobal('fetch', mail);
+    const response = await handler('account-signup', admin)(post({ action: 'signup', email: 'parent@example.com', password: 'original-password' }));
+    expect(response.status).toBe(200);
+    await Promise.all(pending);
+    expect(signInWithPassword).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
+    expect(mail).not.toHaveBeenCalled();
   });
 
   it('a song checkout identifier alone cannot make a Stripe lookup', async () => {

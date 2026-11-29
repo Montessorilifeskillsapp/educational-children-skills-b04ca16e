@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Repair later-session confirmation resends using original-password proof alongside creator receipts; repeat signup, AuthPage and AuthModal covered, 516 tests pass, browser flow and deployed generic responses verified; QA finding resolved.
 - [x] Close all seven requested findings: credential separation, safe sign-in returns, server-checked administrator uploads, song file restrictions and per-request full-song role checks deployed; 510 tests pass, live anonymous guards verified and findings marked fixed.
 - [ ] Rotate both exposed RevenueCat secret keys and supply separate public Apple/Google SDK keys (owner action; secure credential forms were declined). Native purchases cannot initialize until public SDK keys exist.
 - [ ] Verify a real administrator file upload and full-track preview (requires a signed-in administrator account; anonymous guards and mocked authorization/revocation paths verified).

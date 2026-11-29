@@ -34,9 +34,30 @@ describe('new-account confirmation emails', () => {
     expect(await resendConfirmation('parent@example.com')).toEqual({ error: null });
     expect(invoke).toHaveBeenCalledWith('account-signup', { body: { action: 'resend', email: 'parent@example.com', origin: window.location.origin, resend_receipt: 'creator-receipt' } });
   });
-  it('does not request email delivery without the signup receipt', async () => {
+  it('does not request email delivery with an address alone', async () => {
     expect((await resendConfirmation('other@example.com')).error).not.toBeNull();
     expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it('can resend in a later session using the original account password', async () => {
+    invoke.mockResolvedValue({ data: { ok: true, resend_receipt: 'creator-receipt' }, error: null });
+    await requestSignup('parent@example.com', 'secret12');
+    sessionStorage.clear();
+    invoke.mockClear();
+    invoke.mockResolvedValue({ data: { ok: true }, error: null });
+    expect(await resendConfirmation('parent@example.com', 'secret12')).toEqual({ error: null });
+    expect(invoke).toHaveBeenCalledWith('account-signup', {
+      body: { action: 'resend', email: 'parent@example.com', origin: window.location.origin, password: 'secret12' },
+    });
+  });
+
+  it('keeps the password fallback available when a repeat signup stored a non-account receipt', async () => {
+    sessionStorage.setItem('mls:signup-receipt:parent@example.com', 'non-account-receipt');
+    invoke.mockResolvedValue({ data: { ok: true }, error: null });
+    expect(await resendConfirmation('parent@example.com', 'secret12')).toEqual({ error: null });
+    expect(invoke).toHaveBeenCalledWith('account-signup', {
+      body: { action: 'resend', email: 'parent@example.com', origin: window.location.origin, resend_receipt: 'non-account-receipt', password: 'secret12' },
+    });
   });
 
   it('a used or expired confirmation link confirms nothing', async () => {
