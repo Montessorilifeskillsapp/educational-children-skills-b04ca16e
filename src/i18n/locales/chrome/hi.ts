@@ -21,6 +21,7 @@ export const hi: typeof en = {
     "allPracticalLife": "व्यावहारिक जीवन के सभी कौशल"
   },
   "menu": {
+    "legalNotice": "कानूनी सूचना",
     "menu": "मेन्यू",
     "login": "लॉगिन",
     "dashboard": "डैशबोर्ड",

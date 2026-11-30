@@ -1,0 +1,67 @@
+{
+  "seoTitle": "Aviso legal | Montessori Life Skills",
+  "seoDescription": "Aviso legal — Montessori Life Skills Company LLC.",
+  "pageTitle": "Aviso legal",
+  "updated": "Última actualización: 30 de noviembre de 2026",
+  "translationNote": "Las traducciones se ofrecen para facilitar la lectura. En caso de diferencias, prevalece la versión en inglés.",
+  "sections": [
+    {
+      "id": "provider",
+      "title": "Proveedor del servicio",
+      "blocks": [
+        {
+          "p": "Montessori Life Skills Company LLC"
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Dirección para correspondencia",
+      "blocks": [
+        {
+          "p": "1507 Dundee park"
+        },
+        {
+          "p": "Bulverde, Texas 78163"
+        },
+        {
+          "p": "Estados Unidos"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contacto",
+      "blocks": [
+        {
+          "p": "[montessorilifeskills@gmail.com](mailto:montessorilifeskills@gmail.com)"
+        },
+        {
+          "p": "[+12109290880](tel:+12109290880)"
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Número de registro de la LLC",
+      "blocks": [
+        {
+          "p": "806672189"
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "title": "Políticas relacionadas",
+      "blocks": [
+        {
+          "ul": [
+            "[Política de privacidad](/privacy-policy)",
+            "[Términos del servicio](/terms-of-service)",
+            "[Licencia de canciones](/songs-licence)"
+          ]
+        }
+      ]
+    }
+  ]
+}

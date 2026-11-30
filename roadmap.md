@@ -4,7 +4,8 @@
 - [x] Build legally cautious safety, consumer-rights and copyright updates in all six languages; preserve statutory rights, reconcile licensed downloads/offline copies and correct cookie disclosures; no blanket waiver or unapproved arbitration.
 - [x] Add one-action adult confirmation for public external links, sharing and purchases; test wrong answers/cancellation/replay and fresh post-sign-in consent; desktop/mobile and all six languages checked, 526 tests pass.
 - [x] Prepare school privacy addendum and company-disclosure framework as private review drafts, without invented details or unsupported deletion/consent promises; not signed or represented as effective agreements.
-- [ ] Complete company disclosures after owner supplies registered address, registration details and contact information; obtain jurisdiction-specific legal review before claiming compliance.
+- [x] Add owner-supplied address, phone and LLC number to six-language Legal Notice with homepage/policy links and /impressum alias; independent registry verification and jurisdiction-specific legal review remain separate.
+- [ ] Verify registration authority and authorized representative role, and obtain jurisdiction-specific legal review before claiming compliance.
 - [x] Repair later-session confirmation resends using original-password proof alongside creator receipts; repeat signup, AuthPage and AuthModal covered, 516 tests pass, browser flow and deployed generic responses verified; QA finding resolved.
 - [x] Close all seven requested findings: credential separation, safe sign-in returns, server-checked administrator uploads, song file restrictions and per-request full-song role checks deployed; 510 tests pass, live anonymous guards verified and findings marked fixed.
 - [ ] Rotate both exposed RevenueCat secret keys and supply separate public Apple/Google SDK keys (owner action; secure credential forms were declined). Native purchases cannot initialize until public SDK keys exist.

@@ -803,6 +803,7 @@ const Home: React.FC<HomeProps> = ({
                 <li><Link to="/guarantee" className="hover:text-white transition-colors">{t('home.footer.guarantee')}</Link></li>
                 <li><Link to="/privacy-policy" className="hover:text-white transition-colors">{t('home.footer.privacy')}</Link></li>
                 <li><Link to="/terms-of-service" className="hover:text-white transition-colors">{t('home.footer.terms')}</Link></li>
+                <li><Link to="/legal-notice" className="hover:text-white transition-colors">{t('chrome.menu.legalNotice')}</Link></li>
                 <li><Link to="/accessibility" className="hover:text-white transition-colors">{t('home.footer.accessibility')}</Link></li>
                 <li><button type="button" onClick={openCookieSettings} className="hover:text-white transition-colors">{t('home.footer.cookies')}</button></li>
               </ul>

@@ -9,6 +9,7 @@ export const de: typeof en = {
     botany: 'Botanik', art: 'Kunst', cultural: 'Kosmische Erziehung', graceCourtesy: 'Anmut und Höflichkeit', allPracticalLife: 'Alle Übungen des täglichen Lebens',
   },
   menu: {
+    legalNotice: 'Impressum',
     menu: 'Menü', login: 'Anmelden', dashboard: 'Dashboard', cultural: 'Kosmische Erziehung', plans: 'Pläne', familyDashboard: 'Familien-Dashboard', profiles: 'Profile',
     schoolAdmin: 'Schulverwaltung', appAdmin: 'App-Verwaltung', accessCodes: 'Zugangscodes', terms: 'Nutzungsbedingungen', privacy: 'Datenschutzerklärung',
   },

@@ -7,6 +7,7 @@ export const en = {
     botany: 'Botany', art: 'Art', cultural: 'Cultural Studies', graceCourtesy: 'Grace and Courtesy', allPracticalLife: 'All Practical Life Skills',
   },
   menu: {
+    legalNotice: 'Legal Notice',
     menu: 'Menu', login: 'Login', dashboard: 'Dashboard', cultural: 'Cultural', plans: 'Plans', familyDashboard: 'Family Dashboard', profiles: 'Profiles',
     schoolAdmin: 'School Administration', appAdmin: 'App Admin', accessCodes: 'Access Codes', terms: 'Terms of Service', privacy: 'Privacy Policy',
   },

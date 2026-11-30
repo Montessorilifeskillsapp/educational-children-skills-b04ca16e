@@ -1,0 +1,67 @@
+{
+  "seoTitle": "Impressum | Montessori Life Skills",
+  "seoDescription": "Impressum — Montessori Life Skills Company LLC.",
+  "pageTitle": "Impressum",
+  "updated": "Zuletzt aktualisiert: 30. November 2026",
+  "translationNote": "Übersetzungen dienen der Verständlichkeit. Bei Abweichungen gilt die englische Fassung.",
+  "sections": [
+    {
+      "id": "provider",
+      "title": "Diensteanbieter",
+      "blocks": [
+        {
+          "p": "Montessori Life Skills Company LLC"
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Anschrift für Korrespondenz",
+      "blocks": [
+        {
+          "p": "1507 Dundee park"
+        },
+        {
+          "p": "Bulverde, Texas 78163"
+        },
+        {
+          "p": "Vereinigte Staaten"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Kontakt",
+      "blocks": [
+        {
+          "p": "[montessorilifeskills@gmail.com](mailto:montessorilifeskills@gmail.com)"
+        },
+        {
+          "p": "[+12109290880](tel:+12109290880)"
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Registrierungsnummer der LLC",
+      "blocks": [
+        {
+          "p": "806672189"
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "title": "Weitere rechtliche Hinweise",
+      "blocks": [
+        {
+          "ul": [
+            "[Datenschutzerklärung](/privacy-policy)",
+            "[Nutzungsbedingungen](/terms-of-service)",
+            "[Liedlizenz](/songs-licence)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "seoTitle": "法律声明 | Montessori Life Skills",
+  "seoDescription": "法律声明 — Montessori Life Skills Company LLC.",
+  "pageTitle": "法律声明",
+  "updated": "最后更新：2026年11月30日",
+  "translationNote": "翻译仅为阅读方便而提供。如有差异，以英文版本为准。",
+  "sections": [
+    {
+      "id": "provider",
+      "title": "服务提供者",
+      "blocks": [
+        {
+          "p": "Montessori Life Skills Company LLC"
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "title": "通信地址",
+      "blocks": [
+        {
+          "p": "1507 Dundee park"
+        },
+        {
+          "p": "Bulverde, Texas 78163"
+        },
+        {
+          "p": "美国"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "联系方式",
+      "blocks": [
+        {
+          "p": "[montessorilifeskills@gmail.com](mailto:montessorilifeskills@gmail.com)"
+        },
+        {
+          "p": "[+12109290880](tel:+12109290880)"
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "LLC 注册编号",
+      "blocks": [
+        {
+          "p": "806672189"
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "title": "相关政策",
+      "blocks": [
+        {
+          "ul": [
+            "[隐私政策](/privacy-policy)",
+            "[服务条款](/terms-of-service)",
+            "[歌曲许可](/songs-licence)"
+          ]
+        }
+      ]
+    }
+  ]
+}

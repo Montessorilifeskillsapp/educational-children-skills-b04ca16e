@@ -1,0 +1,67 @@
+{
+  "seoTitle": "कानूनी सूचना | Montessori Life Skills",
+  "seoDescription": "कानूनी सूचना — Montessori Life Skills Company LLC.",
+  "pageTitle": "कानूनी सूचना",
+  "updated": "अंतिम अपडेट: 30 नवंबर 2026",
+  "translationNote": "अनुवाद आपकी सुविधा के लिए दिए गए हैं। अंतर होने पर अंग्रेज़ी संस्करण लागू होता है।",
+  "sections": [
+    {
+      "id": "provider",
+      "title": "सेवा प्रदाता",
+      "blocks": [
+        {
+          "p": "Montessori Life Skills Company LLC"
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "title": "पत्राचार का पता",
+      "blocks": [
+        {
+          "p": "1507 Dundee park"
+        },
+        {
+          "p": "Bulverde, Texas 78163"
+        },
+        {
+          "p": "संयुक्त राज्य अमेरिका"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "संपर्क",
+      "blocks": [
+        {
+          "p": "[montessorilifeskills@gmail.com](mailto:montessorilifeskills@gmail.com)"
+        },
+        {
+          "p": "[+12109290880](tel:+12109290880)"
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "LLC पंजीकरण संख्या",
+      "blocks": [
+        {
+          "p": "806672189"
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "title": "संबंधित नीतियाँ",
+      "blocks": [
+        {
+          "ul": [
+            "[गोपनीयता नीति](/privacy-policy)",
+            "[सेवा की शर्तें](/terms-of-service)",
+            "[गीत लाइसेंस](/songs-licence)"
+          ]
+        }
+      ]
+    }
+  ]
+}

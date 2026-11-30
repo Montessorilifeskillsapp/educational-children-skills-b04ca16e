@@ -9,6 +9,7 @@ export const zh: typeof en = {
     botany: '植物学', art: '艺术', cultural: '文化研究', graceCourtesy: '优雅与礼仪', allPracticalLife: '全部日常生活活动',
   },
   menu: {
+    legalNotice: '法律声明',
     menu: '菜单', login: '登录', dashboard: '面板', cultural: '文化', plans: '方案', familyDashboard: '家庭面板', profiles: '档案',
     schoolAdmin: '学校管理', appAdmin: '应用管理', accessCodes: '访问码', terms: '服务条款', privacy: '隐私政策',
   },

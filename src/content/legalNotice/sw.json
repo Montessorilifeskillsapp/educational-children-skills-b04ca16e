@@ -1,0 +1,67 @@
+{
+  "seoTitle": "Taarifa ya kisheria | Montessori Life Skills",
+  "seoDescription": "Taarifa ya kisheria — Montessori Life Skills Company LLC.",
+  "pageTitle": "Taarifa ya kisheria",
+  "updated": "Ilisasishwa mwisho: Novemba 30, 2026",
+  "translationNote": "Tafsiri zimetolewa kwa urahisi wa kusoma. Ikiwa kuna tofauti, toleo la Kiingereza ndilo linalotumika.",
+  "sections": [
+    {
+      "id": "provider",
+      "title": "Mtoa huduma",
+      "blocks": [
+        {
+          "p": "Montessori Life Skills Company LLC"
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Anwani ya mawasiliano",
+      "blocks": [
+        {
+          "p": "1507 Dundee park"
+        },
+        {
+          "p": "Bulverde, Texas 78163"
+        },
+        {
+          "p": "Marekani"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Mawasiliano",
+      "blocks": [
+        {
+          "p": "[montessorilifeskills@gmail.com](mailto:montessorilifeskills@gmail.com)"
+        },
+        {
+          "p": "[+12109290880](tel:+12109290880)"
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Nambari ya usajili wa LLC",
+      "blocks": [
+        {
+          "p": "806672189"
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "title": "Sera zinazohusiana",
+      "blocks": [
+        {
+          "ul": [
+            "[Sera ya faragha](/privacy-policy)",
+            "[Masharti ya huduma](/terms-of-service)",
+            "[Leseni ya nyimbo](/songs-licence)"
+          ]
+        }
+      ]
+    }
+  ]
+}

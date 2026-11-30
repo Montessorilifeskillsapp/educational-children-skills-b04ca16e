@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PageLayout from '@/components/PageLayout';
 import SEOOptimizer from '@/components/SEOOptimizer';
@@ -14,7 +14,7 @@ import { inventoryEn, loadStorageInventory } from '@/content/legal/storageInvent
 
 const PrivacyPolicyPage: React.FC = () => {
   const navigate = useNavigate();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').slice(0, 2);
   const [policy, setPolicy] = useState<PrivacyPolicy>(policyEn);
   const [shownLang, setShownLang] = useState('en');
@@ -65,6 +65,7 @@ const PrivacyPolicyPage: React.FC = () => {
               <SchoolAddendumDownload doc={inventory} />
             </CardContent>
           </Card>
+          <Link to="/legal-notice" className="block mt-6 text-sm text-foreground underline">{t('chrome.menu.legalNotice')}</Link>
         </div>
       </PageLayout>
     </SEOOptimizer>

@@ -9,6 +9,7 @@ export const es: typeof en = {
     botany: 'Botánica', art: 'Arte', cultural: 'Estudios culturales', graceCourtesy: 'Gracia y Cortesía', allPracticalLife: 'Todas las actividades de Vida Práctica',
   },
   menu: {
+    legalNotice: 'Aviso legal',
     menu: 'Menú', login: 'Iniciar sesión', dashboard: 'Panel', cultural: 'Cultura', plans: 'Planes', familyDashboard: 'Panel familiar', profiles: 'Perfiles',
     schoolAdmin: 'Administración escolar', appAdmin: 'Administración de la app', accessCodes: 'Códigos de acceso', terms: 'Términos del servicio', privacy: 'Política de privacidad',
   },

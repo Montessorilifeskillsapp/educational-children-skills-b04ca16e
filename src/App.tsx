@@ -29,6 +29,7 @@ const PaymentSuccessPage = lazy(() => import("./pages/PaymentSuccessPage"));
 const PaymentCancelPage = lazy(() => import("./pages/PaymentCancelPage"));
 const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
 const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage"));
+const LegalNoticePage = lazy(() => import("./pages/LegalNoticePage"));
 const SongsLicencePage = lazy(() => import("./pages/SongsLicencePage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const HelpPage = lazy(() => import("./pages/HelpPage"));
@@ -148,6 +149,8 @@ const App = () => {
                           <Route path="/privacy" element={<PrivacyPolicyPage />} />
                           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
                           <Route path="/terms" element={<TermsOfServicePage />} />
+                          <Route path="/legal-notice" element={<LegalNoticePage />} />
+                          <Route path="/impressum" element={<Navigate to="/legal-notice" replace />} />
                           <Route path="/songs-licence" element={<SongsLicencePage />} />
                           <Route path="/contact" element={<ContactPage />} />
                           <Route path="/help" element={<HelpPage />} />

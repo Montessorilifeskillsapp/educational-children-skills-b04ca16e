@@ -21,6 +21,7 @@ export const sw: typeof en = {
     "allPracticalLife": "Stadi zote za Maisha ya vitendo"
   },
   "menu": {
+    "legalNotice": "Taarifa ya kisheria",
     "menu": "Menyu",
     "login": "Ingia",
     "dashboard": "Dashibodi",
