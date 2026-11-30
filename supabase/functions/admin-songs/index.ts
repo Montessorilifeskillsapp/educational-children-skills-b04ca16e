@@ -6,6 +6,11 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
 const BUCKET = 'songs';
+const MIME_ALIASES: Record<string, string> = {
+  'audio/x-m4a': 'audio/mp4', 'audio/m4a': 'audio/mp4', 'audio/x-wav': 'audio/wav', 'audio/wave': 'audio/wav',
+  'audio/vnd.wave': 'audio/wav', 'audio/mp3': 'audio/mpeg', 'audio/x-aac': 'audio/aac', 'audio/x-flac': 'audio/flac',
+  'audio/vorbis': 'audio/ogg', 'image/jpg': 'image/jpeg', 'image/pjpeg': 'image/jpeg', 'video/x-quicktime': 'video/quicktime',
+};
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
 const ALLOWED_FILES: Record<string, Record<string, string>> = {
   full: {
@@ -50,7 +55,8 @@ Deno.serve(async (req) => {
       const extension = safeSegment(params.get('extension') ?? (kind === 'cover' ? 'jpg' : kind === 'preview' ? 'wav' : 'mp3'));
       const expectedType = ALLOWED_FILES[kind]?.[extension];
       if (!expectedType) return json({ error: 'Unsupported file type' }, 400);
-      const contentType = req.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
+      const rawType = req.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() ?? '';
+      const contentType = MIME_ALIASES[rawType] ?? rawType;
       if (contentType !== expectedType) return json({ error: `File content must be ${expectedType}` }, 400);
       const contentLength = Number(req.headers.get('Content-Length'));
       if (!Number.isSafeInteger(contentLength) || contentLength <= 0) return json({ error: 'A known, non-empty file size is required' }, 400);
