@@ -40,7 +40,7 @@ const keyFor = (kind: MediaKind, id: string) => `/offline-media/${kind}/${encode
 
 const ACCESS_KEY = 'mls:offline-media-access';
 /** Saved media plays offline only this long after the server last confirmed access. */
-export const OFFLINE_ACCESS_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+export const OFFLINE_ACCESS_WINDOW_MS = 24 * 60 * 60 * 1000;
 function readAccess(): Partial<Record<MediaKind, string>> {
   try { return JSON.parse(localStorage.getItem(ACCESS_KEY) || '{}'); } catch { return {}; }
 }

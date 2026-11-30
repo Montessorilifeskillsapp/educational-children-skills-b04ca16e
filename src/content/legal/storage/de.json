@@ -67,7 +67,7 @@
       "category": "offline",
       "type": "Lokaler Speicher und Cache Storage · offline",
       "purpose": "Speichert ausgewählte Medien und die letzte Zugriffsprüfung. Auch Lektionstexte, Fotos und Code werden offline gespeichert.",
-      "duration": "Offline-Zugriff 7 Tage ab erfolgreicher Berechtigungsprüfung; Ablauf löscht nicht automatisch alle Cache-Bytes. Abmeldung, Zugriffsverlust und Entfernung löschen geschützte Inhalte."
+      "duration": "Videos und Lieder sind 24 Stunden nach erfolgreicher Berechtigungsprüfung offline zugänglich; Lektionstexte bleiben 7 Tage zugänglich. Ablauf löscht nicht automatisch alle Cache-Bytes. Abmeldung, Zugriffsverlust und Entfernung löschen geschützte Inhalte."
     },
     {
       "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",

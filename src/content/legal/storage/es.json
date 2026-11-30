@@ -67,7 +67,7 @@
       "category": "offline",
       "type": "Almacenamiento local y Cache Storage · sin conexión",
       "purpose": "Guarda medios seleccionados y la última comprobación de acceso. También hay cachés de lecciones, fotos y código.",
-      "duration": "Acceso sin conexión durante 7 días desde la última comprobación válida; el vencimiento no borra todos los bytes. Cerrar sesión, perder acceso o eliminar contenido purga el contenido protegido."
+      "duration": "Los videos y canciones se pueden usar sin conexión durante 24 horas desde la última comprobación válida; el texto de las lecciones, durante 7 días. El vencimiento no borra todos los bytes. Cerrar sesión, perder acceso o eliminar contenido purga el contenido protegido."
     },
     {
       "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",

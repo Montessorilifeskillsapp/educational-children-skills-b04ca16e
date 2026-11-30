@@ -67,7 +67,7 @@
       "category": "offline",
       "type": "本地存储和 Cache Storage · 离线",
       "purpose": "保存所选媒体和最近的访问检查。课程文字、照片和代码缓存也支持离线使用。",
-      "duration": "最近成功权限检查后可离线访问 7 天；到期不会自动擦除所有缓存字节。退出登录、失去权限或删除时清除受保护内容。"
+      "duration": "最近成功权限检查后，视频和歌曲可离线访问 24 小时；课程文字仍可访问 7 天。到期不会自动擦除所有缓存字节。退出登录、失去权限或删除时清除受保护内容。"
     },
     {
       "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",

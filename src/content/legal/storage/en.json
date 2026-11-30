@@ -67,7 +67,7 @@
       "category": "offline",
       "type": "Local storage and Cache Storage · offline",
       "purpose": "Stores selected media and the latest access check. Saved lesson text and photo/code caches also support offline use.",
-      "duration": "Offline access lasts 7 days after the last successful entitlement check; access expiry does not itself erase every cached byte. Sign-out/access-loss/removal paths purge protected content."
+      "duration": "Offline videos and songs remain accessible for 24 hours after the last successful access check; lesson text remains accessible for 7 days. Access expiry does not itself erase every cached byte. Sign-out/access-loss/removal paths purge protected content."
     },
     {
       "identifier": "montessori_active_profile; montessori_active_profile_id; montessori_profiles; montessori_onboarded; purchased-items",
