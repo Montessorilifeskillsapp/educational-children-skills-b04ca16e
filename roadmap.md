@@ -1,6 +1,7 @@
 # Roadmap
 - [x] Add Album 2 as a separate $99.99 purchase with album-specific access, admin assignment, translations and tests; both album sections and existing previews verified on desktop and phone.
-- [ ] Add the official Album 2 title/trademark and tracks (awaiting owner content); verify a real administrator upload and purchase (signed-in session unavailable).
+- [x] Prepare all ten supplied Album 2 lyric sheets with exact MP3 matching and a protected administrator batch upload; stage hidden, resume safely and publish the complete set together. All 574 tests passed; deployed draft/publish actions reject anonymous requests.
+- [ ] Finish Album 2 audio import in Admin → Songs by selecting all ten original MP3s; secure storage credentials and a real administrator session are unavailable in this chat. Official album title/trademark still awaits owner confirmation.
 - [x] Shorten saved video/song offline access to 24 hours; keep lesson-text window unchanged and update six-language storage disclosures.
 - [ ] Update the original offline-media finding to describe 24 hours: scanner refused changes because it is already ignored; owner must restore it in Security first. Residual offline revocation delay remains an accepted trade-off.
 - [x] Add six-language cookie/storage inventory with desktop table and readable mobile rows; Cookie settings saves refusal and reopens correctly from policy and homepage footer. Full suite: 532 tests pass.

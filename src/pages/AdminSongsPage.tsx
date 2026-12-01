@@ -15,6 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { generateAudioPreview } from '@/lib/audioPreview';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SONG_ALBUMS, type SongAlbumKey } from '../../supabase/functions/_shared/songAlbums';
+import { matchSongImport, type SongImportDraft } from '@/lib/songBatchImport';
 
 interface SongRow {
   id: string;
@@ -41,6 +42,10 @@ const AdminSongsPage: React.FC = () => {
   const [purchases, setPurchases] = useState<{ user_id: string; email: string; purchased_at: string }[]>([]);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [importDrafts, setImportDrafts] = useState<SongImportDraft[]>([]);
+  const [importFiles, setImportFiles] = useState<File[]>([]);
+  const [importing, setImporting] = useState(false);
+  const [importProgress, setImportProgress] = useState('');
 
   // New-song draft
   const [title, setTitle] = useState('');
@@ -115,12 +120,14 @@ const AdminSongsPage: React.FC = () => {
 
   const refresh = async () => {
     try {
-      const [list, buys] = await Promise.all([
+      const [list, buys, drafts] = await Promise.all([
         callAdmin({ action: 'list' }),
         callAdmin({ action: 'purchases' }),
+        callAdmin({ action: 'album-2-drafts' }),
       ]);
       setSongs((list.songs ?? []) as SongRow[]);
       setPurchases(buys.purchases ?? []);
+      setImportDrafts(drafts.drafts ?? []);
     } catch (err: any) {
       toast({ title: 'Could not load songs', description: err.message, variant: 'destructive' });
     }
@@ -192,6 +199,39 @@ const AdminSongsPage: React.FC = () => {
       toast({ title: 'Could not add the song', description: err.message, variant: 'destructive' });
     } finally {
       setAdding(false);
+    }
+  }
+
+  async function importAlbum2() {
+    setImporting(true);
+    try {
+      const matched = matchSongImport(importDrafts, importFiles);
+      for (const { file } of matched) {
+        if (!file.size || file.size > 50 * 1024 * 1024) throw new Error(`${file.name} must be non-empty and no larger than 50 MB.`);
+      }
+      const list = await callAdmin({ action: 'list' });
+      const existing = (list.songs ?? []) as SongRow[];
+      for (const [index, { draft, file }] of matched.entries()) {
+        setImportProgress(`${index + 1} / ${matched.length} · ${draft.title}`);
+        const saved = existing.find(song => song.id === draft.id && song.album_key === 'album-2');
+        if (saved?.storage_path && saved.preview_path && saved.storage_path !== saved.preview_path) continue;
+        const { path, previewPath, durationSeconds } = await uploadAudioTrack(file, 0);
+        await callAdmin({
+          action: 'upsert', id: draft.id, album_key: 'album-2', title: draft.title,
+          description: draft.description, sort_order: draft.sort_order,
+          storage_path: path, preview_path: previewPath, duration_seconds: durationSeconds,
+          preview_start_seconds: 0, active: false,
+        });
+      }
+      await callAdmin({ action: 'publish-album-2-import' });
+      setImportFiles([]);
+      setImportProgress('');
+      toast({ title: 'Album 2 added', description: 'All ten songs, lyrics and previews are saved.' });
+    } catch (err) {
+      toast({ title: 'Album 2 upload paused', description: err instanceof Error ? err.message : 'Please try again.', variant: 'destructive' });
+    } finally {
+      await refresh();
+      setImporting(false);
     }
   }
 
@@ -307,7 +347,7 @@ const AdminSongsPage: React.FC = () => {
           Upload the collection, set the order, and control what families see. A free 10-second sample is
           created automatically from the middle of each song.
         </p>
-        <Button variant="outline" className="mt-3" onClick={rebuildSamples} disabled={!!rebuilding || songs.length === 0}>
+        <Button variant="outline" className="mt-3" onClick={rebuildSamples} disabled={importing || !!rebuilding || songs.length === 0}>
           {rebuilding ? `Rebuilding sample ${rebuilding}…` : 'Rebuild all 10-second samples'}
         </Button>
       </header>
@@ -326,6 +366,25 @@ const AdminSongsPage: React.FC = () => {
           </Card>
         ))}
       </div>
+
+      <Card>
+        <CardHeader><CardTitle className="text-base">Album 2</CardTitle></CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="album-2-files">Album 2 MP3 files</Label>
+            <Input id="album-2-files" type="file" accept=".mp3,audio/mpeg" multiple disabled={importing || adding || !!rebuilding}
+              onChange={e => setImportFiles(Array.from(e.target.files ?? []))} />
+          </div>
+          {importFiles.length > 0 && <ul className="text-sm text-muted-foreground space-y-1">
+            {importFiles.map(file => <li key={file.name} className="break-words">{file.name}</li>)}
+          </ul>}
+          {importProgress && <p role="status" className="text-sm text-muted-foreground">{importProgress}</p>}
+          <Button onClick={importAlbum2} disabled={importing || adding || !!rebuilding || importFiles.length !== 10 || importDrafts.length !== 10}>
+            {importing ? <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" /> : <Upload className="w-4 h-4 mr-2" aria-hidden="true" />}
+            {importing ? 'Uploading Album 2…' : 'Upload Album 2 · 10 songs'}
+          </Button>
+        </CardContent>
+      </Card>
 
       {/* Add a new song */}
       <Card>
@@ -379,7 +438,7 @@ const AdminSongsPage: React.FC = () => {
               />
             </div>
           </div>
-          <Button onClick={addSong} disabled={adding}>
+          <Button onClick={addSong} disabled={adding || importing}>
             {adding ? <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" /> : <Music className="w-4 h-4 mr-2" aria-hidden="true" />}
             {adding ? 'Uploading song and preview…' : 'Add song to this album'}
           </Button>
@@ -402,7 +461,7 @@ const AdminSongsPage: React.FC = () => {
             </Card>
           )}
           {songs.map((row) => {
-            const busy = busyId === row.id;
+            const busy = importing || busyId === row.id;
             return (
               <Card key={row.id}>
                 <CardContent className="p-4 space-y-3">

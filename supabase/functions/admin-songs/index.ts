@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { adminSongStreamUrl, streamAdminSong } from './stream.ts';
 import { songAlbumByKey } from '../_shared/songAlbums.ts';
+import { album2Drafts, album2ImportComplete } from './album2Import.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -74,6 +75,20 @@ Deno.serve(async (req) => {
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const action = String(body.action ?? 'list');
+
+    if (action === 'album-2-drafts') return json({ drafts: album2Drafts });
+
+    if (action === 'publish-album-2-import') {
+      const ids = album2Drafts.map(draft => draft.id);
+      const { data: rows, error: readError } = await admin.from('songs')
+        .select('id, album_key, storage_path, preview_path').eq('album_key', 'album-2').in('id', ids);
+      if (readError) return json({ error: readError.message }, 400);
+      if (!album2ImportComplete(rows ?? [])) return json({ error: 'All ten songs and their separate previews must be uploaded before publishing Album 2.' }, 409);
+      const { error } = await admin.from('songs').update({ active: true, updated_at: new Date().toISOString() })
+        .eq('album_key', 'album-2').in('id', ids);
+      if (error) return json({ error: error.message }, 400);
+      return json({ published: true });
+    }
 
     if (action === 'list') {
       const { data, error } = await admin

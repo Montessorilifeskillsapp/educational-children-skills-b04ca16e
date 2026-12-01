@@ -14,3 +14,4 @@
 - Public registry activity names are excluded from the lesson vault even when repeated in paid instructions; regenerated hashes hot-reload in preview. Why: payment protection must not hide activity navigation labels.
 
 - Song albums use stable keys/products from `supabase/functions/_shared/songAlbums.ts`; ownership is checked per track in catalog, streaming and checkout verification, with legacy purchases mapped only to the first album. Why: purchasing one album must never unlock another, while school staff retain licensed access.
+- Album 2 batch imports fetch owner-supplied lyrics only through admin-songs, match exact MP3 filenames to stable draft IDs, stage tracks hidden and publish all ten together after separate previews exist. Never host full paid audio on public asset storage. Why: retries must not duplicate songs or release an incomplete paid album.
