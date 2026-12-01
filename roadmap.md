@@ -1,7 +1,8 @@
 # Roadmap
 - [x] Add Album 2 as a separate $99.99 purchase with album-specific access, admin assignment, translations and tests; both album sections and existing previews verified on desktop and phone.
 - [x] Prepare all ten supplied Album 2 lyric sheets with exact MP3 matching and a protected administrator batch upload; stage hidden, resume safely and publish the complete set together. All 574 tests passed; deployed draft/publish actions reject anonymous requests.
-- [ ] Finish Album 2 audio import in Admin → Songs by selecting all ten original MP3s; secure storage credentials and a real administrator session are unavailable in this chat. Official album title/trademark still awaits owner confirmation.
+- [x] Upload all ten original Album 2 MP3s through the owner's signed-in administrator page with verified file bytes, lyrics and separate ten-second previews; ten active tracks confirmed on desktop/phone, full playback observed and three earlier duplicate listings hidden without deleting recordings. Restore the development-only preview connection for credential-free UI control.
+- [ ] Apply Album 2's official album title/trademark when the owner supplies it; retain the existing Album 2 label meanwhile.
 - [x] Shorten saved video/song offline access to 24 hours; keep lesson-text window unchanged and update six-language storage disclosures.
 - [ ] Update the original offline-media finding to describe 24 hours: scanner refused changes because it is already ignored; owner must restore it in Security first. Residual offline revocation delay remains an accepted trade-off.
 - [x] Add six-language cookie/storage inventory with desktop table and readable mobile rows; Cookie settings saves refusal and reopens correctly from policy and homepage footer. Full suite: 532 tests pass.
@@ -14,7 +15,7 @@
 - [x] Repair later-session confirmation resends using original-password proof alongside creator receipts; repeat signup, AuthPage and AuthModal covered, 516 tests pass, browser flow and deployed generic responses verified; QA finding resolved.
 - [x] Close all seven requested findings: credential separation, safe sign-in returns, server-checked administrator uploads, song file restrictions and per-request full-song role checks deployed; 510 tests pass, live anonymous guards verified and findings marked fixed.
 - [ ] Rotate both exposed RevenueCat secret keys and supply separate public Apple/Google SDK keys (owner action; secure credential forms were declined). Native purchases cannot initialize until public SDK keys exist.
-- [ ] Verify a real administrator file upload and full-track preview (requires a signed-in administrator account; anonymous guards and mocked authorization/revocation paths verified).
+- [x] Verify real administrator uploads and full-song playback using the owner's open signed-in preview; ten Album 2 tracks saved, full audio advanced without a playback error, anonymous visitors receive separate ten-second previews only.
 - [x] Deploy four November 29 fixes: separate song previews, creator-proof confirmation resend, retired add-on purchases, and per-request online video access checks; 475 tests pass and live anonymous guards/sample playback verified.
 - [x] Close both invitation-email findings with owner-approved shared links; school-portal deployed, both handlers and manual staff copy tested, 479 tests pass. Live database triggers and notification job have no invitation mail path.
 - [ ] Verify staff/first-admin shared invitations with real signed-in accounts (user-managed authentication cannot mint a session); publish the updated invitation controls.
