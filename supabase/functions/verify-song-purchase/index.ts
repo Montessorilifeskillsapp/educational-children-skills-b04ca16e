@@ -2,6 +2,7 @@ import Stripe from 'https://esm.sh/stripe@14.21.0';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { verifyReceipt } from '../_shared/accessReceipts.ts';
+import { songAlbumByPlan } from '../_shared/songAlbums.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -32,13 +33,15 @@ Deno.serve(async (req) => {
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const sessionId = String(body.session_id ?? '').trim();
+    const requestedAlbum = songAlbumByPlan(body.planId ?? 'songs-bundle');
+    if (!requestedAlbum) return json({ purchased: false });
     // Only well-formed Stripe checkout session ids are looked up.
     if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sessionId)) return json({ purchased: false }, 200);
 
     const receipt = await verifyReceipt(secret, 'song-checkout', body.checkout_receipt);
     if (!receipt || receipt.userId !== user.id || receipt.sessionId !== sessionId) {
       // Existing ownership still reads back without making any Stripe request.
-      const { data: purchase } = await supabase.from('song_purchases').select('id').eq('user_id', user.id).eq('product', 'songs_bundle').maybeSingle();
+      const { data: purchase } = await supabase.from('song_purchases').select('id').eq('user_id', user.id).eq('product', requestedAlbum.product).maybeSingle();
       return json({ purchased: Boolean(purchase) });
     }
 
@@ -55,7 +58,8 @@ Deno.serve(async (req) => {
 
     // One identical answer for every failure, so other customers' sessions reveal nothing.
     // Ownership must attach to the signed-in account.
-    if (session.metadata?.planId !== 'songs-bundle' || session.payment_status !== 'paid'
+    const paidAlbum = songAlbumByPlan(session.metadata?.planId);
+    if (!paidAlbum || paidAlbum.key !== requestedAlbum.key || session.payment_status !== 'paid'
         || session.metadata?.userId !== user.id) {
       return json({ purchased: false }, 200);
     }
@@ -66,7 +70,7 @@ Deno.serve(async (req) => {
         {
           user_id: user.id,
           email: user.email,
-          product: 'songs_bundle',
+          product: paidAlbum.product,
           stripe_session_id: sessionId,
         },
         { onConflict: 'user_id,product', ignoreDuplicates: true }

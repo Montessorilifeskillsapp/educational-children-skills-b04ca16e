@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { formatDate } from '@/i18n/format';
 import CheckoutRights from '@/components/legal/CheckoutRights';
 
-const SONGS_PRICE = '$99.99';
+import { SONG_ALBUMS, songAlbumByKey, type SongAlbumKey } from '../../supabase/functions/_shared/songAlbums';
 
 const formatDuration = (seconds: number | null) => {
   if (!seconds || seconds <= 0) return null;
@@ -33,7 +33,7 @@ const SongsPage: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuthContext();
   const { toast } = useToast();
-  const { loading, error, purchased, songs } = useSongsCatalog();
+  const { loading, error, purchasedAlbums = [], songs } = useSongsCatalog();
   const isNative = isNativePurchaseAvailable();
   const { t } = useTranslation();
   const k = (key: string, opts?: Record<string, unknown>) => t(`pages.songs.${key}`, opts) as string;
@@ -45,6 +45,7 @@ const SongsPage: React.FC = () => {
   const [signOpen, setSignOpen] = useState(false);
   const [signName, setSignName] = useState('');
   const [agreed, setAgreed] = useState(false);
+  const [selectedAlbum, setSelectedAlbum] = useState<SongAlbumKey>('album-1');
 
   useSEO({
     title: k('seoTitle'),
@@ -60,7 +61,7 @@ const SongsPage: React.FC = () => {
   }, []);
 
   const togglePlay = (song: SongTrack) => {
-    const isFull = purchased && !!song.fullUrl;
+    const isFull = !!song.fullUrl;
     const url = isFull ? song.fullUrl : song.previewUrl;
     if (!url) return;
     const audio = audioRef.current;
@@ -106,8 +107,10 @@ const SongsPage: React.FC = () => {
     }
   };
 
-  const handleBuy = () => {
-    if (songs.length === 0) return;
+  const handleBuy = (key: SongAlbumKey) => {
+    if (!songs.some(song => (song.album_key ?? 'album-1') === key)) return;
+    setSelectedAlbum(key);
+    setAgreed(false);
     if (!user) {
       navigate('/auth?redirect=/songs');
       return;
@@ -119,7 +122,7 @@ const SongsPage: React.FC = () => {
     setBusy(true);
     try {
       const { data, error } = await supabase.functions.invoke('create-checkout', {
-        body: { planId: 'songs-bundle', licenceSignature: { name: signName.trim(), agreed } },
+        body: { planId: songAlbumByKey(selectedAlbum)?.planId, licenceSignature: { name: signName.trim(), agreed } },
       });
       if (error) throw new Error(error.message);
       const checkout = data as { url?: string; checkout_receipt?: string };
@@ -153,6 +156,7 @@ const SongsPage: React.FC = () => {
               <DialogTitle>{k('signTitle')}</DialogTitle>
               <DialogDescription>
                 {k('signIntro')}
+                <span className="block mt-2 font-medium text-foreground">{k('selectedAlbum', { album: k('albumLabel', { number: selectedAlbum === 'album-1' ? 1 : 2 }) })}</span>
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
@@ -185,54 +189,10 @@ const SongsPage: React.FC = () => {
         </Dialog>
 
         <div className="space-y-6">
-          {/* Collection intro + purchase */}
-          <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-3 mb-3">
-                <div className="p-2.5 rounded-full bg-primary/15 text-primary shrink-0">
-                  <Music className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold text-foreground">{k('introTitle')}</h2>
-                  <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-                    {k('introBody')}
-                  </p>
-                </div>
-              </div>
-
-              {purchased ? (
-                <div className="flex items-center gap-2 p-3 rounded-lg bg-primary/10 border border-primary/25">
-                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                  <p className="text-sm font-medium text-primary">
-                     {k('owned')}
-                  </p>
-                </div>
-              ) : loading || songs.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{k('notYet')}</p>
-              ) : isNative ? (
-                <div className="space-y-3">
-                  <p className="text-sm text-muted-foreground">
-                    {k('nativeNote')}
-                  </p>
-                  <Button data-adult-action="external" onClick={openWebsite} variant="outline">
-                    <ExternalLink className="w-4 h-4 mr-2" aria-hidden="true" />
-                    {k('buyWebsite')}
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                  <div>
-                    <p className="text-lg font-bold text-primary">{k('priceLabel', { price: SONGS_PRICE })}</p>
-                    <p className="text-xs text-muted-foreground">{k('separate')}</p>
-                  </div>
-                  <Button data-adult-action="purchase" onClick={handleBuy} disabled={busy} className="sm:ml-auto">
-                    {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" /> : <Music className="w-4 h-4 mr-2" aria-hidden="true" />}
-                    {user ? k('getFull') : k('signInToBuy')}
-                  </Button>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          <header>
+            <h2 className="text-xl font-bold text-foreground">{k('introTitle')}</h2>
+            <p className="text-sm text-muted-foreground mt-2 max-w-2xl">{k('introBody')}</p>
+          </header>
 
           {/* Song list */}
           {loading ? (
@@ -245,17 +205,28 @@ const SongsPage: React.FC = () => {
                 {k('loadError')}
               </CardContent>
             </Card>
-          ) : songs.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center text-muted-foreground">
-                {k('comingSoon')}
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {songs.map((song, index) => {
+          ) : SONG_ALBUMS.map((album, albumIndex) => {
+            const tracks = songs.filter(song => (song.album_key ?? 'album-1') === album.key);
+            const owned = purchasedAlbums.includes(album.key);
+            return (
+            <section key={album.key} id={album.key} className="space-y-4 border-t border-border pt-6">
+              <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div className="flex-1 min-w-0">
+                  <h2 className="text-xl font-bold text-foreground">{k('albumLabel', { number: albumIndex + 1 })}</h2>
+                  <p className="text-lg font-semibold text-foreground mt-1">{k('priceLabel', { price: '$' + (album.unitAmount / 100).toFixed(2) })}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{k('separate')}</p>
+                  {owned && <p className="text-sm text-foreground mt-2 inline-flex items-center gap-2"><CheckCircle2 className="w-4 h-4" />{k('owned')}</p>}
+                </div>
+                {!owned && tracks.length > 0 && (isNative ?
+                  <Button data-adult-action="external" variant="outline" onClick={openWebsite}><ExternalLink className="w-4 h-4 mr-2" />{k('buyWebsite')}</Button> :
+                  <Button data-adult-action="purchase" onClick={() => handleBuy(album.key)} disabled={busy}><Music className="w-4 h-4 mr-2" />{user ? k('getFull') : k('signInToBuy')}</Button>
+                )}
+              </div>
+              {tracks.length === 0 ? <p className="text-sm text-muted-foreground py-4">{k('notYet')}</p> :
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {tracks.map((song, index) => {
                 const isPlaying = playingId === song.id;
-                const fullAvailable = purchased && !!song.fullUrl;
+                const fullAvailable = !!song.fullUrl;
                 return (
                   <Card key={song.id} className="overflow-hidden flex flex-col">
                     <div className="relative bg-muted">
@@ -271,7 +242,9 @@ const SongsPage: React.FC = () => {
                           <Music className="w-10 h-10 text-primary/40" aria-hidden="true" />
                         </div>
                       )}
-                      <button
+                      <Button
+                        variant="outline"
+                        disabled={!song.fullUrl && !song.previewUrl}
                         onClick={() => togglePlay(song)}
                         className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-background/90 backdrop-blur px-4 py-2 text-sm font-medium shadow hover:bg-background transition-colors"
                         aria-label={isPlaying ? k('pauseLabel', { title: song.title }) : k('previewLabel', { title: song.title })}
@@ -282,7 +255,7 @@ const SongsPage: React.FC = () => {
                           <Play className="w-4 h-4" aria-hidden="true" />
                         )}
                         {isPlaying ? k('pause') : fullAvailable ? k('play') : k('preview')}
-                      </button>
+                      </Button>
                       <span className="absolute top-3 right-3 text-xs rounded-full bg-background/90 px-2 py-0.5 text-muted-foreground">
                         {String(index + 1).padStart(2, '0')}
                       </span>
@@ -320,8 +293,10 @@ const SongsPage: React.FC = () => {
                   </Card>
                 );
               })}
-            </div>
-          )}
+              </div>}
+            </section>
+            );
+          })}
 
           {/* Schools licensing */}
           <Card>

@@ -10,6 +10,7 @@ import { useSEO } from '@/hooks/useSEO';
 import { analytics } from '@/lib/analytics';
 import { getStoredUtm } from '@/hooks/useUtmTracking';
 import { useTranslation } from 'react-i18next';
+import { songAlbumByPlan } from '../../supabase/functions/_shared/songAlbums';
 
 const PaymentSuccessPage: React.FC = () => {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ const PaymentSuccessPage: React.FC = () => {
 
   const planId = searchParams.get('planId');
   const sessionId = searchParams.get('session_id');
-  const isSongsPurchase = planId === 'songs-bundle';
+  const isSongsPurchase = Boolean(songAlbumByPlan(planId));
 
   const planLabel = useMemo(() => {
     if (planId === 'premium' || planId === 'premium-monthly') {
@@ -48,7 +49,7 @@ const PaymentSuccessPage: React.FC = () => {
         // One-time purchase: confirm with Stripe and record ownership.
         for (let attempt = 0; attempt < 3; attempt += 1) {
           const { data } = await supabase.functions.invoke('verify-song-purchase', {
-            body: { session_id: sessionId, checkout_receipt: sessionStorage.getItem('song_checkout_receipt') },
+            body: { planId, session_id: sessionId, checkout_receipt: sessionStorage.getItem('song_checkout_receipt') },
           });
           const purchased = Boolean((data as { purchased?: boolean } | null)?.purchased);
           if (purchased || !isMounted) {
@@ -91,7 +92,7 @@ const PaymentSuccessPage: React.FC = () => {
   }, [checkSubscription, planId, sessionId, isSongsPurchase]);
 
   const handleContinue = () => {
-    navigate('/');
+    navigate(isSongsPurchase ? '/songs' : '/');
   };
 
   return (
@@ -114,17 +115,17 @@ const PaymentSuccessPage: React.FC = () => {
                 : sessionId ? t('pricing.success.thanksWithId', { id: sessionId.slice(0, 8) }) : t('pricing.success.thanks')}
             </p>
             
-            {subscribed || songsUnlocked ? (
+            {(isSongsPurchase ? songsUnlocked : subscribed) ? (
               <div className="bg-gradient-to-r from-primary/20 to-accent/20 p-4 rounded-lg border border-primary/25">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Crown className="w-5 h-5 text-primary" />
                   <span className="font-semibold text-primary">
-                    {isSongsPurchase ? t('pricing.success.songsUnlocked') : t('pricing.success.welcome', { plan: subscription_tier ?? planLabel })}
+                    {isSongsPurchase ? t('pages.songs.albumLabel', { number: planId === 'songs-bundle-2' ? 2 : 1 }) : t('pricing.success.welcome', { plan: subscription_tier ?? planLabel })}
                   </span>
                 </div>
                 <p className="text-sm text-primary">
                   {isSongsPurchase
-                    ? t('pricing.success.songsBody')
+                    ? t('pages.songs.owned')
                     : t('pricing.success.premiumBody')}
                 </p>
               </div>

@@ -12,3 +12,5 @@
 - Signup always returns the same receipt shape, using non-account identifiers for existing addresses; confirmation delivery and resend ownership checks run in background. Why: public responses must not reveal account existence or grant email-sending rights.
 
 - Public registry activity names are excluded from the lesson vault even when repeated in paid instructions; regenerated hashes hot-reload in preview. Why: payment protection must not hide activity navigation labels.
+
+- Song albums use stable keys/products from `supabase/functions/_shared/songAlbums.ts`; ownership is checked per track in catalog, streaming and checkout verification, with legacy purchases mapped only to the first album. Why: purchasing one album must never unlock another, while school staff retain licensed access.

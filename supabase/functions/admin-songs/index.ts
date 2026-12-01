@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { adminSongStreamUrl, streamAdminSong } from './stream.ts';
+import { songAlbumByKey } from '../_shared/songAlbums.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -31,8 +32,9 @@ Deno.serve(async (req) => {
   if (!['POST', 'GET', 'HEAD'].includes(req.method)) return json({ error: 'Method not allowed' }, 405);
 
   try {
-    const base = Deno.env.get('SUPABASE_URL')!;
-    const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const base = Deno.env.get('SUPABASE_URL');
+    const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!base || !secret) return json({ error: 'Server not configured' }, 500);
     const admin = createClient(base, secret, { auth: { persistSession: false } });
     if (req.method === 'GET' || req.method === 'HEAD') return await streamAdminSong(req, admin, base, secret, corsHeaders);
 
@@ -105,8 +107,11 @@ Deno.serve(async (req) => {
       const storagePath = String(body.storage_path ?? '').trim();
       if (!title) return json({ error: 'title is required' }, 400);
       if (!storagePath) return json({ error: 'storage_path is required' }, 400);
+      const album = songAlbumByKey(body.album_key ?? 'album-1');
+      if (!album) return json({ error: 'Invalid song album' }, 400);
 
       const row = {
+        album_key: body.album_key !== undefined || !body.id ? album.key : undefined,
         id: body.id ? String(body.id) : undefined,
         title,
         description: body.description ? String(body.description) : null,

@@ -4,6 +4,7 @@ import { webcrypto } from 'node:crypto';
 import ts from 'typescript';
 import { issueReceipt, verifyReceipt } from '../../supabase/functions/_shared/accessReceipts';
 import { songStreamUrl, streamSong } from '../../supabase/functions/song-playback-url/stream';
+import { songAlbumByPlan } from '../../supabase/functions/_shared/songAlbums';
 
 const pending: Promise<unknown>[] = [];
 beforeEach(() => { vi.stubGlobal('crypto', webcrypto); pending.length = 0; });
@@ -13,7 +14,7 @@ function handler(name: string, admin: unknown, extra: Record<string, unknown> = 
   const source = readFileSync(`supabase/functions/${name}/index.ts`, 'utf8').replace(/^import .*$/gm, '');
   const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
   let serve: ((req: Request) => Promise<Response>) | undefined;
-  const deps = { Deno: { env: { get: () => 'server-test-secret' }, serve: (fn: typeof serve) => { serve = fn; } }, EdgeRuntime: { waitUntil: (p: Promise<unknown>) => pending.push(p) }, createClient: () => admin, corsHeaders: {}, issueReceipt, verifyReceipt, ...extra };
+  const deps = { Deno: { env: { get: () => 'server-test-secret' }, serve: (fn: typeof serve) => { serve = fn; } }, EdgeRuntime: { waitUntil: (p: Promise<unknown>) => pending.push(p) }, createClient: () => admin, corsHeaders: {}, issueReceipt, verifyReceipt, songAlbumByPlan, ...extra };
   new Function(...Object.keys(deps), code)(...Object.values(deps));
   if (!serve) throw new Error('Missing handler');
   return serve;

@@ -13,9 +13,12 @@ import LoadingSpinner from '@/components/LoadingSpinner';
 import AdminBackBar from '@/components/AdminBackBar';
 import { useToast } from '@/hooks/use-toast';
 import { generateAudioPreview } from '@/lib/audioPreview';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { SONG_ALBUMS, type SongAlbumKey } from '../../supabase/functions/_shared/songAlbums';
 
 interface SongRow {
   id: string;
+  album_key: SongAlbumKey;
   title: string;
   description: string | null;
   sort_order: number;
@@ -41,6 +44,7 @@ const AdminSongsPage: React.FC = () => {
 
   // New-song draft
   const [title, setTitle] = useState('');
+  const [albumKey, setAlbumKey] = useState<SongAlbumKey>('album-2');
   const [description, setDescription] = useState('');
   const [sortOrder, setSortOrder] = useState(String(songs.length + 1));
   const [previewStart, setPreviewStart] = useState('0');
@@ -165,6 +169,7 @@ const AdminSongsPage: React.FC = () => {
 
       await callAdmin({
         action: 'upsert',
+        album_key: albumKey,
         title: title.trim(),
         description: description.trim() || null,
         sort_order: Number(sortOrder) || songs.length + 1,
@@ -197,6 +202,7 @@ const AdminSongsPage: React.FC = () => {
       await callAdmin({
         action: 'upsert',
         id: merged.id,
+        album_key: merged.album_key,
         title: merged.title,
         description: merged.description,
         sort_order: merged.sort_order,
@@ -310,7 +316,7 @@ const AdminSongsPage: React.FC = () => {
         {[
           ['Songs', songs.length],
           ['Visible on the Songs page', activeCount],
-          ['Families who own the collection', purchases.length],
+          ['Album purchases', purchases.length],
         ].map(([label, value]) => (
           <Card key={label as string}>
             <CardContent className="pt-6">
@@ -331,6 +337,13 @@ const AdminSongsPage: React.FC = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="song-album">Album</Label>
+              <Select value={albumKey} onValueChange={v => { if (v === 'album-1' || v === 'album-2') setAlbumKey(v); }}>
+                <SelectTrigger id="song-album"><SelectValue /></SelectTrigger>
+                <SelectContent>{SONG_ALBUMS.map(a => <SelectItem key={a.key} value={a.key}>{a.title}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
             <div className="space-y-1.5">
               <Label htmlFor="song-title">Title</Label>
               <Input id="song-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. The Work Song" />
@@ -368,7 +381,7 @@ const AdminSongsPage: React.FC = () => {
           </div>
           <Button onClick={addSong} disabled={adding}>
             {adding ? <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" /> : <Music className="w-4 h-4 mr-2" aria-hidden="true" />}
-            {adding ? 'Uploading song and preview…' : 'Add song to the collection'}
+            {adding ? 'Uploading song and preview…' : 'Add song to this album'}
           </Button>
         </CardContent>
       </Card>
@@ -406,6 +419,13 @@ const AdminSongsPage: React.FC = () => {
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <Label htmlFor={`album-${row.id}`}>Album</Label>
+                      <Select value={row.album_key} disabled={busy} onValueChange={v => { if (v === 'album-1' || v === 'album-2') void saveSong(row, { album_key: v }); }}>
+                        <SelectTrigger id={`album-${row.id}`}><SelectValue /></SelectTrigger>
+                        <SelectContent>{SONG_ALBUMS.map(a => <SelectItem key={a.key} value={a.key}>{a.title}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </div>
                     <div className="space-y-1.5">
                       <Label htmlFor={`title-${row.id}`}>Title</Label>
                       <Input

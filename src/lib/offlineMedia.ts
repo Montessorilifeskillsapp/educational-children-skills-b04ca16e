@@ -106,8 +106,8 @@ export async function saveMedia(kind: MediaKind, id: string, url: string, info: 
   markAccessVerified(kind);
 }
 
-export async function removeMedia(kind?: MediaKind) {
-  const doomed = kind ? catalogSnapshot.filter((m) => m.kind === kind) : catalogSnapshot;
+export async function removeMedia(kind?: MediaKind, ids?: string[]) {
+  const doomed = catalogSnapshot.filter(m => (!kind || m.kind === kind) && (!ids || ids.includes(m.id)));
   if (offlineMediaSupported()) {
     const cache = await caches.open(CACHE);
     await Promise.all(doomed.map((m) => cache.delete(keyFor(m.kind, m.id))));
@@ -136,9 +136,9 @@ async function availableJobs(kinds: MediaKind[]): Promise<Job[]> {
     const { data, error } = await supabase.functions.invoke('song-playback-url', { body: {} });
     if (error) throw error;
     if (data?.purchased) {
-      for (const s of (data?.songs ?? []) as { id: string; title: string; fullUrl: string | null; duration_seconds: number | null; description: string | null; sort_order: number; preview_start_seconds: number }[]) {
+      for (const s of (data?.songs ?? []) as { id: string; album_key: string; title: string; fullUrl: string | null; duration_seconds: number | null; description: string | null; sort_order: number; preview_start_seconds: number }[]) {
         if (s.fullUrl) jobs.push({ kind: 'song', id: s.id, url: s.fullUrl, title: s.title, durationSeconds: s.duration_seconds,
-          meta: { description: s.description, sort_order: s.sort_order, preview_start_seconds: s.preview_start_seconds } });
+          meta: { album_key: s.album_key, description: s.description, sort_order: s.sort_order, preview_start_seconds: s.preview_start_seconds } });
       }
     }
   }

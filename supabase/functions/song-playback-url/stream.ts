@@ -1,13 +1,16 @@
 import { issueReceipt, verifyReceipt } from '../_shared/accessReceipts.ts';
 import { isActiveSchoolStaff } from '../_shared/schoolStaff.ts';
+import { songAlbumByKey } from '../_shared/songAlbums.ts';
 
-export async function songEntitled(admin: any, userId: string): Promise<boolean> {
+export async function songEntitled(admin: any, userId: string, albumKey = 'album-1'): Promise<boolean> {
+  const album = songAlbumByKey(albumKey);
+  if (!album) return false;
   const { data: identity, error } = await admin.auth.admin.getUserById(userId);
   const user = identity?.user;
   if (error || !user?.email_confirmed_at || (user.banned_until && Date.parse(user.banned_until) > Date.now())) return false;
   const [{ data: role }, { data: purchase }] = await Promise.all([
     admin.rpc('has_role', { _user_id: userId, _role: 'admin' }),
-    admin.from('song_purchases').select('id').eq('user_id', userId).eq('product', 'songs_bundle').maybeSingle(),
+    admin.from('song_purchases').select('id').eq('user_id', userId).eq('product', album.product).maybeSingle(),
   ]);
   return Boolean(role) || Boolean(purchase) || await isActiveSchoolStaff(admin, userId);
 }
@@ -22,9 +25,9 @@ export async function streamSong(req: Request, admin: any, base: string, secret:
   const refuse = (status: number) => new Response(null, { status, headers });
   const claims = await verifyReceipt(secret, 'song-stream', new URL(req.url).searchParams.get('ticket'));
   if (!claims || typeof claims.songId !== 'string' || typeof claims.userId !== 'string' || typeof claims.download !== 'boolean') return refuse(403);
-  if (!await songEntitled(admin, claims.userId)) return refuse(403);
-  const { data: song, error } = await admin.from('songs').select('storage_path, title').eq('id', claims.songId).eq('active', true).maybeSingle();
+  const { data: song, error } = await admin.from('songs').select('storage_path, title, album_key').eq('id', claims.songId).eq('active', true).maybeSingle();
   if (error || !song?.storage_path) return refuse(404);
+  if (!await songEntitled(admin, claims.userId, song.album_key ?? 'album-1')) return refuse(403);
   const path = String(song.storage_path).split('/');
   if (path.some(part => part === '..' || part === '.' || !part)) return refuse(400);
   const upstreamHeaders: Record<string, string> = { Authorization: `Bearer ${secret}`, apikey: secret };

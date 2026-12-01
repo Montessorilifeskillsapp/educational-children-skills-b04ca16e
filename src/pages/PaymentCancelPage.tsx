@@ -1,5 +1,6 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { songAlbumByPlan } from '../../supabase/functions/_shared/songAlbums';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { XCircle, ArrowLeft, RefreshCw } from 'lucide-react';
@@ -9,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 const PaymentCancelPage: React.FC = () => {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const { t } = useTranslation();
 
   // SEO optimization
@@ -20,7 +22,7 @@ const PaymentCancelPage: React.FC = () => {
   });
 
   const handleRetry = () => {
-    navigate('/plans');
+    navigate(songAlbumByPlan(params.get('planId')) ? '/songs' : '/plans');
   };
 
   const handleBack = () => {

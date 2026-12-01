@@ -5,14 +5,14 @@ export const songsLicenceEn: LegalDoc = {
   seoTitle: 'Songs License Agreement - Montessori Life Skills',
   seoDescription: 'License agreement for the Montessori Life Skills songs: Household License and the combined School License.',
   pageTitle: 'Songs License Agreement',
-  updated: 'Version 2026.1',
+  updated: 'Version 2026.2',
   translationNote: 'This translation is provided for convenience. If it differs from the English version, the English version applies.',
   sections: [
     { blocks: [
       { p: 'This agreement is between Montessori Life Skills Company LLC, by Kerry Howard (“Licensor”), and the purchaser (“Licensee”).' },
     ] },
     { title: '1. Songs covered', blocks: [
-      { p: '“Songs” means the Montessori Life Skills songs, recordings, lyrics, and files supplied as part of the licensed collection. Future songs or collections are included only when the Licensor specifically provides them under this license.' },
+      { p: '“Songs” means the Montessori Life Skills songs, recordings, lyrics, and files supplied as part of the licensed collection. Future songs or collections are included only when the Licensor specifically provides them under this license. A Household License covers only the album identified at checkout and on the purchase receipt. Each album is purchased separately; buying one album does not include any other album.' },
     ] },
     { title: '2. License grant', blocks: [
       { p: 'After payment and acceptance, the Licensor grants the Licensee a non-exclusive, non-transferable license to use the Songs only as described below. All ownership and rights not expressly granted remain with the Licensor.' },
@@ -37,7 +37,7 @@ export const songsLicenceEn: LegalDoc = {
       { p: 'A school may offer listening-only access through a password-protected internal system to its staff and enrolled families, provided source files cannot be downloaded or shared onward.' },
     ] },
     { title: '4. Fees, term, and renewal', blocks: [
-      { p: 'The Household License is $99.99, paid once, plus any applicable tax.' },
+      { p: 'The Household License is $99.99 per album, paid once, plus any applicable tax.' },
       { p: 'The School License is charged per 12-month term at the fee agreed with the Licensor, plus any applicable tax. It renews automatically each year on the anniversary of purchase and is charged to the payment method on file. The school may cancel at any time; cancellation stops future renewals, and access continues through the end of the paid term.' },
       { p: 'Refunds, if any, are handled under applicable law.' },
     ] },

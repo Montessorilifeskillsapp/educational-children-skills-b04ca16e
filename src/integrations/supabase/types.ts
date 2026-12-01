@@ -1074,6 +1074,7 @@ export type Database = {
       songs: {
         Row: {
           active: boolean
+          album_key: string
           cover_path: string | null
           created_at: string
           description: string | null
@@ -1089,6 +1090,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          album_key?: string
           cover_path?: string | null
           created_at?: string
           description?: string | null
@@ -1103,6 +1105,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          album_key?: string
           cover_path?: string | null
           created_at?: string
           description?: string | null

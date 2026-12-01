@@ -2,11 +2,9 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { issueReceipt } from '../_shared/accessReceipts.ts';
+import { songAlbumByPlan } from '../_shared/songAlbums.ts';
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
 
 // Helper logging function for debugging
 const logStep = (step: string, details?: unknown) => {
@@ -90,8 +88,9 @@ serve(async (req) => {
     const { planId, licenceSignature } = await req.json();
     const normalizedPlanId = typeof planId === "string" ? planId : "";
     const selectedPlan = PLAN_CONFIG[normalizedPlanId as keyof typeof PLAN_CONFIG];
+    const songAlbum = songAlbumByPlan(normalizedPlanId);
 
-    if (!selectedPlan && normalizedPlanId !== "songs-bundle") {
+    if (!selectedPlan && !songAlbum) {
       throw new CheckoutError("Invalid plan selected.", 400);
     }
 
@@ -155,7 +154,7 @@ serve(async (req) => {
     }
 
     // Never open a second overlapping subscription for an existing website member.
-    if (customerId && normalizedPlanId !== "songs-bundle") {
+    if (customerId && !songAlbum) {
       const active = await stripe.subscriptions.list({ customer: customerId, status: "active", limit: 10 });
       const trialing = await stripe.subscriptions.list({ customer: customerId, status: "trialing", limit: 10 });
       const hasBase = [...active.data, ...trialing.data].some((sub) => sub.metadata?.kind !== "child_addons");
@@ -179,8 +178,14 @@ serve(async (req) => {
       : (Deno.env.get("SITE_URL") ?? ALLOWED_ORIGINS[0]);
     // One-time purchase: Kerry's Montessori Songs collection ($99.99, lifetime access).
     // Ownership is recorded by verify-song-purchase after the buyer returns.
-    if (normalizedPlanId === "songs-bundle") {
+    if (songAlbum) {
       if (!user) throw new CheckoutError("Sign in to purchase the song collection.", 401);
+      const { data: owned, error: ownershipError } = await supabaseClient.from('song_purchases').select('id').eq('user_id', user.id).eq('product', songAlbum.product).maybeSingle();
+      if (ownershipError) throw new CheckoutError('Could not check album ownership.', 500);
+      if (owned) throw new CheckoutError('You already own this album.', 409);
+      const { count, error: catalogError } = await supabaseClient.from('songs').select('id', { count: 'exact', head: true }).eq('album_key', songAlbum.key).eq('active', true);
+      if (catalogError) throw new CheckoutError('Could not check album availability.', 500);
+      if (!count) throw new CheckoutError('This album is not yet available to purchase.', 409);
       const signedName = typeof licenceSignature?.name === "string" ? licenceSignature.name.trim().slice(0, 120) : "";
       if (signedName.length < 2 || licenceSignature?.agreed !== true) {
         throw new CheckoutError("Please read and sign the Household License Agreement before purchasing.", 400);
@@ -195,26 +200,27 @@ serve(async (req) => {
           {
             price_data: {
               currency: "usd",
-              product_data: { name: "Kerry's Montessori Songs Collection" },
-              unit_amount: 9999,
+              product_data: { name: songAlbum.title },
+              unit_amount: songAlbum.unitAmount,
             },
             quantity: 1,
           },
         ],
         mode: "payment",
-        success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}&planId=songs-bundle`,
-        cancel_url: `${origin}/payment-cancel?planId=songs-bundle`,
+        success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}&planId=${songAlbum.planId}`,
+        cancel_url: `${origin}/payment-cancel?planId=${songAlbum.planId}`,
         metadata: {
-          planId: "songs-bundle",
+          planId: songAlbum.planId,
+          albumKey: songAlbum.key,
           userId: user.id,
           license: "household-songs-licence",
-          licenceVersion: "2026-10-20",
+          licenceVersion: "2026-12-01",
           licenceSignedName: signedName,
           licenceSignedEmail: user.email,
           licenceSignedAt: signedAt,
         },
         payment_intent_data: {
-          metadata: { license: "household-songs-licence", licenceVersion: "2026-10-20", licenceSignedName: signedName, licenceSignedAt: signedAt },
+          metadata: { license: "household-songs-licence", licenceVersion: "2026-12-01", albumKey: songAlbum.key, planId: songAlbum.planId, licenceSignedName: signedName, licenceSignedAt: signedAt },
         },
       });
       logStep("Songs checkout session created", { sessionId: songsSession.id });

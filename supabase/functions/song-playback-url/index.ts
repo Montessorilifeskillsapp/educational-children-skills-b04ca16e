@@ -2,137 +2,70 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { isActiveSchoolStaff } from '../_shared/schoolStaff.ts';
 import { publicSongPreviewPath } from '../_shared/songAccess.ts';
+import { SONG_ALBUMS, ownsSongAlbum } from '../_shared/songAlbums.ts';
 import { songStreamUrl, streamSong } from './stream.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-
 const BUCKET = 'songs';
-const SIGNED_URL_TTL = 10 * 60; // 10 minutes: links stop working soon after access is withdrawn
+const SIGNED_URL_TTL = 10 * 60;
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (!['POST', 'GET', 'HEAD'].includes(req.method)) return json({ error: 'Method not allowed' }, 405);
-
   try {
     const base = Deno.env.get('SUPABASE_URL');
     const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     if (!base || !secret) return json({ error: 'Server not configured' }, 500);
-    const admin = createClient(
-      base,
-      secret,
-      { auth: { persistSession: false } }
-    );
+    const admin = createClient(base, secret, { auth: { persistSession: false } });
     if (req.method === 'GET' || req.method === 'HEAD') return await streamSong(req, admin, base, secret, corsHeaders);
-
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const songId = typeof body.song_id === 'string' ? body.song_id : null;
-
-    // Lightweight availability/ownership check (used by dashboard + shop teasers).
-    if (body.summary === true) {
-      const authHeader = req.headers.get('Authorization');
-      let purchased = false;
-      if (authHeader) {
-        const { data: userData } = await admin.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
-        const user = userData?.user;
-        if (user) {
-          const { data: role } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' });
-          if (role) {
-            purchased = true;
-          } else {
-            const { data: purchase } = await admin
-              .from('song_purchases')
-              .select('id')
-              .eq('user_id', user.id)
-              .eq('product', 'songs_bundle')
-              .maybeSingle();
-            purchased = Boolean(purchase) || await isActiveSchoolStaff(admin, user.id);
-          }
-        }
+    let userId: string | null = null;
+    let fullAccess = false;
+    let products: string[] = [];
+    const authHeader = req.headers.get('Authorization');
+    if (authHeader) {
+      const { data: identity } = await admin.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
+      const user = identity?.user;
+      if (user?.email_confirmed_at && !(user.banned_until && Date.parse(user.banned_until) > Date.now())) {
+        userId = user.id;
+        const [{ data: role }, { data: purchases, error: purchaseError }] = await Promise.all([
+          admin.rpc('has_role', { _user_id: user.id, _role: 'admin' }),
+          admin.from('song_purchases').select('product').eq('user_id', user.id),
+        ]);
+        if (purchaseError) return json({ error: 'Could not check album ownership' }, 500);
+        products = (purchases ?? []).map(p => p.product);
+        fullAccess = Boolean(role) || await isActiveSchoolStaff(admin, user.id);
       }
-      const { count } = await admin
-        .from('songs')
-        .select('id', { count: 'exact', head: true })
-        .eq('active', true);
-      return json({ purchased, count: count ?? 0 });
     }
-
-
-    let query = admin
-      .from('songs')
-      .select('id, title, description, sort_order, storage_path, preview_path, preview_start_seconds, cover_path, duration_seconds, active')
-      .eq('active', true)
-      .order('sort_order', { ascending: true });
+    const purchasedAlbums = SONG_ALBUMS.filter(a => ownsSongAlbum(a.key, products, fullAccess)).map(a => a.key);
+    const purchased = purchasedAlbums.length > 0;
+    if (body.summary === true) {
+      const { count, error } = await admin.from('songs').select('id', { count: 'exact', head: true }).eq('active', true);
+      if (error) return json({ error: 'Could not load songs' }, 500);
+      return json({ purchased, purchasedAlbums, count: count ?? 0 });
+    }
+    let query = admin.from('songs')
+      .select('id, album_key, title, description, sort_order, storage_path, preview_path, preview_start_seconds, cover_path, duration_seconds, active')
+      .eq('active', true).order('sort_order', { ascending: true });
     if (songId) query = query.eq('id', songId);
-
     const { data: songs, error } = await query;
     if (error) return json({ error: error.message }, 400);
-    if (!songs || songs.length === 0) {
-      return json({ purchased: false, songs: [], ...(songId ? { exists: false } : {}) });
-    }
-
-    // Who is asking? Ownership of the full collection is required for full-track URLs.
-    const authHeader = req.headers.get('Authorization');
-    let userId: string | null = null;
-    let isAdmin = false;
-    if (authHeader) {
-      const { data: userData } = await admin.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
-      const user = userData?.user;
-      if (user) {
-        userId = user.id;
-        const { data: role } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' });
-        isAdmin = Boolean(role);
-      }
-    }
-
-    let purchased = isAdmin;
-    if (!purchased && userId) {
-      const { data: purchase } = await admin
-        .from('song_purchases')
-        .select('id')
-        .eq('user_id', userId)
-        .eq('product', 'songs_bundle')
-        .maybeSingle();
-      purchased = Boolean(purchase) || await isActiveSchoolStaff(admin, userId);
-    }
-
-    const enriched = await Promise.all(
-      songs.map(async (song) => {
-        let previewUrl: string | null = null;
-        let coverUrl: string | null = null;
-        let fullUrl: string | null = null;
-        let downloadUrl: string | null = null;
-
-        const previewPath = publicSongPreviewPath(song);
-        if (previewPath) {
-          const { data } = await admin.storage.from(BUCKET).createSignedUrl(previewPath, SIGNED_URL_TTL);
-          previewUrl = data?.signedUrl ?? null;
-        }
-        if (song.cover_path) {
-          const { data } = await admin.storage.from(BUCKET).createSignedUrl(song.cover_path, SIGNED_URL_TTL);
-          coverUrl = data?.signedUrl ?? null;
-        }
-        if (purchased && userId && song.storage_path) {
-          fullUrl = await songStreamUrl(base, secret, song.id, userId);
-          downloadUrl = await songStreamUrl(base, secret, song.id, userId, true);
-        }
-
-        return {
-          id: song.id,
-          title: song.title,
-          description: song.description,
-          sort_order: song.sort_order,
-          duration_seconds: song.duration_seconds,
-          preview_start_seconds: song.preview_start_seconds,
-          coverUrl,
-          previewUrl,
-          fullUrl,
-          downloadUrl,
-        };
-      })
-    );
-
-    return json({ purchased, songs: enriched });
+    const enriched = await Promise.all((songs ?? []).map(async song => {
+      const previewPath = publicSongPreviewPath(song);
+      const previewUrl = previewPath ? (await admin.storage.from(BUCKET).createSignedUrl(previewPath, SIGNED_URL_TTL)).data?.signedUrl ?? null : null;
+      const coverUrl = song.cover_path ? (await admin.storage.from(BUCKET).createSignedUrl(song.cover_path, SIGNED_URL_TTL)).data?.signedUrl ?? null : null;
+      const allowed = ownsSongAlbum(song.album_key, products, fullAccess) && userId && song.storage_path;
+      return {
+        id: song.id, album_key: song.album_key, title: song.title, description: song.description,
+        sort_order: song.sort_order, duration_seconds: song.duration_seconds, preview_start_seconds: song.preview_start_seconds,
+        coverUrl, previewUrl,
+        fullUrl: allowed && userId ? await songStreamUrl(base, secret, song.id, userId) : null,
+        downloadUrl: allowed && userId ? await songStreamUrl(base, secret, song.id, userId, true) : null,
+      };
+    }));
+    return json({ purchased, purchasedAlbums, songs: enriched, ...(songId ? { exists: enriched.length > 0 } : {}) });
   } catch (err) {
     return json({ error: err instanceof Error ? err.message : String(err) }, 500);
   }
