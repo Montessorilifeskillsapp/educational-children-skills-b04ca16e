@@ -200,7 +200,7 @@ export const en = {
   },
   aiDisclaimer: 'Certain images have been modified using AI.',
   footer: {
-    tagline: 'An adult preparation and presentation resource for parents, educators, caregivers, classroom assistants, school administrators and heads of schools guiding children ages 2–6.',
+    tagline: 'An adult preparation and presentation resource for Parents, Educators, Caregivers, Classroom Assistants, School Administrators and Heads of Schools guiding children ages 2–6.',
     product: 'Product', activities: 'Activities', progress: 'Progress Tracking', pricing: 'Pricing', about: 'About', readinessGuide: 'Free Readiness Guide',
     support: 'Support', help: 'Help Center', contact: 'Contact Us', guarantee: '30-Day Guarantee', privacy: 'Privacy Policy', terms: 'Terms of Service',
     accessibility: 'Accessibility', cookies: 'Cookie settings',
