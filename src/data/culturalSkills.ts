@@ -32,6 +32,29 @@ export const culturalSkillsData: Record<string, {
       { id: '6', instruction: 'Read through the completed timeline together', completed: false }
     ]
   },
+  'around-the-sun-birthday': {
+    title: 'Around the Sun: A Birthday Celebration',
+    description: 'Celebrate a birthday by walking the globe around the Sun once for each year of life',
+    icon: '☀️',
+    category: 'Cultural - History',
+    isPremium: true,
+    difficulty: 'Beginner',
+    ageRange: '3-6',
+    purpose: 'Helps the child connect their birthday with the passage of time and recognize how they have grown, made concrete through the globe, a Sun symbol, photos and song.',
+    materials: ['Small globe', 'Yellow cloth or mat to represent the Sun', 'Battery-operated candle or another safe Sun symbol', 'Twelve month cards', 'Large floor mat', 'One photo for each year of the child\'s life', 'Optional: photo timeline display', 'Optional: ingredients and child-sized tools for a simple shared snack'],
+    steps: [
+      { id: '1', instruction: "Invite the children to gather. Say: \"Today we're celebrating [child's name] and the years they have been growing.\"", completed: false },
+      { id: '2', instruction: "Show the Sun symbol and the globe. Say: \"This represents the Sun. This globe represents Earth, where we live.\"", completed: false },
+      { id: '3', instruction: "Say: \"Earth travels around the Sun. One trip around the Sun takes one year.\"", completed: false },
+      { id: '4', instruction: "Begin with the baby photo and share the timeline in order. Invite the child to tell the group about each picture, if they wish.", completed: false },
+      { id: '5', instruction: "Ask the child to hold the globe and stand beside their birth month. Say: \"We'll walk once around the Sun for each year of your life.\"", completed: false },
+      { id: '6', instruction: "Play \"Around the Sun\" from Album 2 on the Songs page. Invite the group to listen or sing along; play it softly if the child prefers a quieter celebration.", completed: false },
+      { id: '7', instruction: "The child walks slowly around the Sun symbol once for each year. Count each round together: \"One year… two years… three years…\"", completed: false },
+      { id: '8', instruction: "After the final round, say: \"[Name] has completed [age] trips around the Sun. Today we celebrate [age] years of life.\"", completed: false },
+      { id: '9', instruction: "Invite the child to say something about a photo, share a favorite memory, or simply listen. Speaking is optional.", completed: false },
+      { id: '10', instruction: "Thank the child for sharing. If planned, enjoy the shared snack together, then invite the child to help return the materials.", completed: false }
+    ]
+  },
   'clock-of-eras': {
     title: 'Clock of Eras',
     description: 'Explore Earth\'s history through the Montessori Clock of Eras',

@@ -294,6 +294,7 @@ export const CROSSWALK: Record<string, CrosswalkEntry> = {
   'Finger Painting': d(['VA:Cr1.1.Ka']),
   // Cultural
   'Personal Timeline': d(['NCSS 2', 'NCSS 4', 'SL.K.4']),
+  'Around the Sun: A Birthday Celebration': d(['NCSS 2', 'NCSS 4', 'SL.K.4']),
   'Clock of Eras': x(['NCSS 2'], 'History of life; no K–2 CCSS or NGSS content standard.'),
   'Days of the Week': d(['NCSS 2', 'L.K.6']),
   'Montessori Bells': d(['MU:Pr4.2.Ka', 'MU:Cr1.1.Ka', '1-PS4-1']),

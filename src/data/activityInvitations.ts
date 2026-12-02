@@ -167,6 +167,7 @@ export const activityInvitations: Record<string, string> = {
   "seasons-cycle": "Would you like to learn about the seasons of the year?",
   "bells-introduction": "Would you like to work with the Bells?",
   "rhythm-patterns": "Would you like to clap rhythm patterns with me?",
+  "around-the-sun-birthday": "Would you like to celebrate your birthday with a walk around the Sun?",
   "songs-and-movement": "Would you like to sing and move with me?",
   "sink-or-float": "Would you like to discover what sinks and what floats?",
   "magnet-exploration": "Would you like to explore magnets with me?",

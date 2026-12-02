@@ -1095,6 +1095,10 @@ export const activityAims: Record<string, ActivityAims> = {
       "Gross and fine motor coordination"
     ]
   },
+  "around-the-sun-birthday": {
+    "direct": ["Understanding that one trip of Earth around the Sun is one year", "Awareness of the child's own growth over time"],
+    "indirect": ["Preparation for timelines and history", "Counting and sequencing", "Belonging within the community"]
+  },
   "songs-and-movement": {
     "direct": [
       "Learning traditional songs and finger plays",

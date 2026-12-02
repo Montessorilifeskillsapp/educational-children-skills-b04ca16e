@@ -1,5 +1,6 @@
 import soundCylinders from '@/assets/sensorial/sound-cylinders.jpg';
 import personalTimeline from './personal-timeline.jpg';
+import aroundTheSunBirthday from './around-the-sun-birthday.png.asset.json';
 import clockOfEras from './clock-of-eras.jpg';
 import daysOfTheWeek from './days-of-the-week.jpg';
 import seasonsCycle from './seasons-cycle.jpg';
@@ -20,6 +21,7 @@ import traditionalClothing from './traditional-clothing.jpg';
 
 export const culturalImages: Record<string, string> = {
   'personal-timeline': personalTimeline,
+  'around-the-sun-birthday': aroundTheSunBirthday.url,
   'clock-of-eras': clockOfEras,
   'days-of-the-week': daysOfTheWeek,
   'seasons-cycle': seasonsCycle,

@@ -19,7 +19,7 @@ const CULTURAL_GROUPS = [
     title: 'History and Time',
     description:
       'Time is made concrete before it is made abstract: the child begins with their own day and their own life, then widens out to the seasons and the great eras.',
-    skillIds: ['days-of-the-week', 'seasons-cycle', 'personal-timeline', 'clock-of-eras'],
+    skillIds: ['days-of-the-week', 'seasons-cycle', 'personal-timeline', 'around-the-sun-birthday', 'clock-of-eras'],
   },
   {
     key: 'Cultural - Music',
