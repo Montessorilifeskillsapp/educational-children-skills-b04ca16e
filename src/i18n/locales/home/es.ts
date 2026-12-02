@@ -6,7 +6,7 @@ export const es: typeof en = {
   hero: {
     badge: 'Presentaciones auténticas AMI/AMS — el adulto guía, el niño trabaja fuera de la pantalla',
     title: 'Sabrás exactamente qué enseñar y cómo presentarlo.',
-    subtitle: "Actividades Montessori paso a paso para niños de 2 a 6 años, creadas para madres y padres, incluidos quienes educan en casa, guías, asistentes de aula y administración escolar.",
+    subtitle: "Actividades Montessori paso a paso para niños de 2 a 6 años, creadas para madres y padres, incluidos quienes educan en casa, guías, asistentes de aula, administración escolar y equipos directivos.",
     body: 'Descubre qué preparar, cómo presentar cada actividad, qué observar y qué viene después.',
     seeHow: 'Ver cómo funciona',
     founderProof: 'Guiando a familias y aulas en todo el mundo · Más de 40 años de experiencia AMI',
@@ -202,7 +202,7 @@ export const es: typeof en = {
   },
   aiDisclaimer: 'Algunas imágenes han sido modificadas con IA.',
   footer: {
-    tagline: 'Un recurso de preparación y presentación para madres, padres, educadores, cuidadores, asistentes de aula y administración escolar que acompañan a niños de 2 a 6 años.',
+    tagline: 'Un recurso de preparación y presentación para madres, padres, educadores, cuidadores, asistentes de aula, administración escolar y equipos directivos que acompañan a niños de 2 a 6 años.',
     product: 'Producto', activities: 'Actividades', progress: 'Seguimiento del progreso', pricing: 'Precios', about: 'Acerca de', readinessGuide: 'Guía de preparación gratuita',
     support: 'Ayuda', help: 'Centro de ayuda', contact: 'Contáctanos', guarantee: 'Garantía de 30 días', privacy: 'Política de privacidad', terms: 'Términos del servicio',
     accessibility: 'Accesibilidad', cookies: 'Configuración de cookies',

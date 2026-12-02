@@ -6,7 +6,7 @@ export const zh: typeof en = {
   hero: {
     badge: '正宗 AMI/AMS 示范 — 成人引导，孩子远离屏幕',
     title: '清楚知道该教什么，以及如何示范。',
-    subtitle: "为 2–6 岁儿童设计的分步蒙台梭利活动，专为家长（包括在家教育的家长）、教师、教室助理和学校管理员打造。",
+    subtitle: "为 2–6 岁儿童设计的分步蒙台梭利活动，专为家长（包括在家教育的家长）、教师、教室助理、学校管理员和学校校长打造。",
     body: '了解需要准备什么、如何示范每项活动、观察什么，以及下一步做什么。',
     seeHow: '了解使用方式',
     founderProof: '为世界各地的家庭和教室提供指导 · 40 多年 AMI 经验',
@@ -202,7 +202,7 @@ export const zh: typeof en = {
   },
   aiDisclaimer: '部分图片经过 AI 修改。',
   footer: {
-    tagline: '为引导 2–6 岁儿童的家长、教育者、照护者、教室助理和学校管理员提供的备课与示范资源。',
+    tagline: '为引导 2–6 岁儿童的家长、教育者、照护者、教室助理、学校管理员和学校校长提供的备课与示范资源。',
     product: '产品', activities: '活动', progress: '进度跟踪', pricing: '价格', about: '关于我们', readinessGuide: '免费入学准备指南',
     support: '支持', help: '帮助中心', contact: '联系我们', guarantee: '30 天保证', privacy: '隐私政策', terms: '服务条款',
     accessibility: '无障碍', cookies: 'Cookie 设置',

@@ -6,7 +6,7 @@ export const de: typeof en = {
   hero: {
     badge: 'Authentische AMI/AMS-Darbietungen — der Erwachsene begleitet, das Kind arbeitet ohne Bildschirm',
     title: 'Wissen Sie genau, was Sie vermitteln – und wie Sie es darbieten.',
-    subtitle: "Montessori-Aktivitäten Schritt für Schritt für Kinder von 2 bis 6 Jahren – für Eltern, auch im Heimunterricht, Pädagogen, Assistenzkräfte und Schulleitungen.",
+    subtitle: "Montessori-Aktivitäten Schritt für Schritt für Kinder von 2 bis 6 Jahren – für Eltern, auch im Heimunterricht, Pädagogen, Assistenzkräfte, Schulleitungen sowie Schulleiterinnen und Schulleiter.",
     body: 'Sehen Sie, was vorzubereiten ist, wie jede Aktivität dargeboten wird, worauf Sie achten sollten und was als Nächstes kommt.',
     seeHow: 'So funktioniert es',
     founderProof: 'Begleitung für Familien und Klassenräume weltweit · Über 40 Jahre AMI-Erfahrung',
@@ -202,7 +202,7 @@ export const de: typeof en = {
   },
   aiDisclaimer: 'Einige Bilder wurden mithilfe von KI bearbeitet.',
   footer: {
-    tagline: 'Ein Hilfsmittel zur Vorbereitung und Darbietung für Eltern, Pädagogen, Betreuungspersonen, Assistenzkräfte und Schulleitungen, die Kinder von 2 bis 6 Jahren begleiten.',
+    tagline: 'Ein Hilfsmittel zur Vorbereitung und Darbietung für Eltern, Pädagogen, Betreuungspersonen, Assistenzkräfte, Schulleitungen sowie Schulleiterinnen und Schulleiter, die Kinder von 2 bis 6 Jahren begleiten.',
     product: 'Produkt', activities: 'Aktivitäten', progress: 'Fortschrittsverfolgung', pricing: 'Preise', about: 'Über uns', readinessGuide: 'Kostenloser Schulreife-Leitfaden',
     support: 'Hilfe', help: 'Hilfe-Center', contact: 'Kontakt', guarantee: '30-Tage-Garantie', privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen',
     accessibility: 'Barrierefreiheit', cookies: 'Cookie-Einstellungen',
