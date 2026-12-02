@@ -4,7 +4,7 @@ export const en = {
   hero: {
     badge: 'Authentic AMI/AMS Presentations — the adult guides, the child stays off-screen',
     title: 'Know exactly what to teach — and how to present it.',
-    subtitle: "Step-by-step Montessori activities for ages 2–6, built for parents — including homeschool parents — teachers and classroom assistants.",
+    subtitle: "Step-by-step Montessori activities for ages 2–6, built for parents — including homeschool parents — teachers, classroom assistants and school administrators.",
     body: 'See what to prepare, how to present each activity, what to observe, and what comes next.',
     seeHow: 'See How It Works',
     founderProof: 'Guiding homes & classrooms worldwide · 40+ years AMI experience',
@@ -200,7 +200,7 @@ export const en = {
   },
   aiDisclaimer: 'Certain images have been modified using AI.',
   footer: {
-    tagline: 'An adult preparation and presentation resource for parents, educators, caregivers, and classroom assistants guiding children ages 2–6.',
+    tagline: 'An adult preparation and presentation resource for parents, educators, caregivers, classroom assistants and school administrators guiding children ages 2–6.',
     product: 'Product', activities: 'Activities', progress: 'Progress Tracking', pricing: 'Pricing', about: 'About', readinessGuide: 'Free Readiness Guide',
     support: 'Support', help: 'Help Center', contact: 'Contact Us', guarantee: '30-Day Guarantee', privacy: 'Privacy Policy', terms: 'Terms of Service',
     accessibility: 'Accessibility', cookies: 'Cookie settings',

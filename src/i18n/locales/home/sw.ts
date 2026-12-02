@@ -10,7 +10,7 @@ export const sw: typeof en = {
   "hero": {
     "badge": "Uwasilishaji halisi wa AMI/AMS — mtu mzima anaongoza, mtoto anafanya kazi bila skrini",
     "title": "Jua hasa cha kufundisha — na jinsi ya kukiwasilisha.",
-    "subtitle": "Shughuli za Montessori za hatua kwa hatua kwa umri wa miaka 2–6, kwa wazazi — wakiwemo wanaofundisha watoto nyumbani — walimu na wasaidizi wa darasani.",
+    "subtitle": "Shughuli za Montessori za hatua kwa hatua kwa umri wa miaka 2–6, kwa wazazi — wakiwemo wanaofundisha watoto nyumbani — walimu, wasaidizi wa darasani na wasimamizi wa shule.",
     "body": "Ona cha kuandaa, jinsi ya kuwasilisha kila shughuli, cha kuchunguza na kinachofuata.",
     "seeHow": "Ona jinsi inavyofanya kazi",
     "founderProof": "Kuongoza familia na madarasa duniani kote · Zaidi ya miaka 40 ya uzoefu wa AMI",
@@ -273,7 +273,7 @@ export const sw: typeof en = {
   },
   "aiDisclaimer": "Baadhi ya picha zimebadilishwa kwa kutumia akili bandia (AI).",
   "footer": {
-    "tagline": "Nyenzo ya maandalizi na uwasilishaji kwa watu wazima: wazazi, waelimishaji, walezi na wasaidizi wa darasani wanaowaongoza watoto wa miaka 2–6.",
+    "tagline": "Nyenzo ya maandalizi na uwasilishaji kwa watu wazima: wazazi, waelimishaji, walezi, wasaidizi wa darasani na wasimamizi wa shule wanaowaongoza watoto wa miaka 2–6.",
     "product": "Bidhaa",
     "activities": "Shughuli",
     "progress": "Ufuatiliaji wa Maendeleo",

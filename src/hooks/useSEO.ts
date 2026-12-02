@@ -97,7 +97,7 @@ export const useSEO = ({
 export const SEO_CONFIG = {
   home: {
     title: 'Montessori Curriculum for Parents & Educators | AMI-Aligned',
-    description: 'Everything you need to confidently guide a child through a complete Montessori 3–6 curriculum — precise presentations, sequenced activities, materials guidance, progress tracking, and recommended products. Created by an AMI-trained educator for parents, homeschoolers, caregivers, assistants, and teachers.',
+    description: 'Everything you need to confidently guide a child through a complete Montessori 3–6 curriculum — precise presentations, sequenced activities, materials guidance, progress tracking, and recommended products. Created by an AMI-trained educator for parents, homeschoolers, caregivers, classroom assistants, teachers, and school administrators.',
     keywords: 'montessori, montessori guide, montessori teaching resource, practical life, toddler activities, preschool learning, child development, independence skills, homeschool montessori, montessori teacher tools',
     canonical: 'https://montessorilifeskillsapp.com',
     structuredData: {
@@ -110,7 +110,7 @@ export const SEO_CONFIG = {
       "operatingSystem": "Web",
       "audience": {
         "@type": "Audience",
-        "audienceType": "Parents, Caregivers, Homeschoolers, Teachers, and Educators",
+        "audienceType": "Parents, Caregivers, Homeschoolers, Teachers, Classroom Assistants, School Administrators, and Educators",
         "suggestedMinAge": 18
       },
       "offers": {
